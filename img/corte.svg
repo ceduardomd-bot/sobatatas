@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260">
+  <title>Corte transversal de um tubérculo de batata com suas partes</title>
+  <path d="M40 130C34 70 90 30 170 30c80 0 130 40 126 100-4 64-60 102-136 100C86 228 46 190 40 130Z" fill="#b9854a" stroke="#5a3b1f" stroke-width="3"/>
+  <path d="M50 130C45 76 96 40 170 40c72 0 118 36 114 90-4 58-54 92-124 90C94 218 55 184 50 130Z" fill="#f7e4a6"/>
+  <ellipse cx="167" cy="130" rx="95" ry="70" fill="none" stroke="#d6b35f" stroke-width="3" stroke-dasharray="6 4"/>
+  <path d="M100 130c0-26 30-44 70-44s66 16 64 42c-2 28-30 44-66 44s-68-16-68-42Z" fill="#fbf0c7"/>
+  <path d="M170 92c-2 18-6 30-4 40s10 20 8 34" stroke="#ead9a0" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="68" cy="82" rx="7" ry="4" fill="#6d4726" transform="rotate(-35 68 82)"/>
+  <g font-family="system-ui, sans-serif" font-size="13" fill="#3a2716" font-weight="600">
+    <path d="M300 60h18" stroke="#3a2716" stroke-width="1.5"/><text x="322" y="64">casca (periderme)</text>
+    <path d="M276 100h42" stroke="#3a2716" stroke-width="1.5"/><text x="322" y="104">córtex</text>
+    <path d="M262 140h56" stroke="#3a2716" stroke-width="1.5"/><text x="322" y="144">anel vascular</text>
+    <path d="M232 180h86" stroke="#3a2716" stroke-width="1.5"/><text x="322" y="184">medula</text>
+    <path d="M62 78l-30-30" stroke="#3a2716" stroke-width="1.5"/><text x="6" y="40">olho (gema)</text>
+  </g>
+</svg>

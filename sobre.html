@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Sobre o Só Batatas</title>
+  <meta name="description" content="O que é o Só Batatas, como o site funciona, licenças, imagens, privacidade e como sugerir correções.">
+  <meta name="theme-color" content="#3a2716">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Só Batatas">
+  <meta property="og:title" content="Sobre o Só Batatas">
+  <meta property="og:description" content="O que é o Só Batatas, como o site funciona, licenças, imagens, privacidade e como sugerir correções.">
+  <link rel="icon" href="img/batata.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="index.html"><img src="img/batata.svg" alt="" width="40" height="40">Só Batatas</a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="nav" id="menu-principal" aria-label="Principal">
+        <ul>
+          <li><a href="receitas.html">Receitas</a></li>
+          <li><a href="variedades.html">Variedades</a></li>
+          <li><a href="ciencia.html">Ciência</a></li>
+          <li><a href="cultivo.html">Cultivo</a></li>
+          <li><a href="historia.html">História</a></li>
+          <li><a href="curiosidades.html">Curiosidades</a></li>
+          <li><a href="sobre.html" aria-current="page">Sobre</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<main id="conteudo" class="container estreito artigo">
+  <h1>Sobre o Só Batatas</h1>
+  <p class="lead">Um site sobre batatas, feito para quem ama batatas. Sem anúncios, sem rastreadores, sem enrolação.</p>
+
+  <h2 id="principios">Princípios</h2>
+  <ul>
+    <li><strong>Direto ao ponto:</strong> receitas sem histórias de vida antes da lista de ingredientes.</li>
+    <li><strong>Informação checada:</strong> conteúdo técnico e científico com fontes indicadas no fim de cada página.</li>
+    <li><strong>Original:</strong> todos os textos e ilustrações foram criados para este site.</li>
+    <li><strong>Leve e acessível:</strong> funciona em qualquer celular, sem frameworks, e respeita leitores de tela e quem prefere menos animação.</li>
+  </ul>
+
+  <h2 id="privacidade">Privacidade</h2>
+  <p>Este site <strong>não usa cookies, não tem anúncios, não tem ferramentas de análise e não carrega nada de servidores de terceiros</strong> (nem fontes, nem scripts). Nenhum dado pessoal é coletado. O serviço de hospedagem pode manter registros técnicos de acesso, conforme a política dele.</p>
+
+  <h2 id="licencas">Licenças e direitos autorais</h2>
+  <ul>
+    <li><strong>Textos e receitas:</strong> licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="noopener license">Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)</a>. Você pode copiar e adaptar, inclusive para fins comerciais, desde que cite o Só Batatas.</li>
+    <li><strong>Código-fonte:</strong> licença MIT (veja o arquivo <code>LICENSE</code> no repositório).</li>
+    <li><strong>Ilustrações:</strong> desenhos vetoriais (SVG) originais, criados para o projeto, sob a mesma licença CC BY 4.0 dos textos.</li>
+    <li><strong>Receitas tradicionais:</strong> pratos como nhoque, tortilla ou caldo verde são patrimônio culinário de seus povos. Os textos de ingredientes, passos e dicas aqui são redações próprias.</li>
+    <li><strong>Marcas e nomes:</strong> nomes de variedades de batata são citados apenas para identificação.</li>
+  </ul>
+
+  <h2 id="aviso">Aviso importante</h2>
+  <p>O conteúdo tem caráter educativo. Informações de nutrição e saúde não substituem a orientação de médico ou nutricionista, e as de cultivo não substituem a de um engenheiro-agrônomo. Ao cozinhar, especialmente com óleo quente, siga as orientações de segurança das receitas.</p>
+
+  <h2 id="correcoes">Encontrou um erro?</h2>
+  <p>Correções e sugestões são muito bem-vindas. O código e o conteúdo do site são abertos: abra uma “issue” (relato) no repositório do projeto, indicando a página, o trecho e, se possível, uma fonte.</p>
+
+  <h2 id="tecnica">Como o site é feito</h2>
+  <ul>
+    <li>HTML, CSS e JavaScript puros, sem bibliotecas externas e sem etapa de compilação.</li>
+    <li>As receitas ficam em arquivos de dados em <code>js/dados/</code>, fáceis de revisar e ampliar.</li>
+    <li>Política de segurança de conteúdo (CSP) restritiva: o navegador só executa arquivos do próprio site.</li>
+    <li>O código é aberto para auditoria por pessoas e por ferramentas de IA. Veja o arquivo <code>AUDITORIA.md</code> no repositório.</li>
+  </ul>
+</main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div>
+        <p><strong>Só Batatas</strong> — tudo sobre batatas, para quem ama batatas.</p>
+        <p>Textos e ilustrações originais, sob licença <a href="sobre.html#licencas">CC BY 4.0</a>. Código sob licença MIT.</p>
+        <p>Conteúdo educativo: não substitui orientação de nutricionista, médico ou agrônomo.</p>
+        <p>© <span id="ano">2026</span> Só Batatas · Sem cookies, sem anúncios, sem rastreadores.</p>
+      </div>
+      <ul>
+        <li><a href="receitas.html?nivel=pratica">Receitas práticas</a></li>
+        <li><a href="receitas.html?nivel=complexa">Receitas complexas</a></li>
+        <li><a href="ciencia.html">Ciência da batata</a></li>
+        <li><a href="sobre.html">Sobre, licenças e fontes</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

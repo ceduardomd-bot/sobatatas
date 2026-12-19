@@ -1,0 +1,178 @@
+"""Verificação automática do Só Batatas.
+
+Uso:  python ferramentas/verificar.py
+Sai com código 0 se tudo estiver certo, 1 se encontrar problemas.
+Só usa a biblioteca padrão do Python 3.
+"""
+from __future__ import annotations
+
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
+
+RAIZ = Path(__file__).resolve().parent.parent
+problemas: list[str] = []
+
+
+def erro(msg: str) -> None:
+    problemas.append(msg)
+
+
+class Leitor(HTMLParser):
+    """Coleta ids, links, imagens, scripts e metadados de uma página."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.ids: set[str] = set()
+        self.links: list[str] = []
+        self.recursos: list[tuple[str, str]] = []  # (tag, url)
+        self.imgs_sem_alt: list[str] = []
+        self.lang = None
+        self.tem_titulo = False
+        self.tem_descricao = False
+        self.tem_csp = False
+        self._no_titulo = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.add(a["id"])
+        if tag == "html":
+            self.lang = a.get("lang")
+        if tag == "title":
+            self._no_titulo = True
+        if tag == "meta":
+            if a.get("name") == "description" and a.get("content"):
+                self.tem_descricao = True
+            if a.get("http-equiv", "").lower() == "content-security-policy":
+                self.tem_csp = True
+        if tag == "a" and "href" in a:
+            self.links.append(a["href"])
+        if tag in ("script", "img") and "src" in a:
+            self.recursos.append((tag, a["src"]))
+        if tag == "link" and "href" in a:
+            self.recursos.append((tag, a["href"]))
+        if tag == "img" and "alt" not in a:
+            self.imgs_sem_alt.append(a.get("src", "?"))
+        for nome in a:
+            if nome == "style":
+                erro(f"atributo style inline em <{tag}> (bloqueado pela CSP)")
+            if nome.startswith("on"):
+                erro(f"handler inline {nome}= em <{tag}> (bloqueado pela CSP)")
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self._no_titulo = False
+
+    def handle_data(self, data):
+        if self._no_titulo and data.strip():
+            self.tem_titulo = True
+
+
+def ler_receitas() -> tuple[set[str], set[str]]:
+    """Extrai e valida as receitas dos arquivos de dados (análise textual simples)."""
+    app = (RAIZ / "js" / "receitas-app.js").read_text(encoding="utf-8")
+    bloco = re.search(r"const CATEGORIAS = \{(.*?)\};", app, re.S)
+    categorias = set(re.findall(r"^\s*(\w+):\s*\{", bloco.group(1), re.M)) if bloco else set()
+    if not categorias:
+        erro("não foi possível ler CATEGORIAS em js/receitas-app.js")
+
+    obrigatorios = ["titulo", "resumo", "nivel", "dificuldade", "categoria", "tempo",
+                    "rende", "batata", "ingredientes", "preparo"]
+    ids: set[str] = set()
+    for arquivo in sorted((RAIZ / "js" / "dados").glob("*.js")):
+        texto = arquivo.read_text(encoding="utf-8")
+        posicoes = [m.start() for m in re.finditer(r"^\s{4}id: '", texto, re.M)]
+        for i, inicio in enumerate(posicoes):
+            trecho = texto[inicio: posicoes[i + 1] if i + 1 < len(posicoes) else len(texto)]
+            rid = re.match(r"\s*id: '([^']+)'", trecho).group(1)
+            onde = f"{arquivo.name} [{rid}]"
+            if rid in ids:
+                erro(f"{onde}: id repetido")
+            ids.add(rid)
+            if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", rid):
+                erro(f"{onde}: id deve ter só letras minúsculas sem acento, números e hífens")
+            for campo in obrigatorios:
+                if not re.search(rf"\b{campo}:", trecho):
+                    erro(f"{onde}: falta o campo '{campo}'")
+            nivel = re.search(r"nivel: '(\w+)'", trecho)
+            if nivel and nivel.group(1) not in ("pratica", "complexa"):
+                erro(f"{onde}: nivel inválido '{nivel.group(1)}'")
+            cat = re.search(r"categoria: '(\w+)'", trecho)
+            if cat and cat.group(1) not in categorias:
+                erro(f"{onde}: categoria inválida '{cat.group(1)}'")
+            dif = re.search(r"dificuldade: (\d+)", trecho)
+            if dif and dif.group(1) not in ("1", "2", "3"):
+                erro(f"{onde}: dificuldade deve ser 1, 2 ou 3")
+    return ids, categorias
+
+
+def main() -> int:
+    paginas = {p.name: p for p in RAIZ.glob("*.html")}
+    leitores: dict[str, Leitor] = {}
+    for nome, caminho in paginas.items():
+        leitor = Leitor()
+        leitor.feed(caminho.read_text(encoding="utf-8"))
+        leitores[nome] = leitor
+
+    ids_receitas, _ = ler_receitas()
+
+    for nome, l in leitores.items():
+        if l.lang != "pt-BR":
+            erro(f"{nome}: <html lang> deveria ser pt-BR")
+        if not l.tem_titulo:
+            erro(f"{nome}: sem <title>")
+        if not l.tem_descricao:
+            erro(f"{nome}: sem meta description")
+        if not l.tem_csp:
+            erro(f"{nome}: sem Content-Security-Policy")
+        for src in l.imgs_sem_alt:
+            erro(f"{nome}: imagem sem alt ({src})")
+
+        for tag, url in l.recursos:
+            partes = urlsplit(url)
+            if partes.scheme or url.startswith("//"):
+                erro(f"{nome}: recurso externo em <{tag}>: {url}")
+            elif not (RAIZ / partes.path).is_file():
+                erro(f"{nome}: arquivo não encontrado: {url}")
+
+        for href in l.links:
+            partes = urlsplit(href)
+            if partes.scheme in ("http", "https", "mailto"):
+                continue
+            destino = partes.path or nome
+            if destino not in leitores:
+                erro(f"{nome}: link para página inexistente: {href}")
+                continue
+            if partes.fragment and partes.fragment not in leitores[destino].ids:
+                erro(f"{nome}: âncora inexistente: {href}")
+            if partes.path == "receita.html":
+                rid = parse_qs(partes.query).get("r", [None])[0]
+                if rid not in ids_receitas:
+                    erro(f"{nome}: receita inexistente: {href}")
+
+    # JavaScript: nada de injeção de HTML ou execução dinâmica
+    perigosos = re.compile(r"\.innerHTML\s*=|\.outerHTML\s*=|insertAdjacentHTML|document\.write|\beval\s*\(|new Function\s*\(")
+    for js in RAIZ.glob("js/**/*.js"):
+        for n, linha in enumerate(js.read_text(encoding="utf-8").splitlines(), 1):
+            if perigosos.search(linha):
+                erro(f"{js.relative_to(RAIZ)}:{n}: construção insegura: {linha.strip()}")
+
+    # CSS: nada de @import ou url() externos
+    css = (RAIZ / "css" / "estilo.css").read_text(encoding="utf-8")
+    if re.search(r"@import|url\(\s*['\"]?https?:", css):
+        erro("css/estilo.css: recurso externo no CSS")
+
+    if problemas:
+        print(f"{len(problemas)} problema(s) encontrado(s):")
+        for p in problemas:
+            print(" -", p)
+        return 1
+    print(f"Tudo certo: {len(leitores)} páginas e {len(ids_receitas)} receitas verificadas.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

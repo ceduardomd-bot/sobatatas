@@ -1,0 +1,95 @@
+# Só Batatas 🥔
+
+Site estático sobre batatas: receitas práticas e complexas, ciência, variedades, cultivo, história e curiosidades. Para quem ama batatas.
+
+- **Sem dependências:** HTML, CSS e JavaScript puros. Sem frameworks, sem build, sem npm.
+- **Sem terceiros:** nenhuma fonte, script, imagem ou rastreador externo. Sem cookies.
+- **Conteúdo original:** textos e ilustrações SVG criados para o projeto (ver [CREDITOS.md](CREDITOS.md)).
+- **Auditável:** ver [AUDITORIA.md](AUDITORIA.md) para revisar o código com ChatGPT, Gemini ou qualquer pessoa.
+
+## Estrutura
+
+```
+index.html            Página inicial
+receitas.html         Lista de receitas com busca e filtros
+receita.html          Página de uma receita (receita.html?r=<id>)
+variedades.html       Tipos de batata e qual usar
+ciencia.html          Botânica, nutrição, amido, segurança, ciência na cozinha
+cultivo.html          Produção, safras, pragas, armazenamento, plantio em vaso
+historia.html         Linha do tempo
+curiosidades.html     Fatos curiosos
+sobre.html            Princípios, privacidade, licenças, correções
+404.html              Página de erro (usada pelo GitHub Pages)
+css/estilo.css        Toda a aparência do site
+js/site.js            Menu no celular e ano do rodapé
+js/receitas-app.js    Lista, filtros e página de receita
+js/dados/*.js         As receitas (dados)
+img/*.svg             Ilustrações originais
+ferramentas/verificar.py  Verificação automática de links, imagens e segurança
+```
+
+## Ver no computador
+
+Abra `index.html` direto no navegador, ou rode um servidor local (recomendado):
+
+```
+python -m http.server 8000
+```
+
+e acesse http://localhost:8000.
+
+## Como adicionar receitas
+
+Edite `js/dados/receitas-praticas.js` ou `js/dados/receitas-complexas.js` e acrescente um objeto:
+
+```js
+{
+  id: 'nome-unico-sem-acento',            // vira o endereço: receita.html?r=nome-unico-sem-acento
+  titulo: 'Nome da receita',
+  resumo: 'Uma frase sobre o prato.',
+  nivel: 'pratica',                        // 'pratica' ou 'complexa'
+  dificuldade: 1,                          // 1 fácil, 2 média, 3 difícil
+  categoria: 'assadas',                    // basicos, fritas, pures, assadas, sopas, saladas, petiscos, principais, massas
+  tempo: 45,                               // minutos de preparo (sem descansos longos)
+  espera: '1 h na geladeira',              // opcional
+  rende: '4 porções',
+  batata: 'Farinhenta',
+  origem: 'Portugal',                      // opcional
+  tags: ['forno', 'vegana'],
+  ingredientes: ['item', 'item'],          // ou grupos: [{ grupo: 'Massa', itens: ['...'] }]
+  preparo: ['passo 1', 'passo 2'],
+  dicas: ['opcional'],
+  ciencia: 'Opcional: por que funciona.'
+}
+```
+
+Depois rode `python ferramentas/verificar.py` para conferir se nada quebrou.
+
+## Publicar (GitHub Pages, grátis)
+
+1. Crie uma conta em https://github.com (se ainda não tiver).
+2. Crie um repositório **público** (por exemplo, `sobatatas`).
+3. Envie estes arquivos para o repositório (pelo botão *Add file → Upload files* do site, ou com `git push`).
+4. No repositório: *Settings → Pages → Build and deployment → Source: Deploy from a branch*, escolha a branch `main` e a pasta `/ (root)`. Salve.
+5. Em alguns minutos o site estará em `https://SEU-USUARIO.github.io/sobatatas/`.
+
+O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão.
+
+### Domínio próprio
+
+O site oficial fica em **https://sobatatas.com.br**. O arquivo `CNAME` diz ao GitHub Pages qual é o domínio. No DNS do domínio (Registro.br) ficam:
+
+| Tipo | Nome | Valor |
+|------|------|-------|
+| A | (vazio) | 185.199.108.153 |
+| A | (vazio) | 185.199.109.153 |
+| A | (vazio) | 185.199.110.153 |
+| A | (vazio) | 185.199.111.153 |
+| CNAME | www | ceduardomd-bot.github.io |
+
+Depois que o DNS propagar, marque *Settings → Pages → Enforce HTTPS*.
+
+## Licenças
+
+- Código: [MIT](LICENSE).
+- Textos, receitas e ilustrações: [CC BY 4.0](LICENCA-CONTEUDO.md).

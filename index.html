@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Só Batatas — tudo sobre batatas</title>
+  <meta name="claude:search" content="Site em português sobre batatas: receitas práticas e complexas, variedades, ciência, cultivo, história e curiosidades. O leitor navega por páginas, busca e filtra receitas. Visual em tons de casca e polpa de batata, com ilustrações próprias.">
+
+  <meta name="description" content="Receitas práticas e complexas, ciência, variedades, cultivo, história e curiosidades sobre batatas. Para quem ama batatas.">
+  <meta name="theme-color" content="#3a2716">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Só Batatas">
+  <meta property="og:title" content="Só Batatas — tudo sobre batatas">
+  <meta property="og:description" content="Receitas práticas e complexas, ciência, variedades, cultivo, história e curiosidades sobre batatas. Para quem ama batatas.">
+  <link rel="icon" href="img/batata.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/dados/receitas-praticas.js" defer></script>
+  <script src="js/dados/receitas-complexas.js" defer></script>
+  <script src="js/receitas-app.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="index.html"><img src="img/batata.svg" alt="" width="40" height="40">Só Batatas</a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="nav" id="menu-principal" aria-label="Principal">
+        <ul>
+          <li><a href="receitas.html">Receitas</a></li>
+          <li><a href="variedades.html">Variedades</a></li>
+          <li><a href="ciencia.html">Ciência</a></li>
+          <li><a href="cultivo.html">Cultivo</a></li>
+          <li><a href="historia.html">História</a></li>
+          <li><a href="curiosidades.html">Curiosidades</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<main id="conteudo">
+  <section class="heroi">
+    <div class="container">
+      <div>
+        <h1>Tudo sobre batatas. Para quem ama batatas.</h1>
+        <p class="chamada">Receitas do dia a dia e de fim de semana, a ciência por trás da crocância, a variedade certa para cada prato e a história do tubérculo que alimentou o mundo.</p>
+        <div class="botoes">
+          <a class="botao" href="receitas.html">Ver as <span data-total-receitas>40+</span> receitas</a>
+          <a class="botao secundario" href="variedades.html">Qual batata eu uso?</a>
+        </div>
+      </div>
+      <img src="img/heroi.svg" alt="Ilustração de três batatas sobre a terra, ao lado de uma rama de batata com flor" width="480" height="400">
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-comecar">
+    <div class="container">
+      <h2 id="t-comecar">Por onde começar</h2>
+      <div class="grade">
+        <a class="cartao" href="receitas.html?nivel=pratica">
+          <img class="icone-batata" src="img/frita.svg" alt="" width="64" height="64">
+          <h3>Receitas práticas</h3>
+          <p>Purê, fritas, assadas, saladas e sopas para o dia a dia, sem complicação.</p>
+        </a>
+        <a class="cartao" href="receitas.html?nivel=complexa">
+          <img class="icone-batata" src="img/principal.svg" alt="" width="64" height="64">
+          <h3>Receitas complexas</h3>
+          <p>Nhoque, batatas suflê, mil-folhas, pierogi: técnica para o fim de semana.</p>
+        </a>
+        <a class="cartao" href="variedades.html">
+          <img class="icone-batata" src="img/batata.svg" alt="" width="64" height="64">
+          <h3>Variedades</h3>
+          <p>Ágata, Asterix, Monalisa e companhia: qual usar em cada preparo.</p>
+        </a>
+        <a class="cartao" href="ciencia.html">
+          <img class="icone-batata" src="img/pure.svg" alt="" width="64" height="64">
+          <h3>Ciência</h3>
+          <p>Amido, nutrição, segurança e por que o purê vira cola no liquidificador.</p>
+        </a>
+        <a class="cartao" href="cultivo.html">
+          <img class="icone-batata" src="img/planta.svg" alt="" width="64" height="64">
+          <h3>Cultivo</h3>
+          <p>Da batata-semente à colheita, pragas, armazenamento e como plantar em vaso.</p>
+        </a>
+        <a class="cartao" href="historia.html">
+          <img class="icone-batata" src="img/sopa.svg" alt="" width="64" height="64">
+          <h3>História</h3>
+          <p>Dos Andes à mesa do mundo: 8 mil anos de batata em uma linha do tempo.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-destaques">
+    <div class="container">
+      <h2 id="t-destaques">Receitas em destaque</h2>
+      <div class="grade" data-destaques="batata-frita-caseira,pure-classico,batata-smash,nhoque-batata,tortilla-espanhola,pommes-soufflees"></div>
+      <noscript><p>Ative o JavaScript para ver os destaques, ou acesse a <a href="receitas.html">lista de receitas</a>.</p></noscript>
+      <p><a href="receitas.html">Ver todas as receitas →</a></p>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-qual">
+    <div class="container">
+      <h2 id="t-qual">Qual batata para qual prato?</h2>
+      <p>A regra de ouro cabe em uma tabela. Os detalhes estão em <a href="variedades.html">Variedades</a>.</p>
+      <div class="tabela-rolagem">
+        <table>
+          <thead><tr><th scope="col">Tipo</th><th scope="col">Como é</th><th scope="col">Melhor para</th><th scope="col">Exemplos no Brasil</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Farinhenta</strong></td><td>Mais amido e menos água; esfarela ao cozinhar</td><td>Fritas, purê, assadas, nhoque, bolinhos</td><td>Asterix, Bintje, Markies</td></tr>
+            <tr><td><strong>Cerosa</strong></td><td>Menos amido e mais água; firme depois de cozida</td><td>Saladas, cozidas, sautés, gratinados</td><td>Ágata, Monalisa</td></tr>
+            <tr><td><strong>Intermediária</strong></td><td>Meio-termo</td><td>Quase tudo, com bom resultado</td><td>Varia por lote e safra</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-sabia">
+    <div class="container">
+      <div class="sabia">
+        <h2 id="t-sabia">Você sabia?</h2>
+        <ul>
+          <li>A batata não é raiz: é um caule subterrâneo. Os “olhos” são gemas que dão origem a novos brotos.</li>
+          <li>Batata e tomate são da mesma família botânica. Batata-doce, não.</li>
+          <li>Só nos Andes existem mais de 4 mil variedades nativas de batata.</li>
+        </ul>
+        <p><a href="curiosidades.html">Mais curiosidades →</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div>
+        <p><strong>Só Batatas</strong> — tudo sobre batatas, para quem ama batatas.</p>
+        <p>Textos e ilustrações originais, sob licença <a href="sobre.html#licencas">CC BY 4.0</a>. Código sob licença MIT.</p>
+        <p>Conteúdo educativo: não substitui orientação de nutricionista, médico ou agrônomo.</p>
+        <p>© <span id="ano">2026</span> Só Batatas · Sem cookies, sem anúncios, sem rastreadores.</p>
+      </div>
+      <ul>
+        <li><a href="receitas.html?nivel=pratica">Receitas práticas</a></li>
+        <li><a href="receitas.html?nivel=complexa">Receitas complexas</a></li>
+        <li><a href="ciencia.html">Ciência da batata</a></li>
+        <li><a href="sobre.html">Sobre, licenças e fontes</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

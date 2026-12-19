@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Receitas de batata — Só Batatas</title>
+  <meta name="description" content="Receitas de batata práticas e complexas, com busca por ingrediente, tempo e categoria.">
+  <meta name="theme-color" content="#3a2716">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Só Batatas">
+  <meta property="og:title" content="Receitas de batata — Só Batatas">
+  <meta property="og:description" content="Receitas de batata práticas e complexas, com busca por ingrediente, tempo e categoria.">
+  <link rel="icon" href="img/batata.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/dados/receitas-praticas.js" defer></script>
+  <script src="js/dados/receitas-complexas.js" defer></script>
+  <script src="js/receitas-app.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="index.html"><img src="img/batata.svg" alt="" width="40" height="40">Só Batatas</a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="nav" id="menu-principal" aria-label="Principal">
+        <ul>
+          <li><a href="receitas.html" aria-current="page">Receitas</a></li>
+          <li><a href="variedades.html">Variedades</a></li>
+          <li><a href="ciencia.html">Ciência</a></li>
+          <li><a href="cultivo.html">Cultivo</a></li>
+          <li><a href="historia.html">História</a></li>
+          <li><a href="curiosidades.html">Curiosidades</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+<main id="conteudo" class="container">
+  <h1>Receitas</h1>
+  <p class="lead">Práticas para o dia a dia, complexas para quando der vontade de caprichar. Busque por nome ou ingrediente e filtre por tipo, categoria e tempo.</p>
+
+  <div class="filtros" role="search">
+    <div class="campo-busca">
+      <label for="busca">Buscar</label>
+      <input id="busca" type="search" placeholder="ex.: queijo, forno, sem glúten" autocomplete="off">
+    </div>
+    <div>
+      <label for="filtro-nivel">Tipo</label>
+      <select id="filtro-nivel">
+        <option value="">Todas</option>
+        <option value="pratica">Práticas</option>
+        <option value="complexa">Complexas</option>
+      </select>
+    </div>
+    <div>
+      <label for="filtro-categoria">Categoria</label>
+      <select id="filtro-categoria">
+        <option value="">Todas</option>
+      </select>
+    </div>
+    <div>
+      <label for="filtro-tempo">Tempo de preparo</label>
+      <select id="filtro-tempo">
+        <option value="">Qualquer</option>
+        <option value="30">Até 30 min</option>
+        <option value="45">Até 45 min</option>
+        <option value="60">Até 1 hora</option>
+        <option value="90">Até 1h30</option>
+      </select>
+    </div>
+  </div>
+
+  <p id="contagem" class="contagem" aria-live="polite"></p>
+  <div id="lista-receitas" class="grade"></div>
+  <noscript><p class="nota alerta">A busca de receitas precisa de JavaScript ativado no navegador.</p></noscript>
+</main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div>
+        <p><strong>Só Batatas</strong> — tudo sobre batatas, para quem ama batatas.</p>
+        <p>Textos e ilustrações originais, sob licença <a href="sobre.html#licencas">CC BY 4.0</a>. Código sob licença MIT.</p>
+        <p>Conteúdo educativo: não substitui orientação de nutricionista, médico ou agrônomo.</p>
+        <p>© <span id="ano">2026</span> Só Batatas · Sem cookies, sem anúncios, sem rastreadores.</p>
+      </div>
+      <ul>
+        <li><a href="receitas.html?nivel=pratica">Receitas práticas</a></li>
+        <li><a href="receitas.html?nivel=complexa">Receitas complexas</a></li>
+        <li><a href="ciencia.html">Ciência da batata</a></li>
+        <li><a href="sobre.html">Sobre, licenças e fontes</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
