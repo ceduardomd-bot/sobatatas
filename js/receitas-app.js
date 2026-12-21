@@ -11,16 +11,41 @@
   const RECEITAS = Array.isArray(window.RECEITAS) ? window.RECEITAS : [];
 
   const CATEGORIAS = {
-    basicos:    { nome: 'Básicos',                    icone: 'img/batata.svg' },
-    fritas:     { nome: 'Fritas',                     icone: 'img/frita.svg' },
-    pures:      { nome: 'Purês e cremes',             icone: 'img/pure.svg' },
-    assadas:    { nome: 'Assadas e acompanhamentos',  icone: 'img/assada.svg' },
-    sopas:      { nome: 'Sopas',                      icone: 'img/sopa.svg' },
-    saladas:    { nome: 'Saladas',                    icone: 'img/salada.svg' },
-    petiscos:   { nome: 'Petiscos e salgados',        icone: 'img/petisco.svg' },
-    principais: { nome: 'Pratos principais',          icone: 'img/principal.svg' },
-    massas:     { nome: 'Massas e pães',              icone: 'img/massa.svg' }
+    basicos:    { nome: 'Básicos',                    icone: 'img/prato-basicos.svg' },
+    fritas:     { nome: 'Fritas',                     icone: 'img/prato-fritas.svg' },
+    pures:      { nome: 'Purês e cremes',             icone: 'img/prato-pures.svg' },
+    assadas:    { nome: 'Assadas e acompanhamentos',  icone: 'img/prato-assadas.svg' },
+    sopas:      { nome: 'Sopas',                      icone: 'img/prato-sopas.svg' },
+    saladas:    { nome: 'Saladas',                    icone: 'img/prato-saladas.svg' },
+    petiscos:   { nome: 'Petiscos e salgados',        icone: 'img/prato-petiscos.svg' },
+    principais: { nome: 'Pratos principais',          icone: 'img/prato-principais.svg' },
+    massas:     { nome: 'Massas e pães',              icone: 'img/prato-massas.svg' }
   };
+
+  const GRUPOS = {
+    basicos: { nome: "O Básico Bem Feito", categorias: ["basicos"] },
+    douradas: { nome: "Douradas e Crocantes", categorias: ["assadas", "fritas", "petiscos"] },
+    cremosas: { nome: "Cremosas e Quentinhas", categorias: ["pures", "sopas"] },
+    frescas: { nome: "Frescas e Leves", categorias: ["saladas"] },
+    pratos: { nome: "Pratos que Abraçam", categorias: ["principais", "massas"] },
+  };
+
+  const FOTOS = {
+  "pure-classico": {
+    "src": "img/pure-realista.webp",
+    "alt": "Purê de batata em uma tigela clara, com manteiga derretendo."
+  },
+  "batata-assada-alecrim": {
+    "src": "img/assadas-realistas.webp",
+    "alt": "Gomos de batata dourados em uma travessa, com alho e alecrim."
+  },
+  "sopa-creme-batata-alho-poro": {
+    "src": "img/sopa-realista.webp",
+    "alt": "Sopa cremosa de batata em uma tigela clara, com cebolinha."
+  }
+};
+
+  const grupoDaCategoria = chave => Object.keys(GRUPOS).find(id => GRUPOS[id].categorias.includes(chave));
 
   const NIVEIS = { pratica: 'Prática', complexa: 'Complexa' };
   const DIFICULDADES = { 1: 'Fácil', 2: 'Média', 3: 'Difícil' };
@@ -58,17 +83,22 @@
   const listaIngredientes = (receita) =>
     receita.ingredientes.flatMap((item) => (typeof item === 'string' ? [item] : item.itens));
 
-  const categoria = (receita) => CATEGORIAS[receita.categoria] || CATEGORIAS.basicos;
+  const categoria = receita => {
+    const cat = CATEGORIAS[receita.categoria] || CATEGORIAS.basicos;
+    const grupo = GRUPOS[grupoDaCategoria(receita.categoria)];
+    return { ...cat, nome: grupo ? grupo.nome : cat.nome };
+  };
 
   const porId = new Map(RECEITAS.map((r) => [r.id, r]));
 
   /* ---------- cartão de receita (lista e destaques) ---------- */
 
-  const cartaoReceita = (receita) => {
+  const cartaoReceita = (receita, indice, tituloTag = 'h3') => {
     const cat = categoria(receita);
     return el('a', { classe: 'cartao', href: 'receita.html?r=' + encodeURIComponent(receita.id) },
-      el('img', { classe: 'icone-batata', src: cat.icone, alt: '', width: 64, height: 64, loading: 'lazy' }),
-      el('h3', { texto: receita.titulo }),
+      el('img', { classe: 'icone-batata' + (FOTOS[receita.id] ? ' foto-realista' : ''), src: FOTOS[receita.id]?.src || cat.icone, alt: FOTOS[receita.id]?.alt || 'Ilustração da categoria ' + cat.nome, width: 600, height: 450, loading: 'lazy' }),
+      FOTOS[receita.id] ? el('span', { classe: 'credito-imagem', texto: 'Imagem gerada por IA' }) : null,
+      el(tituloTag, { texto: receita.titulo }),
       el('p', { texto: receita.resumo }),
       el('div', { classe: 'etiquetas' },
         el('span', { classe: 'etiqueta ' + receita.nivel, texto: NIVEIS[receita.nivel] }),
@@ -83,7 +113,7 @@
   const montarDestaques = () => {
     for (const alvo of document.querySelectorAll('[data-destaques]')) {
       const ids = alvo.getAttribute('data-destaques').split(',').map((s) => s.trim());
-      alvo.replaceChildren(...ids.map((id) => porId.get(id)).filter(Boolean).map(cartaoReceita));
+      alvo.replaceChildren(...ids.map((id) => porId.get(id)).filter(Boolean).map((r) => cartaoReceita(r)));
     }
     for (const alvo of document.querySelectorAll('[data-total-receitas]')) {
       alvo.textContent = String(RECEITAS.length);
@@ -102,7 +132,7 @@
     const fTempo = document.getElementById('filtro-tempo');
     const contagem = document.getElementById('contagem');
 
-    for (const [chave, cat] of Object.entries(CATEGORIAS)) {
+    for (const [chave, cat] of Object.entries(GRUPOS)) {
       fCategoria.append(el('option', { value: chave, texto: cat.nome }));
     }
 
@@ -110,7 +140,8 @@
     const params = new URLSearchParams(location.search);
     busca.value = params.get('q') || '';
     if (params.has('nivel')) fNivel.value = params.get('nivel');
-    if (params.has('categoria')) fCategoria.value = params.get('categoria');
+    let categoriaLegada = CATEGORIAS[params.get('categoria')] ? params.get('categoria') : '';
+    if (params.has('categoria')) fCategoria.value = categoriaLegada ? grupoDaCategoria(categoriaLegada) : params.get('categoria');
     if (params.has('tempo')) fTempo.value = params.get('tempo');
 
     const indice = RECEITAS.map((r) => ({
@@ -127,14 +158,14 @@
       const resultado = indice
         .filter(({ receita, texto }) =>
           (!nivel || receita.nivel === nivel) &&
-          (!cat || receita.categoria === cat) &&
+          (!cat || (categoriaLegada ? receita.categoria === categoriaLegada : GRUPOS[cat]?.categorias.includes(receita.categoria))) &&
           receita.tempo <= tempoMax &&
           termos.every((t) => texto.includes(t)))
         .map(({ receita }) => receita)
         .sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
 
       if (resultado.length) {
-        lista.replaceChildren(...resultado.map(cartaoReceita));
+        lista.replaceChildren(...resultado.map((r) => cartaoReceita(r, 0, 'h2')));
       } else {
         lista.replaceChildren(el('p', { classe: 'vazio', texto: 'Nenhuma receita com esses filtros. Tente tirar um filtro ou buscar por outra palavra.' }));
       }
@@ -145,14 +176,17 @@
       const novos = new URLSearchParams();
       if (busca.value.trim()) novos.set('q', busca.value.trim());
       if (nivel) novos.set('nivel', nivel);
-      if (cat) novos.set('categoria', cat);
+      if (cat) novos.set('categoria', categoriaLegada || cat);
       if (fTempo.value) novos.set('tempo', fTempo.value);
       const consulta = novos.toString();
-      history.replaceState(null, '', consulta ? '?' + consulta : location.pathname);
+      if (location.protocol !== 'file:') {
+        history.replaceState(null, '', consulta ? '?' + consulta : location.pathname);
+      }
     };
 
     busca.addEventListener('input', atualizar);
-    for (const campo of [fNivel, fCategoria, fTempo]) campo.addEventListener('change', atualizar);
+    for (const campo of [fNivel, fTempo]) campo.addEventListener('change', atualizar);
+    fCategoria.addEventListener('change', () => { categoriaLegada = ''; atualizar(); });
     atualizar();
   };
 
@@ -280,10 +314,11 @@
     alvo.replaceChildren(
       el('p', { classe: 'nao-imprimir' }, el('a', { href: 'receitas.html', texto: '← Todas as receitas' })),
       el('div', { classe: 'receita-topo' },
-        el('img', { classe: 'icone-batata', src: cat.icone, alt: '', width: 96, height: 96 }),
+        el('img', { classe: 'icone-batata' + (FOTOS[r.id] ? ' foto-realista' : ''), src: FOTOS[r.id]?.src || cat.icone, alt: FOTOS[r.id]?.alt || 'Ilustração da categoria ' + cat.nome, width: 600, height: 450 }),
         el('div', null,
           el('h1', { texto: r.titulo }),
           el('p', { classe: 'lead', texto: r.resumo }),
+          FOTOS[r.id] ? el('p', { classe: 'credito-imagem', texto: 'Imagem gerada por IA; apresentação ilustrativa.' }) : null,
           el('div', { classe: 'etiquetas' },
             el('span', { classe: 'etiqueta ' + r.nivel, texto: NIVEIS[r.nivel] }),
             el('span', { classe: 'etiqueta', texto: cat.nome }),
@@ -303,7 +338,7 @@
       ...(relacionadas.length
         ? [el('section', { classe: 'nao-imprimir', 'aria-labelledby': 't-rel' },
             el('h2', { id: 't-rel', texto: 'Mais batatas parecidas' }),
-            el('div', { classe: 'grade' }, ...relacionadas.map(cartaoReceita)))]
+            el('div', { classe: 'grade' }, ...relacionadas.map((r) => cartaoReceita(r))))]
         : [])
     );
 
