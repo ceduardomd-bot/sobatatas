@@ -17,7 +17,7 @@ header { padding: 1.25rem max(1.25rem,calc((100vw - 1160px)/2)); border-bottom: 
 nav { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; margin-top: .8rem; }
 nav a, footer a, main a:not(.cartao) { display: inline-flex; align-items: center; min-height: 44px; padding-block: .45rem; }
 nav a { font-size: 1rem; font-weight: 600; text-decoration: none; }
-nav a:hover, .cartao:hover h3 { text-decoration: underline; }
+nav a:hover, .cartao:hover h3, .cartao-jogo:hover h2 { text-decoration: underline; }
 main { width: min(1160px,100% - 2.5rem); margin: auto; padding-block: 3rem; }
 main > section, main > aside { margin-bottom: 4rem; }
 main > *, .grade > *, .receita-corpo > * { min-width: 0; }
@@ -30,7 +30,8 @@ figcaption { margin-top: .8rem; font-size: 1rem; }
 .grade { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; }
 .cartao { display: block; text-decoration: none; border: 1px solid var(--linha); background: var(--painel); border-radius: 12px; overflow: hidden; }
 .cartao > div { padding: 1.3rem; }
-.cartao h3 { margin: 0 0 .8rem; }
+.cartao h3, .cartao-jogo h2 { margin: 0 0 .8rem; }
+.cartao-jogo h2 { font-size: 1.3rem; }
 .cartao p { font-size: 1rem; }
 .ver { text-decoration: underline; font-weight: 700; }
 .descobertas { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; border-top: 2px solid var(--linha); padding-top: 2.5rem; }
@@ -165,6 +166,19 @@ caption { text-align: left; font-weight: 700; padding-block: .7rem; }
 .atalhos { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
 .mais-atlas { margin-top: 3rem; padding: 1.5rem; background: #f3ead7; border-radius: 12px; }
 @media(max-width:750px) { .receita-topo .foto-realista { width: 100%; max-width: 420px; } }
+
+/* Imagens editoriais incorporadas em 25/12/2026; visual Receitas de Casa preservado. */
+.imagem-editorial img { border-radius: 14px; height: auto; }
+.imagem-editorial figcaption { margin-top: .6rem; font-size: .9rem; color: #66503a; }
+.galeria-imagens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 1.25rem;
+  margin-block: 1.5rem;
+}
+.galeria-imagens .figura { margin: 0; min-width: 0; }
+.galeria-imagens img { width: 100%; height: auto; }
+.galeria-imagens figcaption { font-weight: 700; }
 
 /* Curiosidade do dia (página inicial) */
 .curiosidade-dia { display: grid; grid-template-columns: 240px 1fr; gap: 2rem; align-items: center; background: #f3ead7; border-radius: 12px; padding: 1.5rem 2rem; }

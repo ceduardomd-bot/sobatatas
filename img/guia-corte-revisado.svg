@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Corte de um tubérculo</title>
+<desc id="descricao">Corte esquemático de batata: casca externa, córtex, anel vascular e medula; esquema sem escala.</desc>
+<g stroke="#352c25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="286" cy="204" rx="181" ry="128" fill="#b78954"/><ellipse cx="286" cy="204" rx="171" ry="119" fill="#f4dfa0"/><ellipse cx="286" cy="204" rx="132" ry="87" fill="none" stroke="#c19a52" stroke-width="4"/><path d="M245 157q69-24 105 37-19 46-76 48-70-22-29-85Z" fill="#f9edbc" stroke="none"/><g font-family="system-ui, sans-serif" font-size="20" fill="#352c25" stroke="none"><text x="32" y="48">Casca</text><text x="394" y="57">Córtex</text><text x="414" y="332">Anel vascular</text><text x="24" y="359">Medula</text></g><path d="M87 57l77 55m276-44-49 49m77 190-71-56m-294 90 161-112" fill="none"/></g>
+</svg>
