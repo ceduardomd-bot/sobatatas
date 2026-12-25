@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Canhão de Batata — Jogos — Só Batatas</title>
+  <meta name="description" content="Tiro ao alvo de feira com um canhão de batatas: acerte o palhaço, os pássaros, os alvos e as xícaras em 60 segundos e bata os seus recordes.">
+  <meta name="theme-color" content="#ead6b0">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Só Batatas">
+  <meta property="og:title" content="Canhão de Batata — Só Batatas">
+  <meta property="og:description" content="Tiro ao alvo de feira com um canhão de batatas. Quantos pontos você faz em 60 segundos?">
+  <link rel="icon" href="img/batata.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/jogos/comum.js" defer></script>
+  <script src="js/jogos/canhao.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo"><div class="container"><a class="marca" href="index.html"><img src="img/batata.svg" alt="" width="44" height="44">Só Batatas</a><p class="frase">Comida boa começa com uma boa batata.</p><button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button><nav class="nav" id="menu-principal" aria-label="Principal"><ul><li><a href="receitas.html">Receitas</a></li><li><a href="variedades.html">Atlas da Batata</a></li><li><a href="ciencia.html">A Ciência da Batata</a></li><li><a href="cultivo.html">Da Horta à Mesa</a></li><li><a href="sobre.html">Sobre</a></li></ul></nav></div></header>
+
+<main id="conteudo" class="container">
+  <p class="sobretitulo">Jogos</p>
+  <h1>Canhão de Batata</h1>
+  <p class="lead">Tiro ao alvo de feira. Acerte o palhaço, os pássaros, os alvos e as xícaras em 60 segundos.</p>
+  <p class="dica-girar">Dica: gire o celular para jogar com a tela maior.</p>
+
+  <div class="jogo">
+    <div class="jogo-barra">
+      <button type="button" class="botao-jogo" id="botao-pausa" disabled>Pausar</button>
+      <button type="button" class="botao-jogo" id="botao-som" aria-pressed="false">Som: desligado</button>
+      <button type="button" class="botao-jogo" id="botao-tela-cheia" hidden>Tela cheia</button>
+    </div>
+    <div class="tela-jogo">
+      <canvas id="tela" width="960" height="540" tabindex="0" role="img" aria-label="Tela do jogo Canhão de Batata. Use o mouse, o dedo ou as setas do teclado para mirar e a barra de espaço para disparar."></canvas>
+      <div class="painel-jogo" id="painel" hidden>
+        <div>
+          <h2 id="painel-titulo">Canhão de Batata</h2>
+          <div id="painel-texto"></div>
+          <button type="button" class="botao" id="botao-painel">Começar</button>
+        </div>
+      </div>
+    </div>
+    <noscript><p>O jogo precisa de JavaScript ligado no navegador.</p></noscript>
+  </div>
+
+  <div class="jogo-colunas">
+    <section aria-labelledby="t-como">
+      <h2 id="t-como">Como jogar</h2>
+      <ul>
+        <li><strong>Mirar:</strong> mova o mouse ou toque na tela. No teclado, use as setas.</li>
+        <li><strong>Disparar:</strong> clique, toque ou aperte a barra de espaço. A batata vai em arco até onde você mirou, então mire à frente de quem está correndo.</li>
+        <li><strong>Sequência:</strong> 3 acertos seguidos dobram os pontos; 6 seguidos, triplicam. Errar zera a sequência.</li>
+        <li><strong>Pausar:</strong> botão Pausar, tecla P ou Esc.</li>
+      </ul>
+      <table>
+        <caption>Quanto vale cada alvo</caption>
+        <thead><tr><th scope="col">Alvo</th><th scope="col">Pontos</th></tr></thead>
+        <tbody>
+          <tr><td>Alvo de feira</td><td>10 (25 no centro)</td></tr>
+          <tr><td>Xícara</td><td>15</td></tr>
+          <tr><td>Pássaro</td><td>30</td></tr>
+          <tr><td>Palhaço</td><td>50</td></tr>
+          <tr><td>Palhaço de chapéu dourado (raro)</td><td>100</td></tr>
+          <tr><td>Batata dourada</td><td>+5 segundos</td></tr>
+          <tr><td>Placa “NÃO ACERTE”</td><td>−20 e zera a sequência</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="t-recordes">
+      <h2 id="t-recordes">Seus recordes</h2>
+      <ol class="lista-recordes" id="lista-recordes"></ol>
+      <p class="nota-recordes">Os recordes ficam guardados só neste aparelho, no seu navegador. Não são enviados a lugar nenhum.</p>
+      <button type="button" class="botao-jogo" id="apagar-recordes">Apagar meus recordes</button>
+    </section>
+  </div>
+</main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div>
+        <p><strong>Só Batatas</strong> — tudo sobre batatas, para quem ama batatas.</p>
+        <p>Textos e ilustrações originais, sob licença <a href="sobre.html#licencas">CC BY 4.0</a>. Código sob licença MIT.</p>
+        <p>Conteúdo educativo: não substitui orientação de nutricionista, médico ou agrônomo.</p>
+        <p>© <span id="ano">2026</span> Só Batatas · Sem cookies, sem anúncios, sem rastreadores.</p>
+      </div>
+      <ul>
+        <li><a href="receitas.html?nivel=pratica">Receitas práticas</a></li>
+        <li><a href="receitas.html?nivel=complexa">Receitas complexas</a></li>
+        <li><a href="ciencia.html">Ciência da batata</a></li>
+        <li><a href="sobre.html">Sobre, licenças e fontes</a></li><li><a href="historia.html">História da batata</a></li><li><a href="curiosidades.html">Curiosidades</a></li><li><a href="cultivo.html">Da Horta à Mesa</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

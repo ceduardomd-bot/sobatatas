@@ -173,3 +173,31 @@ caption { text-align: left; font-weight: 700; padding-block: .7rem; }
 .curiosidade-dia .sobretitulo { margin: 0 0 .4rem; }
 .curiosidade-dia a { font-weight: 700; }
 @media(max-width:750px) { .curiosidade-dia { grid-template-columns: 1fr; gap: 1rem; padding: 1.3rem; } .curiosidade-dia img { max-width: 180px; } }
+
+/* Jogos */
+.jogo { margin: 1.2rem 0 2.5rem; }
+.jogo-barra { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .8rem; }
+.botao-jogo { background: var(--painel); color: var(--texto); border: 1px solid var(--linha); border-radius: 999px; padding: .4rem 1.1rem; min-height: 44px; font-size: 1rem; font-weight: 600; }
+.botao-jogo:hover { border-color: var(--acento); }
+.botao-jogo:disabled { opacity: .5; cursor: default; }
+.botao-jogo[hidden] { display: none; }
+.tela-jogo { max-width: calc((100vh - 16px) * 16 / 9); max-width: calc((100svh - 16px) * 16 / 9); margin-inline: auto; position: relative; border-radius: 14px; overflow: hidden; background: #3a2a22; box-shadow: 0 6px 24px rgba(57, 44, 35, .25); }
+.tela-jogo canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; touch-action: none; cursor: crosshair; }
+.tela-jogo.jogando canvas { cursor: none; }
+.tela-jogo canvas:focus-visible { outline: 3px solid var(--foco); outline-offset: -3px; }
+.painel-jogo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(40, 26, 18, .8); color: #fff8ea; text-align: center; overflow: auto; }
+.painel-jogo[hidden] { display: none; }
+.painel-jogo > div { max-width: 34rem; }
+.painel-jogo h2 { color: #fff8ea; margin: 0 0 .4rem; font-size: clamp(1.3rem, 3vw, 2rem); }
+.painel-jogo p { margin: .3rem auto; font-size: clamp(.85rem, 1.8vw, 1.05rem); }
+.painel-jogo .botao { margin-top: .8rem; background: #f2c14e; border-color: #f2c14e; color: #392c23; }
+.tela-jogo:fullscreen { max-width: none; display: flex; align-items: center; justify-content: center; border-radius: 0; background: #1d1410; }
+.tela-jogo:fullscreen canvas { width: min(100vw, calc(100vh * 16 / 9)); }
+.dica-girar { display: none; font-size: .95rem; }
+.jogo-colunas { display: grid; grid-template-columns: 3fr 2fr; gap: 2.5rem; }
+.jogo-colunas table caption { text-align: left; font-weight: 700; padding: .5rem 0; }
+.lista-recordes { padding-left: 1.4rem; font-size: 1.05rem; }
+.lista-recordes li { margin: .3rem 0; }
+.nota-recordes { font-size: .95rem; }
+@media (orientation: portrait) and (max-width: 700px) { .dica-girar { display: block; } }
+@media (max-width: 750px) { .jogo-colunas { grid-template-columns: 1fr; gap: 1rem; } .painel-jogo p:nth-child(n+2) { display: none; } }
