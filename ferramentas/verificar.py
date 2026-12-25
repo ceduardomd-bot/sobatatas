@@ -34,6 +34,7 @@ class Leitor(HTMLParser):
         self.tem_descricao = False
         self.tem_csp = False
         self._no_titulo = False
+        self.canonicos_estranhos: list[str] = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -53,7 +54,12 @@ class Leitor(HTMLParser):
         if tag in ("script", "img") and "src" in a:
             self.recursos.append((tag, a["src"]))
         if tag == "link" and "href" in a:
-            self.recursos.append((tag, a["href"]))
+            if a.get("rel") == "canonical":
+                # endereço oficial da página: só pode apontar para o próprio site, nada é carregado
+                if not a["href"].startswith("https://sobatatas.com.br/"):
+                    self.canonicos_estranhos.append(a["href"])
+            else:
+                self.recursos.append((tag, a["href"]))
         if tag == "img" and "alt" not in a:
             self.imgs_sem_alt.append(a.get("src", "?"))
         for nome in a:
@@ -131,6 +137,8 @@ def main() -> int:
         for src in l.imgs_sem_alt:
             erro(f"{nome}: imagem sem alt ({src})")
 
+        for url in l.canonicos_estranhos:
+            erro(f"{nome}: canonical fora do site: {url}")
         for tag, url in l.recursos:
             partes = urlsplit(url)
             if partes.scheme or url.startswith("//"):
