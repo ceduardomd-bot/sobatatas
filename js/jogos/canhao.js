@@ -11,7 +11,7 @@
   const J = window.Jogos;
   const W = 960;
   const H = 540;
-  const { ctx, ponto } = J.prepararTela(canvas, W, H);
+  const { ctx, ponto, ajustar } = J.prepararTela(canvas, W, H);
   const reduzir = J.reduzirMovimento;
   const recordes = J.recordes('sobatatas:canhao:recordes');
 
@@ -946,13 +946,55 @@
     botaoSom.textContent = J.som.ligado ? 'Som: ligado' : 'Som: desligado';
   });
 
-  if (document.fullscreenEnabled && caixa.requestFullscreen) {
-    botaoTelaCheia.hidden = false;
-    botaoTelaCheia.addEventListener('click', () => {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else caixa.requestFullscreen().catch(() => {});
-    });
-  }
+  /* Tela cheia: usa a do navegador quando existe (e, no Android, deita a tela);
+     no iPhone, que não deixa, a área do jogo cobre a página inteira. */
+  const botaoSairTela = document.getElementById('sair-tela-cheia');
+  const telaCheiaNativa = Boolean(document.fullscreenEnabled && caixa.requestFullscreen);
+  const emTelaCheia = () => Boolean(document.fullscreenElement) || caixa.classList.contains('cheia');
+  const reajustar = () => {
+    ajustar();
+    requestAnimationFrame(ajustar);
+    setTimeout(ajustar, 300);
+  };
+  const atualizarBotaoTela = () => {
+    botaoTelaCheia.textContent = emTelaCheia() ? 'Sair da tela cheia' : 'Tela cheia';
+  };
+  const cobrirPagina = () => {
+    caixa.classList.add('cheia');
+    document.documentElement.classList.add('jogo-cheio');
+    atualizarBotaoTela();
+    reajustar();
+  };
+  const entrarTelaCheia = () => {
+    if (!telaCheiaNativa) {
+      cobrirPagina();
+      return;
+    }
+    caixa.requestFullscreen({ navigationUI: 'hide' }).then(() => {
+      if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+    }).catch(cobrirPagina);
+  };
+  const sairTelaCheia = () => {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+      return;
+    }
+    caixa.classList.remove('cheia');
+    document.documentElement.classList.remove('jogo-cheio');
+    atualizarBotaoTela();
+    reajustar();
+  };
+  botaoTelaCheia.hidden = false;
+  botaoTelaCheia.addEventListener('click', () => (emTelaCheia() ? sairTelaCheia() : entrarTelaCheia()));
+  botaoSairTela.addEventListener('click', () => {
+    pausar();
+    sairTelaCheia();
+  });
+  document.addEventListener('fullscreenchange', () => {
+    atualizarBotaoTela();
+    reajustar();
+  });
+  window.addEventListener('orientationchange', reajustar);
 
   let confirmarApagar = null;
   botaoApagar.addEventListener('click', () => {
@@ -999,6 +1041,9 @@
     if (evento.key === ' ') disparar();
     if (evento.key === 'p' || evento.key === 'P' || evento.key === 'Escape') pausar();
   });
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && caixa.classList.contains('cheia')) sairTelaCheia();
+  });
   document.addEventListener('keyup', (evento) => teclas.delete(evento.key));
   document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(); });
   window.addEventListener('blur', () => teclas.clear());
@@ -1011,4 +1056,12 @@
   ], 'Começar');
   alvos.push(novoPalhaco(false));
   J.laco(passo);
+  /* Ao abrir a página, deixa a tela do jogo inteira à vista (o título continua logo acima). */
+  const mostrarJogo = () => {
+    if (location.hash || window.scrollY > 0) return;
+    const area = caixa.getBoundingClientRect();
+    if (area.bottom > window.innerHeight) caixa.scrollIntoView({ block: 'end', behavior: 'instant' });
+  };
+  if (document.readyState === 'complete') requestAnimationFrame(mostrarJogo);
+  else window.addEventListener('load', () => setTimeout(mostrarJogo, 0), { once: true });
 })();
