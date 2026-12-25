@@ -31,13 +31,13 @@ document.documentElement.classList.add('js');
 })();
 
 /* Batatas voando: sempre que a página principal abre; nas outras páginas, em metade das
-   chegadas vindas de fora do site. Não aparece para quem pede "menos movimento" no sistema
-   nem nas páginas dos jogos,
+   chegadas vindas de fora do site. Para quem pede "menos movimento" no sistema, é uma versão
+   calma (3 batatas, sem girar). Não aparece nas páginas dos jogos,
    não guarda nada no aparelho e não atrapalha cliques. Para ver na hora: endereço com ?batatas */
 (function () {
   const pedido = /[?&]batatas\b/.test(location.search);
+  const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!pedido) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (document.getElementById('tela')) return;
     let veioDeDentro = false;
     try { veioDeDentro = Boolean(document.referrer) && new URL(document.referrer).host === location.host; } catch (erro) { /* referência estranha: trata como vinda de fora */ }
@@ -90,7 +90,7 @@ document.documentElement.classList.add('js');
     ctx.scale(dpr, dpr);
     const folha = desenharBatata(128);
     const gravidade = 2.4 * altura;
-    const quantas = 4 + Math.floor(Math.random() * 4);
+    const quantas = calmo ? 3 : 4 + Math.floor(Math.random() * 4);
     const base = Math.min(largura, altura);
     const batatas = Array.from({ length: quantas }, (_, i) => {
       const x = largura * (0.1 + 0.8 * Math.random());
@@ -102,7 +102,7 @@ document.documentElement.classList.add('js');
         vy: -Math.sqrt(2 * gravidade * subida),
         tamanho: base * (0.09 + Math.random() * 0.08),
         angulo: Math.random() * Math.PI * 2,
-        giro: (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 6),
+        giro: calmo ? 0 : (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 6),
         espera: i * 0.14 + Math.random() * 0.1
       };
     });

@@ -119,7 +119,7 @@ Além disso:
 - **Quando aparecem:**
   - Sempre que a página principal abre, inclusive vindo de outra página do site.
   - Nas outras páginas, em metade das chegadas vindas de fora do site.
-  - Não aparecem nas páginas dos jogos nem para quem pede "menos movimento" no sistema.
+  - Não aparecem nas páginas dos jogos. Para quem pede "menos movimento" no sistema (por exemplo, Windows com os efeitos de animação desligados), sai uma versão calma: 3 batatas, sem girar.
 - **Como funcionam:**
   - De 4 a 7 batatas sobem do pé da tela e caem de novo, girando.
   - São desenhadas numa camada que não recebe cliques e que some sozinha.
