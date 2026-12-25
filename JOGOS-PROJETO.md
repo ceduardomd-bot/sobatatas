@@ -1,15 +1,16 @@
 # Área de Jogos do Só Batatas: projeto
 
-Situação: os dois jogos estão construídos e publicados (25/12/2026). O que segue é o projeto original; a seção "Como ficou o boliche" registra as escolhas feitas na construção.
+Situação: os três jogos (Canhão, Boliche e Sinuca) estão construídos e publicados (25/12/2026). O que segue é o projeto original; as seções "Como ficou o boliche" e "Como ficou a sinuca" registram as escolhas feitas na construção.
 
 Dois jogos originais, com arte desenhada em código e sem nada externo:
 
 - **Canhão de Batata**, um tiro ao alvo de feira.
 - **Boliche de Batata.**
+- **Sinuca de Batata.**
 
 Os recordes ficam só no navegador de quem joga. Não há conta, ranking on-line nem envio de dados.
 
-## Regras que valem para os dois jogos
+## Regras que valem para todos os jogos
 
 - **Mesmas regras técnicas do site.**
   - HTML, CSS e JavaScript puros, sem bibliotecas e sem nada externo.
@@ -21,7 +22,7 @@ Os recordes ficam só no navegador de quem joga. Não há conta, ranking on-line
 - **Controles.** Mouse, toque (celular) e teclado, em todos os jogos.
 - **Acessibilidade.**
   - Botão de pausa, e pausa automática quando a aba sai de vista.
-  - Opção de som desligada por padrão.
+  - Som e música ligados por padrão, com um botão para desligar (a escolha fica guardada no aparelho).
   - Quem pede "menos movimento" no sistema recebe menos tremor de tela e menos partículas.
   - Instruções em texto antes de começar.
 - **Som.** Gerado no próprio navegador (Web Audio): ploc da batata, xícara quebrando, pinos caindo. Não usa arquivos de áudio.
@@ -73,14 +74,84 @@ Pista de boliche em perspectiva, com 10 pinos, jogada com uma batata no lugar da
 - **Pontuação.** A do boliche de verdade: 10 rodadas, strike, spare e as bolas extras da última rodada. O placar aparece na tela.
 - **Recordes.** Melhor partida e número de strikes.
 
+## Jogo 3: Sinuca de Batata
+
+Mesa de sinuca vista de cima, com 6 caçapas. As bolas são batatas, e a bola branca é uma batata descascada. Joga-se sozinho, contra os próprios recordes, como nos outros jogos.
+
+### Partida: "Mesa limpa"
+
+- **Mesa:** 15 batatas arrumadas no triângulo, de 5 tipos. Quanto mais rara, mais vale.
+
+  | Batata | Quantas | Pontos cada |
+  |---|---|---|
+  | Inglesa (amarela comum) | 5 | 1 |
+  | Rosada | 4 | 2 |
+  | Roxa | 3 | 3 |
+  | Batata-doce (alaranjada) | 2 | 5 |
+  | Dourada (no centro do triângulo) | 1 | 10 |
+
+- **Tacadas:** a partida tem 25 tacadas. Acaba quando a mesa fica limpa ou quando as tacadas acabam.
+- **Sequência:** encaçapar em tacadas seguidas multiplica os pontos (×1, depois ×2, depois ×3, que é o máximo). Uma tacada sem encaçapar nada zera a sequência.
+- **Faltas:** a batata descascada cair na caçapa, ou a tacada não encostar em nenhuma batata, custa 2 tacadas a mais e zera a sequência. A batata descascada volta para a cabeceira da mesa, e a pessoa escolhe onde pô-la.
+- **Bônus de mesa limpa:** cada tacada que sobrou vale +5 pontos.
+- **Pontos máximos:** são 42 pontos em batatas. Com sequência e bônus, uma partida muito boa passa de 150.
+
+### Tacada
+
+- **Mouse e dedo:**
+  - Encostar na batata descascada e puxar para trás, como um estilingue. A direção é a oposta à do puxão, e a distância dá a força.
+  - Soltar dá a tacada. Voltar o dedo para perto da batata cancela.
+  - Um taco de madeira aparece atrás da batata e recua conforme a força. Uma barra mostra a força.
+- **Linha de mira:** vai até a primeira batata que seria atingida e mostra uma batata-fantasma no ponto do choque. Uma linha curta mostra para onde a batata atingida vai.
+- **Mira fina no celular:** dois botões na tela, ◀ e ▶, giram a mira devagar. Assim dá para acertar ângulos difíceis sem dedo trêmulo.
+- **Efeito:** um ícone da batata descascada no canto. Tocar em cima dele escolhe onde o taco bate, mais alto (a batata segue em frente depois do choque) ou mais baixo (ela volta). Fica no meio por padrão.
+- **Teclado:**
+  - ← e → giram a mira; com Shift, giram devagar.
+  - ↑ e ↓ mudam a força.
+  - W e S mudam o efeito.
+  - A barra de espaço dá a tacada.
+
+### Física
+
+- **Movimento:** 2D vista de cima, em passos fixos pequenos (o mesmo método do boliche), para as batatas não atravessarem umas às outras.
+- **Choques:** batata com batata é um choque quase elástico, que transfere a velocidade como numa sinuca de verdade.
+- **Tabelas:** devolvem a batata com uma pequena perda de velocidade.
+- **Atrito do pano:** freia aos poucos até parar.
+- **Caçapas:** engolem a batata que entra na boca com o centro dentro dela. A batata some girando para dentro.
+- **A batata é torta:** as batatas são desenhadas ovais e giram enquanto rolam. Na física contam como redondas, para a mira ser confiável. Só a batida na tabela ganha um desvio pequeno e aleatório, a mesma graça do boliche sem estragar a mira.
+
+### Tela e som
+
+- **Mesa:** pano verde, tabelas de madeira, caçapas escuras e uma placa "SÓ BATATAS" no meio da madeira. Ocupa quase toda a tela de 960×540, que tem o formato certo para uma mesa (2 por 1).
+- **Painel:** pontos, tacadas restantes, sequência atual e recorde. Fica numa faixa fina em cima, para não cobrir a mesa.
+- **Avisos curtos:** "+10 Dourada!", "Sequência ×3!", "Falta: −2 tacadas" e "Mesa limpa!".
+- **Música:** uma terceira composição original, um samba-jazz de bar, no mesmo motor de música dos outros jogos.
+- **Sons:** taco, batata batendo em batata, tabela e caçapa.
+- **Recordes:** os 5 melhores, com pontos e tacadas usadas, em `sobatatas:sinuca:recordes`.
+- **Tela cheia e pausa:** iguais às dos outros dois jogos.
+
+### Arquivos
+
+`jogo-sinuca.html`, `js/jogos/sinuca.js` e `img/jogo-sinuca.svg` (o desenho do cartão). Além disso, um terceiro cartão em `jogos.html` e a página nova no `sitemap.xml`.
+
+### Como vai ser testado
+
+- **Simulação:** um robô de teste joga centenas de partidas mirando com erro aleatório. Serve para ajustar o número de tacadas e o atrito, de modo que limpar a mesa seja difícil mas possível.
+  - Meta para uma pessoa média: limpar a mesa em umas 18 a 22 tacadas.
+- **Navegador:** conferência no computador e no tamanho de celular, deitado e em pé.
+
+### Fica para depois, se der vontade
+
+Um modo contra o computador, com a regra da sinuca brasileira (bola da vez) ou da bola 8. Dá bem mais trabalho, porque o computador precisa saber jogar.
+
 ## Estrutura de arquivos
 
 | Arquivo | O que é |
 |---|---|
 | `jogos.html` | A área de jogos, com um cartão por jogo e os recordes do jogador |
-| `jogo-canhao.html`, `jogo-boliche.html` | Uma página por jogo |
+| `jogo-canhao.html`, `jogo-boliche.html`, `jogo-sinuca.html` | Uma página por jogo |
 | `js/jogos/comum.js` | Laço de animação, escala da tela, controles, pausa, som e recordes |
-| `js/jogos/canhao.js`, `js/jogos/boliche.js` | Um arquivo por jogo |
+| `js/jogos/canhao.js`, `js/jogos/boliche.js`, `js/jogos/sinuca.js` | Um arquivo por jogo |
 
 Além disso:
 - o menu do site ganha o item **Jogos**;
@@ -136,3 +207,31 @@ Além disso:
 - **Quando toca:** começa no "Começar", para na pausa e no fim da partida e volta ao continuar.
 - **Botão Som:** desliga a música e os efeitos juntos. O som começa ligado, e a escolha de desligar fica guardada no aparelho (`sobatatas:som`).
 - **Partituras:** ficam escritas em texto em `js/jogos/comum.js`, uma colcheia por símbolo, fáceis de mudar.
+
+## Como ficou a sinuca
+
+- **Mesa:**
+  - A área de jogo tem 240 × 120 cm, e as batatas têm 3,5 cm de raio.
+  - As caçapas são mais largas que as de uma mesa de verdade: a boca do canto tem 11 cm ao longo de cada tabela, e a do meio tem 17 cm.
+  - As pontas das tabelas ficam um pouco recuadas, para a batata que vem rente à tabela entrar.
+- **Física:**
+  - Passos de 1/480 s.
+  - No choque entre batatas, as duas voltam ao instante exato do toque antes de trocar velocidade, para o ângulo de saída ser o certo.
+  - O atrito do pano é de 18 cm/s² mais 0,45 × a velocidade.
+  - A tabela devolve 75% da velocidade, com um desvio aleatório de até 2,3°: é a "batata torta".
+- **Controles (mudou em relação ao projeto):**
+  - A direção vem da mira, não do puxão. Tocar ou arrastar na mesa aponta a mira para o dedo. Os botões ◀ ▶ fazem a mira fina, e segurá-los gira mais rápido.
+  - Encostar na batata branca e puxar para trás dá só a força. Assim dá para mirar com calma e depois tacar sem estragar a mira.
+- **Batata branca na mão:** só depois de uma falta em que ela cai na caçapa. Nesse caso, ela volta para a cabeceira e pode ser arrastada para qualquer lugar ali antes de mirar.
+- **Linha amarela:** mostra o caminho da batata atingida até a tabela, o que ajuda a mirar na caçapa.
+- **Ajuste (robô que mira pela linha, com erro aleatório):**
+
+  | Erro da mira | Partidas com mesa limpa | Tacadas usadas para limpar |
+  |---|---|---|
+  | Nenhum | todas | 19 |
+  | 0,3° | 9 de 12 | 21 |
+  | 0,6° | 5 de 12 | 23 |
+
+  Pontos de uma partida boa: de 100 a 155. Nenhuma batata escapou da mesa em nenhuma simulação.
+- **Música:** "Sinuca de Bar", um samba-jazz em ré menor, a 100 batidas por minuto, com 19 segundos que se repetem.
+- **Recordes:** os 5 melhores, com pontos e, quando a mesa foi limpa, quantas tacadas levou, em `sobatatas:sinuca:recordes`.

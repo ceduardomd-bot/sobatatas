@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-labelledby="t d">
+  <title id="t">Sinuca de Batata</title>
+  <desc id="d">Mesa de sinuca vista de cima, com batatas de várias cores arrumadas em triângulo, uma batata descascada e um taco de madeira apontado para elas.</desc>
+  <defs>
+    <radialGradient id="pano" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#2f8a52"/><stop offset="1" stop-color="#1f6b3d"/></radialGradient>
+    <linearGradient id="taco" x1="0" x2="1"><stop offset="0" stop-color="#3a2214"/><stop offset=".3" stop-color="#5a361d"/><stop offset=".45" stop-color="#d4a865"/><stop offset="1" stop-color="#f3e3c0"/></linearGradient>
+    <path id="b" d="M-13 0q0-11 13-12q14 0 14 11q0 12-14 12q-13 0-13-11z"/>
+  </defs>
+  <rect width="600" height="450" fill="#2a1a12"/>
+  <rect x="30" y="60" width="540" height="330" rx="22" fill="#6e4426"/>
+  <rect x="58" y="88" width="484" height="274" fill="#1d5a35"/>
+  <rect x="66" y="96" width="468" height="258" fill="url(#pano)"/>
+  <g fill="#0d0907" stroke="#3a2416" stroke-width="3"><circle cx="64" cy="94" r="20"/><circle cx="300" cy="88" r="17"/><circle cx="536" cy="94" r="20"/><circle cx="64" cy="356" r="20"/><circle cx="300" cy="362" r="17"/><circle cx="536" cy="356" r="20"/></g>
+  <g fill="#efe2c4"><circle cx="122" cy="74" r="3"/><circle cx="182" cy="74" r="3"/><circle cx="242" cy="74" r="3"/><circle cx="358" cy="74" r="3"/><circle cx="418" cy="74" r="3"/><circle cx="478" cy="74" r="3"/></g>
+  <rect x="140" y="368" width="110" height="18" rx="3" fill="#c9a24a"/>
+  <text x="195" y="381.5" font-family="Georgia, serif" font-weight="bold" font-size="11" fill="#4a3208" text-anchor="middle">SÓ BATATAS</text>
+  <path d="M168 225 368 225" stroke="#fff8ea" stroke-width="2.5" stroke-dasharray="8 8" opacity=".6"/>
+  <g stroke-width="2">
+    <use href="#b" x="380" y="225" fill="#dcb46c" stroke="#9a7438"/>
+    <use href="#b" x="404" y="211" fill="#c8606a" stroke="#8a3a42"/>
+    <use href="#b" x="404" y="239" fill="#6e4580" stroke="#43234f"/>
+    <use href="#b" x="428" y="197" fill="#dcb46c" stroke="#9a7438"/>
+    <use href="#b" x="428" y="225" fill="#f0c23e" stroke="#a87b0c"/>
+    <use href="#b" x="428" y="253" fill="#d9773a" stroke="#9a4a1c"/>
+    <use href="#b" x="452" y="183" fill="#c8606a" stroke="#8a3a42"/>
+    <use href="#b" x="452" y="211" fill="#dcb46c" stroke="#9a7438"/>
+    <use href="#b" x="452" y="239" fill="#6e4580" stroke="#43234f"/>
+    <use href="#b" x="452" y="267" fill="#c8606a" stroke="#8a3a42"/>
+    <use href="#b" x="476" y="169" fill="#dcb46c" stroke="#9a7438"/>
+    <use href="#b" x="476" y="197" fill="#d9773a" stroke="#9a4a1c"/>
+    <use href="#b" x="476" y="225" fill="#6e4580" stroke="#43234f"/>
+    <use href="#b" x="476" y="253" fill="#dcb46c" stroke="#9a7438"/>
+    <use href="#b" x="476" y="281" fill="#c8606a" stroke="#8a3a42"/>
+    <use href="#b" x="152" y="225" fill="#f3ead0" stroke="#c4b386"/>
+  </g>
+  <circle cx="424" cy="220" r="3" fill="#fffbe0"/>
+  <path d="M132 225H-10" stroke="url(#taco)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M132 225h-6" stroke="#3d6fa8" stroke-width="9"/>
+</svg>

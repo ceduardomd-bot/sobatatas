@@ -35,7 +35,7 @@ window.Jogos = (function () {
   const laco = (passo) => {
     let anterior = null;
     const quadro = (agora) => {
-      const dt = anterior === null ? 0 : Math.min((agora - anterior) / 1000, 0.05);
+      const dt = anterior === null ? 0 : Math.max(0, Math.min((agora - anterior) / 1000, 0.05));
       anterior = agora;
       passo(dt);
       requestAnimationFrame(quadro);
@@ -136,6 +136,30 @@ window.Jogos = (function () {
           { voz: 'bumbo', notas: batida([0, 4], 8, 64) }
         ]
       },
+      /* "Sinuca de Bar": um samba-jazz em ré menor. Aqui cada passo é uma semicolcheia
+         (por isso o "bpm" é o dobro do andamento real, de 100 por minuto), em 16 compassos de 2/4. */
+      sinuca: {
+        bpm: 200, swing: 0.1, passos: 128,
+        faixas: [
+          { voz: 'melodia', forma: 'triangle', volume: 0.26, brilho: 3000, notas: linha(`
+            A4 - - C5 - - E5 - | D5 - - - . . A4 C5 | B4 - - D5 - - E5 - | F5 - - E5 - - D5 - |
+            E5 - - - - - . . | . . G4 B4 - D5 - E5 | G5 - - F5 - - E5 - | C#5 - - - Bb4 - A4 - |
+            A4 - - C5 - - E5 - | F5 - - E5 - D5 - C5 | B4 - - D5 - - F5 - | E5 - - - D5 - . . |
+            D5 - - Bb4 - - G4 - | C#5 - - E5 - - G5 - | F5 - - E5 - D5 - - | . . C#5 - E5 - A4 -`) },
+          { voz: 'baixo', forma: 'triangle', volume: 0.44, brilho: 800, notas: linha(`
+            D2 - - . A2 - - . | D2 - - A2 - - A2 . | G2 - - . D3 - - . | G2 - - D3 - - D3 . |
+            C3 - - . G2 - - . | C3 - - G2 - - G2 . | A2 - - . E2 - - . | A2 - - E2 - - E2 . |
+            D2 - - . A2 - - . | D2 - - A2 - - A2 . | G2 - - . D3 - - . | G2 - - D3 - - D3 . |
+            E2 - - . Bb2 - - . | A2 - - . E2 - - . | D2 - - . A2 - - . | A2 - - E2 - - C#3 .`) },
+          { voz: 'teclado', forma: 'sine', volume: 0.075, brilho: 2200, notas: comp([
+            'F3 A3 C4 E4', 'F3 A3 C4 E4', 'F3 B3 E4', 'F3 B3 E4', 'E3 G3 B3 D4', 'E3 G3 B3 D4', 'G3 Bb3 C#4 E4', 'G3 Bb3 C#4 E4',
+            'F3 A3 C4 E4', 'F3 A3 C4 E4', 'F3 B3 E4', 'F3 B3 E4', 'E3 G3 Bb3 D4', 'G3 C#4 E4', 'F3 A3 C4 E4', 'G3 C#4 E4'
+          ], 8, [0, 3, 6], 2) },
+          { voz: 'chimbal', volume: 0.45, notas: batida([0, 1, 2, 3, 4, 5, 6, 7], 8, 128) },
+          { voz: 'caixa', volume: 0.55, notas: batida([3, 6, 12], 16, 128) },
+          { voz: 'bumbo', volume: 0.75, notas: batida([4], 8, 128) }
+        ]
+      },
       /* "Feira do Canhão": uma marchinha de parque de diversões, em fá maior. */
       canhao: {
         bpm: 128, swing: 0, passos: 64,
@@ -170,13 +194,13 @@ window.Jogos = (function () {
       }
       return ruido;
     };
-    const percussao = (a, destino, tipo, t) => {
+    const percussao = (a, destino, tipo, t, escala = 1) => {
       if (tipo === 'bumbo') {
         const osc = a.createOscillator();
         const g = a.createGain();
         osc.frequency.setValueAtTime(120, t);
         osc.frequency.exponentialRampToValueAtTime(45, t + 0.14);
-        g.gain.setValueAtTime(0.55, t);
+        g.gain.setValueAtTime(0.55 * escala, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
         osc.connect(g);
         g.connect(destino);
@@ -191,7 +215,7 @@ window.Jogos = (function () {
       filtro.frequency.value = tipo === 'chimbal' ? 7000 : 1800;
       const g = a.createGain();
       const duracao = tipo === 'chimbal' ? 0.045 : 0.12;
-      g.gain.setValueAtTime(tipo === 'chimbal' ? 0.13 : 0.22, t);
+      g.gain.setValueAtTime((tipo === 'chimbal' ? 0.13 : 0.22) * escala, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + duracao);
       fonte.connect(filtro);
       filtro.connect(g);
@@ -222,7 +246,7 @@ window.Jogos = (function () {
     const agendarPasso = (a, destino, m, passo, t, colcheia) => {
       m.porPasso[passo].forEach(({ faixa, n }) => {
         if (faixa.forma) n.f.forEach((f) => nota(a, destino, faixa, f, t, n.dur * colcheia * 0.92));
-        else percussao(a, destino, faixa.voz, t);
+        else percussao(a, destino, faixa.voz, t, faixa.volume || 1);
       });
     };
 
@@ -319,7 +343,11 @@ window.Jogos = (function () {
         for (let i = 0; i < 6; i++) tom(700 + Math.random() * 900, 500, 0.07, 'triangle', 0.09, i * 0.035 + Math.random() * 0.02);
       },
       canaleta: () => { chiado(0.4, 0.15, 300); tom(120, 80, 0.3, 'triangle', 0.1); },
-      strike: () => [520, 660, 780, 1040].forEach((f, i) => tom(f, f, i === 3 ? 0.35 : 0.12, 'square', 0.06, i * 0.1))
+      strike: () => [520, 660, 780, 1040].forEach((f, i) => tom(f, f, i === 3 ? 0.35 : 0.12, 'square', 0.06, i * 0.1)),
+      taco: (k) => { tom(900, 500, 0.05, 'triangle', 0.12 * k); chiado(0.05, 0.12 * k, 2500); },
+      batida: (k) => tom(1500 + Math.random() * 400, 1300, 0.05, 'triangle', 0.04 + 0.16 * k),
+      tabela: (k) => tom(140, 90, 0.09, 'sine', 0.06 + 0.2 * k),
+      cacapa: () => { tom(240, 90, 0.22, 'triangle', 0.16); chiado(0.12, 0.08, 400); }
     };
     const api = {
       ligar(valor) {
@@ -341,9 +369,9 @@ window.Jogos = (function () {
         mostrar();
         elemento.addEventListener('click', () => { api.ligar(!ligado); mostrar(); });
       },
-      tocar(nome) {
+      tocar(nome, intensidade = 1) {
         if (!ligado || !efeitos[nome]) return;
-        try { efeitos[nome](); } catch (erro) { /* som é só enfeite */ }
+        try { efeitos[nome](intensidade); } catch (erro) { /* som é só enfeite */ }
       }
     };
     return api;

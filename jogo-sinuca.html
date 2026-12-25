@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Sinuca de Batata — Jogos — Só Batatas</title>
+  <meta name="description" content="Sinuca com batatas no lugar das bolas: mire, puxe o taco e encaçape as 15 batatas em até 25 tacadas.">
+  <meta name="theme-color" content="#ead6b0">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Só Batatas">
+  <meta property="og:title" content="Sinuca de Batata — Só Batatas">
+  <meta property="og:description" content="Quinze batatas, seis caçapas e 25 tacadas. Você limpa a mesa?">
+  <link rel="icon" href="img/batata.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js?v=2" defer></script>
+  <script src="js/jogos/comum.js" defer></script>
+  <script src="js/jogos/sinuca.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo"><div class="container"><a class="marca" href="index.html"><img src="img/batata.svg" alt="" width="44" height="44">Só Batatas</a><p class="frase">Comida boa começa com uma boa batata.</p><button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button><nav class="nav" id="menu-principal" aria-label="Principal"><ul><li><a href="receitas.html">Receitas</a></li><li><a href="variedades.html">Atlas da Batata</a></li><li><a href="ciencia.html">A Ciência da Batata</a></li><li><a href="cultivo.html">Da Horta à Mesa</a></li><li><a href="jogos.html" aria-current="page">Jogos</a></li><li><a href="sobre.html">Sobre</a></li></ul></nav></div></header>
+
+<main id="conteudo" class="container">
+  <p class="sobretitulo"><a href="jogos.html">Jogos</a></p>
+  <h1>Sinuca de Batata</h1>
+  <p class="lead">Quinze batatas no triângulo, seis caçapas e uma batata descascada no lugar da bola branca. Limpe a mesa em até 25 tacadas.</p>
+  <p class="dica-girar">Dica: toque em “Tela cheia” e jogue com o celular deitado.</p>
+
+  <div class="jogo">
+    <div class="jogo-barra">
+      <button type="button" class="botao-jogo" id="botao-pausa" disabled>Pausar</button>
+      <button type="button" class="botao-jogo" id="botao-som" aria-pressed="true">Som: ligado</button>
+      <button type="button" class="botao-jogo" id="botao-tela-cheia" hidden>Tela cheia</button>
+    </div>
+    <div class="tela-jogo">
+      <canvas id="tela" width="960" height="540" tabindex="0" role="img" aria-label="Tela do jogo Sinuca de Batata. Toque na mesa para mirar e puxe a batata branca para trás para dar a tacada; no teclado, use as setas e a barra de espaço."></canvas>
+      <button type="button" class="sair-tela-cheia" id="sair-tela-cheia">Sair da tela cheia</button>
+      <div class="painel-jogo" id="painel" hidden>
+        <div>
+          <h2 id="painel-titulo">Sinuca de Batata</h2>
+          <div id="painel-texto"></div>
+          <button type="button" class="botao" id="botao-painel">Começar</button>
+        </div>
+      </div>
+    </div>
+    <noscript><p>O jogo precisa de JavaScript ligado no navegador.</p></noscript>
+  </div>
+
+  <div class="jogo-colunas">
+    <section aria-labelledby="t-como">
+      <h2 id="t-como">Como jogar</h2>
+      <ul>
+        <li><strong>Mirar:</strong> toque na mesa (ou clique e arraste) para onde quer mandar a batata branca. A linha mostra qual batata ela vai acertar e, em amarelo, para onde essa batata vai.</li>
+        <li><strong>Mira fina:</strong> os botões ◀ e ▶, no alto, giram a mira bem devagar. Segure para girar mais rápido.</li>
+        <li><strong>Tacada:</strong> encoste na batata branca e puxe para trás, longe da mira. Quanto mais puxar, mais forte. Solte para tacar; volte para perto da batata para desistir.</li>
+        <li><strong>Efeito:</strong> toque na parte de cima da bolinha “Efeito” para a batata branca seguir em frente depois do choque, ou na de baixo para ela voltar.</li>
+        <li><strong>Teclado:</strong> ← e → miram (com Shift, bem devagar), ↑ e ↓ mudam a força, W e S mudam o efeito, a barra de espaço dá a tacada. Com a batata branca na mão, I, J, K e L mudam ela de lugar.</li>
+        <li><strong>Falta:</strong> se a batata branca cair na caçapa, ou se a tacada não encostar em nenhuma batata, você perde 2 tacadas. Quando ela cai, volta para a cabeceira e você pode arrastá-la para onde quiser antes de mirar.</li>
+        <li><strong>Pausar:</strong> botão Pausar, tecla P ou Esc.</li>
+      </ul>
+      <table>
+        <caption>Quanto vale cada batata</caption>
+        <thead><tr><th scope="col">Batata</th><th scope="col">Na mesa</th><th scope="col">Pontos</th></tr></thead>
+        <tbody>
+          <tr><td>Inglesa (amarela)</td><td>5</td><td>1</td></tr>
+          <tr><td>Rosada</td><td>4</td><td>2</td></tr>
+          <tr><td>Roxa</td><td>3</td><td>3</td></tr>
+          <tr><td>Batata-doce (alaranjada)</td><td>2</td><td>5</td></tr>
+          <tr><td>Dourada (a do meio do triângulo)</td><td>1</td><td>10</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Sequência e bônus</caption>
+        <thead><tr><th scope="col">Jogada</th><th scope="col">Pontos</th></tr></thead>
+        <tbody>
+          <tr><td>Encaçapar na tacada seguinte a outra que encaçapou</td><td>pontos ×2</td></tr>
+          <tr><td>Terceira tacada seguida (ou mais) encaçapando</td><td>pontos ×3</td></tr>
+          <tr><td>Tacada sem encaçapar, ou falta</td><td>a sequência volta a ×1</td></tr>
+          <tr><td>Mesa limpa</td><td>+5 por tacada que sobrou</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="t-recordes">
+      <h2 id="t-recordes">Seus recordes</h2>
+      <ol class="lista-recordes" id="lista-recordes"></ol>
+      <p class="nota-recordes">Os recordes ficam guardados só neste aparelho, no seu navegador. Não são enviados a lugar nenhum.</p>
+      <button type="button" class="botao-jogo" id="apagar-recordes">Apagar meus recordes</button>
+    </section>
+  </div>
+</main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div>
+        <p><strong>Só Batatas</strong> — tudo sobre batatas, para quem ama batatas.</p>
+        <p>Textos e ilustrações originais, sob licença <a href="sobre.html#licencas">CC BY 4.0</a>. Código sob licença MIT.</p>
+        <p>Conteúdo educativo: não substitui orientação de nutricionista, médico ou agrônomo.</p>
+        <p>© <span id="ano">2026</span> Só Batatas · Sem cookies, sem anúncios, sem rastreadores.</p>
+      </div>
+      <ul>
+        <li><a href="receitas.html?nivel=pratica">Receitas práticas</a></li>
+        <li><a href="receitas.html?nivel=complexa">Receitas complexas</a></li>
+        <li><a href="ciencia.html">Ciência da batata</a></li>
+        <li><a href="sobre.html">Sobre, licenças e fontes</a></li><li><a href="historia.html">História da batata</a></li><li><a href="curiosidades.html">Curiosidades</a></li><li><a href="cultivo.html">Da Horta à Mesa</a></li><li><a href="jogos.html">Jogos</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
