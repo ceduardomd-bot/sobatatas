@@ -35,7 +35,7 @@ História e Curiosidades também estão no rodapé. A página 404 é somente uma
 
 ## Organização técnica
 
-Continuam 10 arquivos HTML principais, 44 receitas e 52 endereços no sitemap.xml. Nada foi publicado. As quatro imagens realistas são de IA, com até 200 KB cada. A revisão factual integral continua pendente.
+Continuam 10 arquivos HTML principais, 44 receitas e 52 endereços no sitemap.xml. Nada foi publicado. As quatro imagens realistas são de IA, com até 200 KB cada. A revisão factual foi feita em 24/12/2026 (veja REVISAO-DE-CONTEUDO.md).
 
 ## Mapa para mecanismos de busca
 

@@ -96,4 +96,4 @@ Depois que o DNS propagar, marque *Settings → Pages → Enforce HTTPS*.
 
 ## Atualização visual — 21/12/2026
 
-Visual Receitas de Casa aplicado a todas as páginas, com cabeçalho bege em tom de batata. Menu simplificado em cinco entradas; receitas em cinco grupos. As quatro imagens realistas de IA têm até 200 KB cada. Veja MAPA-DO-SITE.md, CREDITOS.md e PROMPTS-IMAGENS.md. A revisão factual integral permanece pendente.
+Visual Receitas de Casa aplicado a todas as páginas, com cabeçalho bege em tom de batata. Menu simplificado em cinco entradas; receitas em cinco grupos. As quatro imagens realistas de IA têm até 200 KB cada. Veja MAPA-DO-SITE.md, CREDITOS.md e PROMPTS-IMAGENS.md. A revisão de conteúdo (receitas e páginas, com fontes) foi feita em 24/12/2026: veja REVISAO-DE-CONTEUDO.md.

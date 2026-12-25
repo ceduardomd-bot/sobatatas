@@ -60,9 +60,9 @@ window.RECEITAS.push(
       'Aqueça o azeite em fogo médio-baixo e cozinhe batatas e cebola, borbulhando suavemente, por 20 a 25 minutos, até ficarem macias sem dourar.',
       'Escorra bem, reservando o azeite.',
       'Bata os ovos com sal, junte as batatas ainda quentes e deixe descansar 10 minutos.',
-      'Aqueça 2 colheres do azeite em uma frigideira de 22 a 24 cm, em fogo médio. Despeje a mistura e mexa as bordas por 1 minuto.',
+      'Aqueça 2 colheres (sopa) do azeite em uma frigideira de 22 a 24 cm, em fogo médio. Despeje a mistura e mexa as bordas por 1 minuto.',
       'Deixe firmar por 4 a 5 minutos, soltando as laterais com uma espátula.',
-      'Cubra com um prato maior que a frigideira e vire de uma vez. Deslize a tortilla de volta e cozinhe mais 2 a 4 minutos.',
+      'Cubra com um prato maior que a frigideira e vire de uma vez, segurando o cabo com um pano: pode escorrer azeite quente. Deslize a tortilla de volta e cozinhe mais 2 a 4 minutos.',
       'Sirva morna ou em temperatura ambiente.'
     ],
     dicas: [
@@ -98,12 +98,12 @@ window.RECEITAS.push(
     id: 'pommes-anna',
     titulo: 'Batatas Ana (pommes Anna)',
     resumo: 'Bolo de lâminas de batata em espiral, crocante por fora e macio por dentro.',
-    nivel: 'complexa', dificuldade: 3, categoria: 'assadas', tempo: 90,
+    nivel: 'complexa', dificuldade: 3, categoria: 'assadas', tempo: 110,
     rende: '6 porções', batata: 'Farinhenta ou intermediária', origem: 'França (século XIX)',
     tags: ['forno', 'técnica', 'sem glúten', 'vegetariana'],
     ingredientes: [
       '1,2 kg de batatas',
-      '150 g de manteiga clarificada (ou ghee)',
+      '200 g de manteiga sem sal, para clarificar (rende cerca de 150 g), ou 150 g de ghee',
       'Sal e pimenta-do-reino',
       'Folhas de tomilho (opcional)'
     ],
@@ -112,7 +112,7 @@ window.RECEITAS.push(
       'Descasque e fatie as batatas com 2 mm no fatiador. Não lave: o amido cola as camadas. Apenas seque com um pano.',
       'Pincele uma frigideira de ferro (ou que vá ao forno) de 24 cm com manteiga.',
       'Arrume a primeira camada em espiral, com as fatias sobrepostas. Esta camada será a face de cima do prato, então capriche.',
-      'Continue as camadas, pincelando manteiga e temperando a cada uma, e pressione com as mãos.',
+      'Continue as camadas, pincelando manteiga e temperando cada uma com sal, pimenta e, se usar, tomilho. Pressione com as mãos.',
       'Leve ao fogo médio por 8 a 10 minutos, para começar a dourar a base.',
       'Cubra com papel-manteiga e um peso (outra panela) e asse por 40 minutos. Retire o peso e asse mais 15 a 20 minutos.',
       'Descanse 5 minutos, escorra o excesso de gordura com cuidado e desenforme em um prato. Corte em fatias, como bolo.'
@@ -134,7 +134,7 @@ window.RECEITAS.push(
     preparo: [
       'Corte as batatas em blocos retangulares ou ovais regulares e fatie com exatos 3 mm no fatiador. A espessura uniforme é tudo.',
       'Lave as fatias e seque muito bem.',
-      'Prepare duas panelas de óleo: uma a 150–160 °C e outra a 190–200 °C.',
+      'Prepare duas panelas de óleo, cada uma com termômetro: uma a 150–160 °C e outra a 190–200 °C.',
       'Frite poucas fatias por vez na panela mais fria, chacoalhando a panela sem parar para o óleo banhar as fatias, por 4 a 6 minutos.',
       'Quando as bordas começarem a formar bolhas, passe imediatamente para a panela quente. Em segundos elas devem inflar.',
       'Frite até dourar e escorra. As que não incharem viram ótimas batatas chips.',
@@ -144,7 +144,7 @@ window.RECEITAS.push(
       'Duas panelas de óleo quente exigem cozinha livre, cabos virados para dentro e crianças longe.',
       'Mesmo profissionais perdem parte das fatias. Faça a mais.'
     ],
-    ciencia: 'A primeira fritura sela as duas faces com uma película impermeável. No choque com o óleo muito quente, a água de dentro vira vapor de uma vez e, sem ter por onde sair, separa as duas faces como um balão.'
+    ciencia: 'A primeira fritura forma nas duas faces uma película seca e firme, que deixa pouco vapor passar. No choque com o óleo muito quente, a água de dentro vira vapor mais depressa do que consegue escapar e separa as duas faces como um balão.'
   },
   {
     id: 'batatas-fondant',
@@ -232,7 +232,7 @@ window.RECEITAS.push(
         '40 g de manteiga',
         '50 g de parmesão ralado',
         'Sal, noz-moscada e salsinha',
-        '100 g de presunto picado (opcional)'
+        '100 g de presunto picado (opcional; sem ele, a receita é vegetariana)'
       ] },
       { grupo: 'Empanamento', itens: [
         'Farinha de trigo',
@@ -263,7 +263,7 @@ window.RECEITAS.push(
         '300 g de batatas cozidas e espremidas, mornas',
         'Cerca de 500 g de farinha de trigo',
         '10 g de fermento biológico seco',
-        '240 ml de leite morno',
+        '150 ml de leite morno (a batata já traz muita água)',
         '1 ovo',
         '60 ml de óleo (ou 50 g de manteiga)',
         '2 colheres (sopa) de açúcar',
@@ -271,7 +271,7 @@ window.RECEITAS.push(
       ] },
       { grupo: 'Recheio e acabamento', itens: [
         'Requeijão cremoso firme ou frango desfiado temperado',
-        '1 gema batida com 1 colher de leite'
+        '1 gema batida com 1 colher (sopa) de leite'
       ] }
     ],
     preparo: [
@@ -290,7 +290,7 @@ window.RECEITAS.push(
     titulo: 'Pierogi de batata e queijo',
     resumo: 'Pasteizinhos cozidos de massa fina com recheio de batata, queijo fresco e cebola dourada.',
     nivel: 'complexa', dificuldade: 3, categoria: 'massas', tempo: 120,
-    rende: 'cerca de 40 unidades', batata: 'Farinhenta', origem: 'Polônia',
+    rende: 'cerca de 50 unidades', batata: 'Farinhenta', origem: 'Polônia',
     tags: ['massa', 'congela bem', 'vegetariana'],
     ingredientes: [
       { grupo: 'Massa', itens: [
@@ -306,16 +306,16 @@ window.RECEITAS.push(
         '1 cebola grande picada, dourada em manteiga',
         'Sal e bastante pimenta-do-reino'
       ] },
-      { grupo: 'Para servir', itens: ['Cebola dourada em manteiga', 'Creme azedo ou coalhada'] }
+      { grupo: 'Para servir', itens: ['1 cebola em tiras, dourada em manteiga', 'Creme azedo ou coalhada'] }
     ],
     preparo: [
-      'Recheio: misture o purê ainda morno, a ricota e metade da cebola dourada. Tempere bem e deixe esfriar.',
+      'Recheio: misture o purê ainda morno, a ricota e a cebola picada dourada. Tempere bem e deixe esfriar.',
       'Massa: misture farinha e sal, junte ovo e óleo e acrescente a água aos poucos até formar uma massa macia.',
       'Sove por 5 a 8 minutos até ficar lisa. Cubra e descanse 30 minutos.',
       'Abra a massa bem fina (cerca de 2 mm) e corte discos de 7 a 8 cm.',
-      'Coloque 1 colher (chá) de recheio no centro, dobre em meia-lua e aperte bem as bordas, sem deixar ar dentro.',
+      'Coloque 1 colher (sopa) rasa de recheio no centro, dobre em meia-lua e aperte bem as bordas, sem deixar ar dentro.',
       'Cozinhe em água fervente com sal, em levas. Quando subirem, conte 2 a 3 minutos e retire.',
-      'Sirva com a cebola dourada restante e creme azedo. Se quiser, doure os pierogi cozidos na frigideira com manteiga.'
+      'Sirva com a cebola em tiras dourada e creme azedo. Se quiser, doure os pierogi cozidos na frigideira com manteiga.'
     ],
     dicas: ['Congele crus, separados em bandeja enfarinhada; depois guarde em saco e cozinhe direto do congelador.']
   },
@@ -324,11 +324,11 @@ window.RECEITAS.push(
     titulo: 'Causa limenha',
     resumo: 'Terrina fria de purê temperado com limão e pimenta amarela, recheada de frango e abacate.',
     nivel: 'complexa', dificuldade: 2, categoria: 'saladas', tempo: 60, espera: '1 h na geladeira',
-    rende: '6 porções', batata: 'Amarela e farinhenta', origem: 'Peru',
+    rende: '6 porções', batata: 'Amarela e farinhenta (no Peru, a papa amarilla; aqui, Asterix ou outra de polpa amarelada e seca)', origem: 'Peru',
     tags: ['entrada', 'fria', 'sem glúten'],
     ingredientes: [
       { grupo: 'Massa de batata', itens: [
-        '1 kg de batatas de polpa amarela',
+        '1 kg de batatas de polpa amarela e farinhenta',
         '3 a 4 colheres (sopa) de pasta de pimenta amarela (ají amarillo) ou pimenta amarela batida',
         'Suco de 2 limões',
         '1/3 de xícara de óleo',
@@ -348,13 +348,14 @@ window.RECEITAS.push(
       'Misture frango, maionese e cebola.',
       'Forre uma forma (ou aro) com filme. Faça uma camada de batata, uma de frango, uma de abacate e termine com batata.',
       'Leve à geladeira por 1 hora, desenforme e decore com ovos e azeitonas.'
-    ]
+    ],
+    dicas: ['Prato frio com frango e maionese: mantenha na geladeira e não deixe mais de 2 horas fora dela. Consuma em até 2 dias.']
   },
   {
     id: 'batata-mil-folhas',
     titulo: 'Batata mil-folhas crocante',
     resumo: 'Dezenas de lâminas assadas, prensadas, cortadas em barras e fritas até cada camada estalar.',
-    nivel: 'complexa', dificuldade: 3, categoria: 'fritas', tempo: 150, espera: '6 h ou uma noite prensando na geladeira',
+    nivel: 'complexa', dificuldade: 3, categoria: 'fritas', tempo: 180, espera: '30 min para esfriar e 6 h (ou uma noite) prensando na geladeira',
     rende: 'cerca de 16 barras', batata: 'Farinhenta, grande',
     tags: ['técnica', 'festa', 'sem glúten', 'faça antes'],
     ingredientes: [
@@ -382,7 +383,7 @@ window.RECEITAS.push(
     titulo: 'Batata frita de três cozimentos',
     resumo: 'Cozida, frita em baixa temperatura e frita de novo: a casca mais crocante que uma batata pode ter.',
     nivel: 'complexa', dificuldade: 3, categoria: 'fritas', tempo: 120, espera: '2 h de resfriamento entre as etapas',
-    rende: '4 a 6 porções', batata: 'Farinhenta, com alta matéria seca',
+    rende: '4 a 6 porções', batata: 'Farinhenta, com alta matéria seca (ex.: Asterix)',
     tags: ['fritura', 'técnica', 'sem glúten', 'vegana'],
     ingredientes: [
       '1,5 kg de batatas farinhentas',
@@ -395,16 +396,20 @@ window.RECEITAS.push(
       'Retire com cuidado para uma grade e deixe secar e esfriar. Leve ao congelador por 1 hora para tirar umidade.',
       'Primeira fritura a 130–140 °C por 5 a 8 minutos, até formar uma película seca, sem cor. Escorra.',
       'Esfrie de novo (congelador por 1 hora).',
-      'Segunda fritura a 180–190 °C por 4 a 7 minutos, até dourar. Escorra e salgue.'
+      'Segunda fritura a 180–190 °C por 4 a 7 minutos, até ficar dourado-claro, sem escurecer. Escorra e salgue.'
     ],
-    ciencia: 'As rachaduras do cozimento em água viram pontos extras de crocância. O frio do congelador expulsa a umidade da superfície. Cada etapa tira mais água da casca, que é o que a deixa vítrea e crocante.'
+    dicas: [
+      'Batata que sai do congelador pode ter gelo na superfície. Tire com papel-toalha e ponha no óleo aos poucos, em panela funda, com o óleo até no máximo a metade.',
+      'Pare no dourado-claro: batata frita muito escura tem mais acrilamida.'
+    ],
+    ciencia: 'As rachaduras do cozimento em água viram pontos extras de crocância. No congelador, o ar frio e seco retira umidade da superfície. Cada etapa tira mais água da casca, que é o que a deixa vítrea e crocante.'
   },
   {
     id: 'knodel-batata',
     titulo: 'Bolinhos alemães de batata (Kartoffelknödel)',
     resumo: 'Bolinhos cozidos feitos de batata crua e cozida, com croutons no centro.',
     nivel: 'complexa', dificuldade: 3, categoria: 'massas', tempo: 80,
-    rende: '8 bolinhos', batata: 'Farinhenta', origem: 'Alemanha (Baviera e Turíngia)',
+    rende: '8 bolinhos', batata: 'Farinhenta', origem: 'Alemanha (Francônia, na Baviera, e Turíngia)',
     tags: ['acompanhamento', 'assados', 'vegetariana'],
     ingredientes: [
       '1 kg de batatas farinhentas (metade será usada crua, metade cozida)',
@@ -423,6 +428,7 @@ window.RECEITAS.push(
       'Com as mãos molhadas, forme 8 bolas com 3 ou 4 croutons no centro de cada uma.',
       'Cozinhe em água com sal em fervura bem suave, sem borbulhas fortes, por 20 minutos. Sirva com molho de carne assada.'
     ],
+    dicas: ['Meio a meio de batata crua e cozida é o jeito da Francônia. Na Turíngia usam cerca de 2/3 de batata crua, e o bolinho fica mais firme.'],
     ciencia: 'O purê quente cozinha parcialmente a batata crua e o amido extraído funciona como liga, sem farinha.'
   },
   {

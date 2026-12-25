@@ -13,13 +13,13 @@ window.RECEITAS.push(
     id: 'batata-cozida-perfeita',
     titulo: 'Batata cozida perfeita',
     resumo: 'A base de tudo: macia por inteiro, sem desmanchar por fora e sem ficar crua no meio.',
-    nivel: 'pratica', dificuldade: 1, categoria: 'basicos', tempo: 30,
+    nivel: 'pratica', dificuldade: 1, categoria: 'basicos', tempo: 40,
     rende: '4 porções', batata: 'Qualquer (cerosa para saladas)',
     tags: ['básico', 'cozida', 'sem glúten', 'vegana'],
     ingredientes: [
       '1 kg de batatas',
       'Água fria suficiente para cobrir com 2 cm de folga',
-      '1 colher (sopa) de sal para cada litro de água (cerca de 10 g/L)'
+      '2 colheres (chá) de sal para cada litro de água (cerca de 10 g/L)'
     ],
     preparo: [
       'Lave bem as batatas. Para preservar sabor e nutrientes, cozinhe com casca; descasque depois, se quiser.',
@@ -31,7 +31,8 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Fervura violenta bate as batatas umas nas outras e desmancha a parte de fora antes de o centro cozinhar.',
-      'Para salada, tire do fogo quando a faca entrar com uma leve resistência: elas terminam de cozinhar no próprio calor.'
+      'Para salada, tire do fogo quando a faca entrar com uma leve resistência: elas terminam de cozinhar no próprio calor.',
+      'Corte fora brotos e partes verdes com folga antes de cozinhar. Batata muito verde, ou que amarga na boca, vai para o lixo: o cozimento não elimina a solanina.'
     ],
     ciencia: 'Começando na água fria, o calor chega ao centro aos poucos, junto com a parte de fora. Na água já fervendo, a superfície cozinha demais (e se desfaz) enquanto o miolo ainda está duro.'
   },
@@ -39,7 +40,7 @@ window.RECEITAS.push(
     id: 'pure-classico',
     titulo: 'Purê de batata clássico',
     resumo: 'Cremoso, amanteigado e sem grude: o purê de domingo, feito do jeito certo.',
-    nivel: 'pratica', dificuldade: 1, categoria: 'pures', tempo: 40,
+    nivel: 'pratica', dificuldade: 1, categoria: 'pures', tempo: 45,
     rende: '4 porções', batata: 'Farinhenta (ex.: Asterix)',
     tags: ['purê', 'acompanhamento', 'sem glúten', 'vegetariana'],
     ingredientes: [
@@ -51,7 +52,7 @@ window.RECEITAS.push(
       'Pimenta-do-reino branca (opcional)'
     ],
     preparo: [
-      'Descasque e corte as batatas em pedaços iguais. Cozinhe partindo de água fria com sal até ficarem bem macias (cerca de 20 minutos).',
+      'Descasque e corte as batatas em pedaços iguais. Cozinhe partindo de água fria com sal até ficarem bem macias (15 a 20 minutos depois de ferver).',
       'Escorra e devolva à panela por 1 a 2 minutos em fogo baixo, mexendo, para secar.',
       'Passe as batatas ainda quentes pelo espremedor.',
       'Incorpore a manteiga com uma espátula até derreter por completo.',
@@ -84,7 +85,7 @@ window.RECEITAS.push(
       'Opcional, para mais crocância: cozinhe os pedaços por 8 minutos em água fervente com sal, escorra e chacoalhe na panela para arranhar a superfície.',
       'Misture as batatas com azeite, sal, pimenta e os dentes de alho.',
       'Espalhe na assadeira quente em uma única camada, sem amontoar.',
-      'Asse por 20 minutos, vire os pedaços, junte o alecrim e asse mais 20 a 25 minutos, até dourar bem.',
+      'Asse por 20 minutos, vire os pedaços, junte o alecrim e asse mais 20 a 25 minutos, até dourar, sem deixar escurecer.',
       'Esprema o alho assado sobre as batatas na hora de servir.'
     ],
     dicas: [
@@ -96,7 +97,7 @@ window.RECEITAS.push(
     id: 'batata-smash',
     titulo: 'Batata smash (amassada e assada)',
     resumo: 'Batatinhas cozidas, esmagadas e assadas até as bordas virarem renda crocante.',
-    nivel: 'pratica', dificuldade: 1, categoria: 'assadas', tempo: 55,
+    nivel: 'pratica', dificuldade: 1, categoria: 'assadas', tempo: 65,
     rende: '4 porções', batata: 'Pequenas (batata-bolinha), de preferência cerosas',
     tags: ['forno', 'petisco', 'sem glúten', 'vegetariana'],
     ingredientes: [
@@ -120,7 +121,7 @@ window.RECEITAS.push(
     id: 'batata-frita-caseira',
     titulo: 'Batata frita caseira (fritura dupla)',
     resumo: 'O método de duas temperaturas que entrega batata frita sequinha, dourada e macia por dentro.',
-    nivel: 'pratica', dificuldade: 2, categoria: 'fritas', tempo: 60,
+    nivel: 'pratica', dificuldade: 2, categoria: 'fritas', tempo: 60, espera: '15 min entre as duas frituras (mais 30 min se deixar de molho)',
     rende: '4 porções', batata: 'Farinhenta (ex.: Asterix, Bintje)',
     tags: ['fritura', 'petisco', 'sem glúten', 'vegana'],
     ingredientes: [
@@ -134,7 +135,7 @@ window.RECEITAS.push(
       'Seque muito bem com um pano limpo. Água no óleo quente espirra e impede a crocância.',
       'Primeira fritura: aqueça o óleo a 150–160 °C e frite em porções pequenas por 5 a 7 minutos, sem deixar dourar, até ficarem macias. Escorra.',
       'Deixe os palitos esfriarem por pelo menos 15 minutos (podem ficar até algumas horas na geladeira).',
-      'Segunda fritura: aqueça o óleo a 180–190 °C e frite por 2 a 4 minutos, até dourar.',
+      'Segunda fritura: aqueça o óleo a 175–180 °C e frite por 2 a 4 minutos, até dourar.',
       'Escorra sobre uma grade ou papel absorvente e salgue na hora.'
     ],
     dicas: [
@@ -143,7 +144,7 @@ window.RECEITAS.push(
       'Sem termômetro: na primeira fritura o óleo borbulha suave em volta do palito; na segunda, borbulha forte na hora.',
       'Frite até ficar dourado-claro, não marrom (ver "acrilamida" na página Ciência).'
     ],
-    ciencia: 'A primeira fritura, mais fria, cozinha o interior e forma uma película seca. A segunda, mais quente, desidrata rapidamente essa película e a transforma em crosta crocante antes que o interior absorva óleo demais.'
+    ciencia: 'A primeira fritura, mais fria, cozinha o interior e gelatiniza o amido da superfície. No descanso, essa camada firma. A segunda, mais quente, desidrata rápido a camada e a transforma em crosta crocante, enquanto o miolo segue macio. Boa parte do óleo entra quando a batata esfria fora da panela, por isso escorrer bem logo ao tirar faz diferença.'
   },
   {
     id: 'batata-air-fryer',
@@ -156,15 +157,16 @@ window.RECEITAS.push(
       '500 g de batatas em palitos de 1 cm',
       '1 colher (sopa) de óleo ou azeite',
       'Sal a gosto',
-      'Páprica ou alho em pó (opcional)'
+      'Páprica ou alho em pó (opcional)',
+      '1 colher (sopa) de vinagre (opcional, para o pré-cozimento)'
     ],
     preparo: [
       'Lave os palitos em água fria e seque muito bem.',
       'Opcional: cozinhe por 4 minutos em água fervente com 1 colher (sopa) de vinagre, escorra e seque. Isso deixa o interior cremoso e o exterior mais firme.',
       'Envolva os palitos no óleo.',
       'Preaqueça a air fryer a 200 °C.',
-      'Asse por 18 a 25 minutos, chacoalhando o cesto a cada 6 a 8 minutos, sem lotar o cesto.',
-      'Tempere com sal (e páprica) assim que sair.'
+      'Asse por 18 a 25 minutos, chacoalhando o cesto a cada 6 a 8 minutos, sem lotar o cesto, até dourar sem escurecer.',
+      'Tempere com sal (e páprica ou alho em pó, se usar) assim que sair.'
     ],
     dicas: ['Faça em levas. Cesto cheio demais produz batata cozida no vapor, não frita.']
   },
@@ -172,7 +174,7 @@ window.RECEITAS.push(
     id: 'batata-saute',
     titulo: 'Batata sauté na manteiga',
     resumo: 'Pré-cozida e dourada na frigideira com manteiga e salsinha. Rápida e elegante.',
-    nivel: 'pratica', dificuldade: 1, categoria: 'assadas', tempo: 30,
+    nivel: 'pratica', dificuldade: 1, categoria: 'assadas', tempo: 35,
     rende: '4 porções', batata: 'Cerosa (ex.: Ágata, Monalisa)',
     tags: ['frigideira', 'acompanhamento', 'sem glúten', 'vegetariana'],
     ingredientes: [
@@ -183,29 +185,30 @@ window.RECEITAS.push(
       'Sal e pimenta-do-reino a gosto'
     ],
     preparo: [
-      'Cozinhe as batatas em água com sal até quase macias (8 a 10 minutos). Escorra e seque bem.',
+      'Cozinhe as batatas em água com sal até quase macias (6 a 8 minutos depois de ferver). Escorra e seque bem.',
       'Aqueça a manteiga com o azeite em uma frigideira grande, em fogo médio-alto.',
       'Junte as batatas em uma camada e deixe dourar sem mexer por 3 a 4 minutos.',
       'Vire e doure os outros lados, no total de 8 a 10 minutos.',
       'Tempere com sal, pimenta e salsinha e sirva.'
     ],
-    dicas: ['O azeite junto da manteiga evita que ela queime tão rápido.']
+    dicas: ['O azeite não impede a manteiga de queimar: quem queima são os sólidos do leite, na mesma temperatura. Use fogo médio-alto, não alto. Para fogo mais forte, troque a manteiga por manteiga clarificada (ghee).']
   },
   {
     id: 'salada-batata-maionese',
     titulo: 'Salada de batata com maionese',
     resumo: 'A clássica das festas brasileiras, com batata no ponto certo e tempero que penetra.',
-    nivel: 'pratica', dificuldade: 1, categoria: 'saladas', tempo: 45, espera: '1 h na geladeira',
+    nivel: 'pratica', dificuldade: 1, categoria: 'saladas', tempo: 45, espera: '30 a 40 min para esfriar e 1 h na geladeira',
     rende: '6 porções', batata: 'Cerosa (ex.: Ágata)',
     tags: ['salada', 'festa', 'sem glúten', 'vegetariana'],
     ingredientes: [
       '1 kg de batatas em cubos de 2 cm',
       '2 cenouras em cubos pequenos',
-      '1 xícara de ervilhas',
+      '1 xícara de ervilhas frescas ou congeladas',
       '3 ovos cozidos picados',
       '1/2 cebola roxa bem picada',
       '1 xícara (cerca de 200 g) de maionese',
-      '1 colher (sopa) de vinagre ou suco de limão',
+      '1 colher (sopa) de vinagre para a água do cozimento',
+      '1 colher (sopa) de vinagre ou suco de limão para temperar',
       '2 colheres (sopa) de salsinha ou cebolinha',
       'Sal e pimenta-do-reino a gosto',
       '1 maçã verde em cubos (opcional)'
@@ -213,13 +216,13 @@ window.RECEITAS.push(
     preparo: [
       'Cozinhe batatas e cenouras em água fria com sal e 1 colher (sopa) de vinagre até ficarem macias, mas firmes (10 a 12 minutos depois de ferver). Nos últimos 2 minutos, junte as ervilhas.',
       'Escorra e, ainda mornas, tempere com o vinagre (ou limão) e um pouco de sal.',
-      'Deixe esfriar completamente.',
+      'Espalhe em uma assadeira para esfriar mais rápido e leve à geladeira assim que estiver fria (no máximo 2 horas fora dela).',
       'Misture a maionese, a cebola, os ovos, as ervas e a maçã, se usar.',
       'Acerte o sal e a pimenta e leve à geladeira por 1 hora antes de servir.'
     ],
     dicas: [
       'Mantenha refrigerada e não deixe fora da geladeira por mais de 2 horas (1 hora em dias muito quentes).',
-      'Maionese caseira com ovo cru aumenta o risco de salmonela; prefira maionese industrializada para crianças, gestantes e idosos.'
+      'Maionese caseira com ovo cru aumenta o risco de salmonela; prefira maionese industrializada (feita com ovo pasteurizado) para crianças, gestantes, idosos e pessoas com imunidade baixa.'
     ],
     ciencia: 'O vinagre na água de cozimento ajuda a pectina das paredes celulares a resistir, e os cubos não se desmancham. Batata morna absorve tempero melhor do que fria.'
   },
@@ -239,7 +242,7 @@ window.RECEITAS.push(
       'Descasque e rale as batatas no ralo grosso ou corte em tiras bem finas no fatiador (mandolina) com lâmina de juliana.',
       'Lave em várias águas até a água sair limpa.',
       'Seque com extremo cuidado: centrífuga de salada e depois um pano limpo.',
-      'Aqueça o óleo a 170–175 °C e frite em pequenas porções, mexendo, por 2 a 4 minutos, até dourar.',
+      'Aqueça o óleo a 170–175 °C e frite em pequenas porções, mexendo, por 2 a 4 minutos, até ficar dourado-claro (fios escuros amargam).',
       'Escorra sobre papel absorvente e salgue enquanto quente.',
       'Depois de fria, guarde em pote hermético por até 5 dias.'
     ],
@@ -252,7 +255,7 @@ window.RECEITAS.push(
     id: 'batata-assada-recheada',
     titulo: 'Batata assada recheada',
     resumo: 'Batata grande assada inteira até a casca estalar, aberta e recheada. Refeição completa.',
-    nivel: 'pratica', dificuldade: 1, categoria: 'principais', tempo: 80,
+    nivel: 'pratica', dificuldade: 1, categoria: 'principais', tempo: 90,
     rende: '4 porções', batata: 'Farinhenta, grande (cerca de 300 g)',
     tags: ['forno', 'prato único', 'sem glúten'],
     ingredientes: [
@@ -279,7 +282,8 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Não embrulhe em papel-alumínio se quiser casca crocante: o papel retém vapor.',
-      'Atalho: 8 a 10 minutos no micro-ondas em potência alta (virando na metade) e depois 15 minutos no forno quente.'
+      'Atalho: micro-ondas em potência alta, cerca de 5 minutos por batata grande (4 batatas: 18 a 20 minutos, virando na metade), e depois 15 minutos no forno quente para firmar a casca.',
+      'Sobras vão para a geladeira em até 2 horas, sem papel-alumínio. Batata assada esquecida morna e embrulhada já causou surto de botulismo.'
     ]
   },
   {
@@ -301,7 +305,7 @@ window.RECEITAS.push(
       'Forre uma assadeira com uma camada de sal grosso e coloque as batatas por cima.',
       'Asse por 40 a 50 minutos, até ficarem macias.',
       'Com a mão protegida por um pano dobrado, dê um soco leve em cada batata para abri-la, sem esmagar.',
-      'Aqueça o azeite com o alho e o louro em fogo baixo até o alho perfumar (sem dourar demais).',
+      'Aqueça o azeite com o alho e o louro (ou alecrim) em fogo baixo até o alho perfumar, sem dourar demais.',
       'Regue as batatas com esse azeite e volte ao forno por 10 minutos.'
     ],
     dicas: ['Em Portugal, é o par clássico do bacalhau assado e do polvo à lagareiro.']
@@ -310,7 +314,7 @@ window.RECEITAS.push(
     id: 'sopa-creme-batata-alho-poro',
     titulo: 'Creme de batata com alho-poró',
     resumo: 'Sopa aveludada e reconfortante. Fria, vira a clássica vichyssoise.',
-    nivel: 'pratica', dificuldade: 1, categoria: 'sopas', tempo: 45,
+    nivel: 'pratica', dificuldade: 1, categoria: 'sopas', tempo: 50,
     rende: '4 a 6 porções', batata: 'Farinhenta',
     tags: ['sopa', 'inverno', 'sem glúten', 'vegetariana'],
     ingredientes: [
@@ -319,10 +323,10 @@ window.RECEITAS.push(
       '1 cebola picada',
       '2 dentes de alho',
       '800 g de batatas em cubos',
-      '1,2 L de caldo de legumes ou de frango',
+      '1,2 L de caldo de legumes (ou de frango, se não precisar ser vegetariana)',
       '200 ml de creme de leite ou leite',
       'Sal, pimenta-do-reino e noz-moscada a gosto',
-      'Cebolinha para servir'
+      'Cebolinha e azeite para servir'
     ],
     preparo: [
       'Lave bem o alho-poró fatiado em uma tigela com água: terra costuma ficar entre as camadas.',
@@ -333,7 +337,7 @@ window.RECEITAS.push(
       'Sirva com cebolinha e um fio de azeite.'
     ],
     dicas: [
-      'Para a versão fria (vichyssoise), use creme de leite fresco, gele por algumas horas e sirva com cebolinha.',
+      'Para a versão fria (vichyssoise), use creme de leite fresco, esfrie a panela rápido (dentro de uma bacia com água e gelo), gele por algumas horas e sirva com cebolinha.',
       'Bater demais deixa a sopa elástica. Pare assim que ficar lisa.'
     ]
   },
@@ -341,7 +345,7 @@ window.RECEITAS.push(
     id: 'bolinho-batata-queijo',
     titulo: 'Bolinho de batata com queijo',
     resumo: 'Purê firme, recheio de queijo derretido e casquinha crocante. Frito ou na air fryer.',
-    nivel: 'pratica', dificuldade: 2, categoria: 'petiscos', tempo: 60,
+    nivel: 'pratica', dificuldade: 2, categoria: 'petiscos', tempo: 60, espera: 'Cozinhar e esfriar as batatas antes (de preferência na véspera, guardadas na geladeira)',
     rende: 'cerca de 20 bolinhos', batata: 'Farinhenta',
     tags: ['salgado', 'festa', 'vegetariana', 'air fryer'],
     ingredientes: [
@@ -395,8 +399,8 @@ window.RECEITAS.push(
     id: 'rosti',
     titulo: 'Rösti',
     resumo: 'Disco de batata ralada dourado na frigideira, crocante por fora e macio por dentro.',
-    nivel: 'pratica', dificuldade: 2, categoria: 'assadas', tempo: 40, espera: 'Algumas horas (ou uma noite) para a batata pré-cozida esfriar',
-    rende: '2 a 3 porções', batata: 'Farinhenta ou intermediária', origem: 'Suíça',
+    nivel: 'pratica', dificuldade: 2, categoria: 'assadas', tempo: 45, espera: 'Algumas horas (ou uma noite) para a batata pré-cozida esfriar',
+    rende: '2 a 3 porções', batata: 'Cerosa ou intermediária (ex.: Ágata, Monalisa)', origem: 'Suíça',
     tags: ['frigideira', 'café da manhã', 'sem glúten', 'vegetariana'],
     ingredientes: [
       '600 g de batatas',
@@ -406,7 +410,7 @@ window.RECEITAS.push(
     preparo: [
       'Cozinhe as batatas com casca até ficarem quase macias (cerca de 12 minutos depois de ferver). Esfrie e, de preferência, deixe na geladeira por algumas horas ou de um dia para o outro.',
       'Descasque e rale no ralo grosso. Tempere com sal e pimenta.',
-      'Aqueça 2 colheres de gordura em uma frigideira antiaderente de 24 cm em fogo médio.',
+      'Aqueça 2 colheres (sopa) da gordura em uma frigideira antiaderente de 24 cm em fogo médio.',
       'Espalhe a batata, pressione levemente para formar um disco e cozinhe por 10 a 12 minutos, chacoalhando de vez em quando, até dourar embaixo.',
       'Deslize o rösti para um prato, cubra com a frigideira virada e vire tudo de uma vez.',
       'Junte o restante da gordura pela borda e doure o outro lado por 8 a 10 minutos.'
@@ -432,7 +436,7 @@ window.RECEITAS.push(
     ],
     preparo: [
       'Cozinhe batatas, cebola e alho na água com sal por cerca de 25 minutos, até desmancharem.',
-      'Bata até virar um creme liso e junte o azeite.',
+      'Bata com mixer até virar um creme liso e junte o azeite. No liquidificador, bata em partes, enchendo até a metade e segurando a tampa com um pano.',
       'Doure a linguiça em uma frigideira, sem óleo, e reserve.',
       'Com o caldo fervendo, junte a couve e cozinhe só 3 a 5 minutos, para ela ficar verde viva.',
       'Sirva com rodelas de linguiça e um fio de azeite.'
@@ -465,7 +469,7 @@ window.RECEITAS.push(
     id: 'salada-batata-alema',
     titulo: 'Salada de batata alemã',
     resumo: 'Sem maionese: batata morna com vinagrete quente de bacon, cebola e mostarda.',
-    nivel: 'pratica', dificuldade: 1, categoria: 'saladas', tempo: 45, espera: '20 min para absorver o tempero',
+    nivel: 'pratica', dificuldade: 1, categoria: 'saladas', tempo: 50, espera: '20 min para absorver o tempero',
     rende: '4 a 6 porções', batata: 'Cerosa', origem: 'Alemanha (sul)',
     tags: ['salada', 'churrasco', 'sem glúten'],
     ingredientes: [
@@ -536,12 +540,12 @@ window.RECEITAS.push(
     ],
     preparo: [
       'Prepare um purê com batatas, manteiga, leite, sal e noz-moscada (veja a receita “Purê de batata clássico”).',
-      'Refogue cebola e alho, junte a carne e cozinhe em fogo alto até dourar, soltando os grumos.',
+      'Refogue cebola e alho, junte a carne e cozinhe em fogo alto, soltando os grumos, até dourar e não restar nenhuma parte rosada.',
       'Acrescente o tomate e cozinhe por 10 minutos. Tempere e finalize com cheiro-verde.',
       'Em um refratário, espalhe a carne e cubra com o purê.',
       'Cubra com queijo e leve ao forno a 200 °C por cerca de 20 minutos, até gratinar.'
     ],
-    dicas: ['Versão clássica nordestina: troque a carne moída por carne-seca dessalgada e desfiada.']
+    dicas: ['O escondidinho clássico nordestino leva carne-seca dessalgada e desfiada sob purê de macaxeira (mandioca). A carne-seca também funciona com este purê de batata.']
   },
   {
     id: 'latkes',
@@ -564,7 +568,7 @@ window.RECEITAS.push(
       'Coloque em um pano limpo e torça com força sobre uma tigela para retirar o líquido.',
       'Deixe o líquido descansar 5 minutos: o amido se deposita no fundo. Descarte a água e guarde o amido.',
       'Misture batata, cebola, ovos, farinha, o amido reservado, sal e pimenta.',
-      'Aqueça 1 cm de óleo a cerca de 180 °C. Frite colheradas achatadas por 3 a 4 minutos de cada lado.',
+      'Aqueça 1 cm de óleo a cerca de 180 °C. Frite colheradas achatadas por 3 a 4 minutos de cada lado, até dourar sem escurecer.',
       'Escorra sobre uma grade e sirva com creme azedo ou compota de maçã.'
     ],
     ciencia: 'O amido recuperado do líquido funciona como cola natural, ajudando a massa a ficar unida mesmo com pouca farinha.'
@@ -614,8 +618,8 @@ window.RECEITAS.push(
       'Preaqueça o forno a 220 °C. Descasque as batatas (ou mantenha a casca bem lavada).',
       'Coloque cada batata entre dois palitos de churrasco ou cabos de colher de pau: eles fazem a faca parar antes do fim.',
       'Faça cortes a cada 3 mm, sem atravessar. Lave em água corrente abrindo levemente as lâminas e seque.',
-      'Misture manteiga, azeite e alho. Pincele as batatas e tempere com sal.',
-      'Asse por 30 minutos. Pincele de novo, deixando a gordura escorrer entre as lâminas.',
+      'Misture a manteiga e o azeite. Pincele as batatas com metade da mistura e tempere com sal e pimenta.',
+      'Asse por 30 minutos. Junte o alho ao restante da gordura e pincele de novo, deixando escorrer entre as lâminas. (Alho desde o início queima e amarga.)',
       'Asse mais 25 a 35 minutos, até dourar e as lâminas se abrirem. Polvilhe parmesão e ervas nos últimos 5 minutos.'
     ]
   },
@@ -629,7 +633,7 @@ window.RECEITAS.push(
     ingredientes: [
       { grupo: 'Batatas', itens: [
         '1 kg de batatas em cubos de 2 a 3 cm',
-        'Óleo para fritar (ou 3 colheres de azeite para o forno)',
+        'Óleo para fritar (ou 3 colheres (sopa) de azeite para o forno)',
         'Sal'
       ] },
       { grupo: 'Molho bravo', itens: [
@@ -644,7 +648,7 @@ window.RECEITAS.push(
     ],
     preparo: [
       'Cozinhe os cubos por 5 minutos em água fervente com sal. Escorra e seque bem.',
-      'Frite em duas etapas: 6 a 8 minutos a 150 °C, escorra, e depois a 185 °C até dourar. (Ou asse com azeite a 220 °C por 35 minutos, virando.)',
+      'Frite em duas etapas: 6 a 8 minutos a 150 °C, escorra, e depois a 175–180 °C até dourar, sem escurecer. (Ou asse com azeite a 220 °C por 35 minutos, virando.)',
       'Molho: aqueça o azeite, junte a farinha e mexa por 1 minuto.',
       'Abaixe o fogo, junte a páprica doce e a picante e mexa por 20 segundos (páprica queimada amarga).',
       'Acrescente o caldo aos poucos, mexendo, e cozinhe 3 a 5 minutos até engrossar. Junte o vinagre e acerte o sal.',
@@ -666,7 +670,7 @@ window.RECEITAS.push(
         '120 g de sal grosso (sim, bastante)'
       ] },
       { grupo: 'Mojo vermelho', itens: [
-        '1 pimentão vermelho assado e sem pele (ou 2 colheres de páprica)',
+        '1 pimentão vermelho assado e sem pele, ou em conserva (ou 1 colher (sopa) de páprica doce)',
         '4 dentes de alho',
         '1 colher (chá) de cominho',
         '1 pimenta vermelha pequena (opcional)',
@@ -682,17 +686,20 @@ window.RECEITAS.push(
       'Mojo: bata pimentão, alho, cominho e pimenta; junte o vinagre e o azeite em fio até emulsionar. Acerte o sal.',
       'Sirva as batatas inteiras, com o mojo à parte.'
     ],
-    dicas: ['Coma com casca: é ela que segura o sal. O miolo fica com tempero na medida.']
+    dicas: [
+      'Coma com casca: é ela que segura o sal. O miolo fica com tempero na medida.',
+      'Sobra de mojo (alho cru no azeite): pote fechado na geladeira e consumo em até 4 dias. Não deixe em temperatura ambiente.'
+    ]
   },
   {
     id: 'papa-huancaina',
     titulo: 'Batata à huancaína',
     resumo: 'Fatias de batata cobertas por um creme de queijo e pimenta amarela.',
-    nivel: 'pratica', dificuldade: 1, categoria: 'saladas', tempo: 40,
+    nivel: 'pratica', dificuldade: 1, categoria: 'saladas', tempo: 45,
     rende: '4 porções', batata: 'Amarela e farinhenta', origem: 'Peru',
     tags: ['entrada', 'vegetariana', 'picante'],
     ingredientes: [
-      '800 g de batatas cozidas, descascadas e fatiadas',
+      '800 g de batatas',
       '3 colheres (sopa) de pasta de pimenta amarela (ají amarillo) ou 1 pimentão amarelo + 1 pimenta dedo-de-moça sem sementes',
       '1 colher (sopa) de óleo',
       '1/2 cebola',
@@ -704,7 +711,8 @@ window.RECEITAS.push(
       'Para servir: folhas de alface, 2 ovos cozidos, azeitonas pretas'
     ],
     preparo: [
-      'Refogue pimenta (ou pimentão), cebola e alho no óleo por 5 minutos.',
+      'Cozinhe as batatas com casca, partindo de água fria com sal, até ficarem macias (20 a 25 minutos depois de ferver). Descasque e corte em rodelas grossas.',
+      'Enquanto isso, refogue pimenta (ou pimentão), cebola e alho no óleo por 5 minutos.',
       'Bata no liquidificador com o queijo, o leite e as bolachas até virar um creme espesso. Acerte o sal.',
       'Arrume folhas de alface em uma travessa e distribua as fatias de batata.',
       'Cubra com o molho e decore com ovos e azeitonas.'
@@ -729,12 +737,12 @@ window.RECEITAS.push(
     ],
     preparo: [
       'Preaqueça o forno a 220 °C.',
-      'Misture batatas, cebola e pimentão com azeite, páprica, alho, sal e pimenta.',
+      'Misture batatas, cebola e pimentão com azeite, páprica, sal e pimenta.',
       'Espalhe em uma assadeira grande e asse por 20 minutos.',
-      'Junte a linguiça, misture e asse mais 25 a 30 minutos, mexendo na metade, até tudo dourar.',
+      'Junte a linguiça e o alho, misture e asse mais 25 a 30 minutos, mexendo na metade, até tudo dourar e a linguiça estar cozida por dentro, sem parte rosada.',
       'Finalize com salsinha.'
     ],
-    dicas: ['A gordura da linguiça escorre e ajuda a dourar as batatas: por isso ela entra depois.']
+    dicas: ['A linguiça entra depois porque cozinha mais rápido que a batata e ressecaria. A gordura que ela solta ainda ajuda a dourar os cubos.']
   },
   {
     id: 'batata-ao-curry',
@@ -745,7 +753,7 @@ window.RECEITAS.push(
     tags: ['vegana', 'sem glúten', 'especiarias'],
     ingredientes: [
       '700 g de batatas em cubos de 2 cm',
-      '3 colheres (sopa) de óleo ou ghee',
+      '3 colheres (sopa) de óleo (ou ghee, se não precisar ser vegana)',
       '1 colher (chá) de cominho em grãos',
       '1 colher (chá) de mostarda em grãos (opcional)',
       '1 cebola picada',
