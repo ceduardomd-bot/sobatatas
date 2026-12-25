@@ -1,3 +1,7 @@
+> Imagens atualizadas em 25/12/2026: 38 novas imagens culinárias; todas as 50 receitas têm imagem específica. Dados e visual preservados. Veja IMAGENS-POR-RECEITA.md. Sem publicação.
+
+> Estado atual: em 25/12/2026, a revisão das 44 receitas antigas foi incorporada às 50 fichas. As seis novas foram preservadas. Veja INTEGRACAO-44-E-IMAGENS.md e REVISAO-RECEITAS-ANTIGAS.md. Sem publicação.
+
 # Só Batatas 🥔
 
 Site estático sobre batatas: receitas práticas e complexas, ciência, variedades, cultivo, história e curiosidades. Para quem ama batatas.
@@ -97,3 +101,7 @@ Depois que o DNS propagar, marque *Settings → Pages → Enforce HTTPS*.
 ## Atualização visual — 21/12/2026
 
 Visual Receitas de Casa aplicado a todas as páginas, com cabeçalho bege em tom de batata. Menu simplificado em cinco entradas; receitas em cinco grupos. As quatro imagens realistas de IA têm até 200 KB cada. Veja MAPA-DO-SITE.md, CREDITOS.md e PROMPTS-IMAGENS.md. A revisão factual integral permanece pendente.
+
+## Seis novas receitas — 25/12/2026
+
+Catálogo ampliado de 44 para 50 receitas, com seis SVGs autorais específicos. O visual Receitas de Casa, as fotos WebP existentes e os identificadores das 44 receitas anteriores foram preservados. Consulte SEIS-NOVAS-RECEITAS.md e VALIDACAO-SEIS-RECEITAS.md. Quantidades, rendimentos e tempos das novas fichas são estimativas editoriais, sem ensaio culinário. A auditoria integral das 44 receitas antigas continua pendente nesta cópia; esta atualização não declara aquela revisão incorporada. Nada foi publicado.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Salada de batata e cará com iogurte e ervas</title>
+<desc id="descricao">Cubos de batata, cará e outros tubérculos com molho claro de iogurte e ervas.</desc>
+<rect width="600" height="360" rx="24" fill="#faf3df"/>
+<g stroke="#3f3429" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="300" cy="287" rx="231" ry="35" fill="#e3d7bc" stroke="none"/><ellipse cx="300" cy="267" rx="225" ry="48" fill="#fffdf7"/><ellipse cx="300" cy="267" rx="193" ry="32" fill="none" stroke="#c7b895"/><path d="M155 229l28-12 24 17-6 27-34 1Z" fill="#f5da92"/><path d="M224 207l28-12 24 17-6 27-34 1Z" fill="#e9dcc8"/><path d="M289 241l28-12 24 17-6 27-34 1Z" fill="#e9b77c"/><path d="M355 219l28-12 24 17-6 27-34 1Z" fill="#f0d18a"/><path d="M415 251l28-12 24 17-6 27-34 1Z" fill="#f5da92"/><path d="M220 265l28-12 24 17-6 27-34 1Z" fill="#e9dcc8"/><path d="M181 224q29 24 67 0m42 9q36 31 71-1m-83 30 34 6" fill="none" stroke="#fffdf7" stroke-width="13"/><g transform="rotate(-10 396 183)"><path d="M396 183q-32-41-52-17 14 34 52 17Z" fill="#36584b"/><path d="M396 183q16-44 44-29-2 33-44 29Z" fill="#6d8b5a"/></g><path d="M215 234l8 8m91 7 7-12m54 26 11-3" stroke="#36584b" stroke-width="6"/>
+</g>
+</svg>

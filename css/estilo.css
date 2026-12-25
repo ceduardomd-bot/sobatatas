@@ -165,3 +165,16 @@ caption { text-align: left; font-weight: 700; padding-block: .7rem; }
 .atalhos { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
 .mais-atlas { margin-top: 3rem; padding: 1.5rem; background: #f3ead7; border-radius: 12px; }
 @media(max-width:750px) { .receita-topo .foto-realista { width: 100%; max-width: 420px; } }
+
+/* Imagens editoriais incorporadas em 25/12/2026; visual Receitas de Casa preservado. */
+.imagem-editorial img { border-radius: 14px; height: auto; }
+.imagem-editorial figcaption { margin-top: .6rem; font-size: .9rem; color: #66503a; }
+.galeria-imagens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 1.25rem;
+  margin-block: 1.5rem;
+}
+.galeria-imagens .figura { margin: 0; min-width: 0; }
+.galeria-imagens img { width: 100%; height: auto; }
+.galeria-imagens figcaption { font-weight: 700; }

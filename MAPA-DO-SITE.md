@@ -1,42 +1,25 @@
-# Mapa simples do Só Batatas
+> Estado atual: em 25/12/2026, a revisão das 44 receitas antigas foi incorporada às 50 fichas. As seis novas foram preservadas. Veja INTEGRACAO-44-E-IMAGENS.md e REVISAO-RECEITAS-ANTIGAS.md. Sem publicação.
 
-O site tem cinco entradas no menu. O nome continua Só Batatas.
+# Mapa atual do site — 25/12/2026
 
-    Início
-    ├── Receitas
-    │   ├── O Básico Bem Feito
-    │   ├── Douradas e Crocantes
-    │   ├── Cremosas e Quentinhas
-    │   ├── Frescas e Leves
-    │   └── Pratos que Abraçam
-    ├── Atlas da Batata
-    │   ├── Variedades e usos
-    │   ├── História da batata
-    │   └── Curiosidades
-    ├── A Ciência da Batata
-    ├── Da Horta à Mesa
-    └── Sobre
+São **50 receitas**, **10 HTML principais** e **58 endereços no sitemap.xml**. Visual Receitas de Casa, com o cabeçalho bege e as quatro imagens WebP existentes preservados. Esta é uma atualização local; nada foi publicado.
 
-## Os cinco grupos de receitas
+## Grupos do catálogo
 
-| Grupo | Você encontra | Receitas |
-|---|---|---:|
-| O Básico Bem Feito | Cozidas e preparos simples. | 2 |
-| Douradas e Crocantes | Assadas, fritas e petiscos. | 22 |
-| Cremosas e Quentinhas | Purês, cremes e sopas. | 6 |
-| Frescas e Leves | Saladas e entradas frias. | 4 |
-| Pratos que Abraçam | Pratos principais, massas e pães. | 10 |
+| Grupo | Receitas |
+|---|---:|
+| O Básico Bem Feito | 2 |
+| Douradas e Crocantes | 23 |
+| Cremosas e Quentinhas | 6 |
+| Frescas e Leves | 6 |
+| Pratos que Abraçam | 13 |
 
-São 44 receitas, sem retirar nenhuma. As categorias antigas continuam nos dados; o leitor escolhe entre cinco grupos. Os endereços das receitas foram preservados, e links de filtros antigos continuam funcionando.
+## Endereços
 
-Atlas da Batata reúne variedades e usos, com acesso a História e Curiosidades. A Ciência da Batata reúne composição, preparo e cuidados. Da Horta à Mesa é a página de cultivo, colheita e conservação. Sobre reúne princípios, privacidade e licenças.
+O sitemap reúne oito páginas de conteúdo e as cinquenta fichas de receita. Não inclui a 404, a ficha sem identificador ou as prévias de layout. As URLs continuam previstas para sobatatas.com.br; um sitemap local não publica o site.
 
-História e Curiosidades também estão no rodapé. A página 404 é somente uma tela de erro. As propostas antigas não fazem parte do menu.
+## Expansão
 
-## Organização técnica
+Foram acrescentadas seis fichas e seis SVGs específicos. Os 44 identificadores e objetos anteriores foram preservados. Veja SEIS-NOVAS-RECEITAS.md, CREDITOS.md e VALIDACAO-SEIS-RECEITAS.md. A auditoria integral das 44 fichas antigas continua pendente.
 
-Continuam 10 arquivos HTML principais, 44 receitas e 52 endereços no sitemap.xml. Nada foi publicado. As quatro imagens realistas são de IA, com até 200 KB cada. A revisão factual integral continua pendente.
-
-## Mapa para mecanismos de busca
-
-O arquivo sitemap.xml contém 52 endereços de conteúdo previstos para sobatatas.com.br, incluindo as 44 receitas. A página 404, a receita sem ID e as propostas não entram. Este arquivo é local: o site não foi publicado.
+Histórico: a entrega anterior tinha 44 receitas e 52 endereços. As três propostas permanecem em propostas/ como referência; nenhuma nova proposta foi aplicada nesta expansão.

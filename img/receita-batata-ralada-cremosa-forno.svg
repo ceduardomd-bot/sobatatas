@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Batata ralada cremosa ao forno</title>
+<desc id="descricao">Refratário verde com batata ralada cremosa e cobertura de queijo levemente dourada.</desc>
+<rect width="600" height="360" rx="24" fill="#faf3df"/>
+<g stroke="#3f3429" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="77" y="102" width="446" height="199" rx="34" fill="#36584b"/><path d="M62 162h20m436 0h20" stroke-width="10"/><rect x="96" y="118" width="408" height="155" rx="26" fill="#f5da92"/><path d="M120 152q20-14 39 3m-29 10 44-5" fill="none" stroke="#d6a553" stroke-width="5"/><path d="M190 176q20-14 39 3m-29 10 44-5" fill="none" stroke="#ba8446" stroke-width="5"/><path d="M270 151q20-14 39 3m-29 10 44-5" fill="none" stroke="#d6a553" stroke-width="5"/><path d="M356 174q20-14 39 3m-29 10 44-5" fill="none" stroke="#ba8446" stroke-width="5"/><path d="M424 151q20-14 39 3m-29 10 44-5" fill="none" stroke="#d6a553" stroke-width="5"/><path d="M140 221q20-14 39 3m-29 10 44-5" fill="none" stroke="#ba8446" stroke-width="5"/><path d="M257 218q20-14 39 3m-29 10 44-5" fill="none" stroke="#d6a553" stroke-width="5"/><path d="M370 231q20-14 39 3m-29 10 44-5" fill="none" stroke="#ba8446" stroke-width="5"/><path d="M205 141v121m163-121v121M103 194h391" fill="none" stroke="#e4bb70" stroke-width="2"/>
+</g>
+</svg>

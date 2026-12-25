@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Salada de batata, salmão e rúcula</title>
+<desc id="descricao">Travessa com cubos de batata, lascas de salmão cozido e folhas de rúcula.</desc>
+<rect width="600" height="360" rx="24" fill="#faf3df"/>
+<g stroke="#3f3429" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="300" cy="287" rx="231" ry="35" fill="#e3d7bc" stroke="none"/><ellipse cx="300" cy="267" rx="225" ry="48" fill="#fffdf7"/><ellipse cx="300" cy="267" rx="193" ry="32" fill="none" stroke="#c7b895"/><g transform="rotate(-30 205 224)"><path d="M205 224q-32-41-52-17 14 34 52 17Z" fill="#36584b"/><path d="M205 224q16-44 44-29-2 33-44 29Z" fill="#6d8b5a"/></g><g transform="rotate(30 375 229)"><path d="M375 229q-32-41-52-17 14 34 52 17Z" fill="#36584b"/><path d="M375 229q16-44 44-29-2 33-44 29Z" fill="#6d8b5a"/></g><g transform="rotate(10 300 184)"><path d="M300 184q-32-41-52-17 14 34 52 17Z" fill="#36584b"/><path d="M300 184q16-44 44-29-2 33-44 29Z" fill="#6d8b5a"/></g><path d="M147 231l28-12 24 17-6 27-34 1Z" fill="#f5da92"/><path d="M220 255l28-12 24 17-6 27-34 1Z" fill="#f5da92"/><path d="M302 231l28-12 24 17-6 27-34 1Z" fill="#f5da92"/><path d="M392 254l28-12 24 17-6 27-34 1Z" fill="#f5da92"/><path d="M180 211l37-22 57 29-14 27-59-10Z" fill="#d98e74"/><path d="M307 260l32-29 55 18-7 30-57 3Z" fill="#d98e74"/><path d="M213 204l37 17m82 29 38 12" fill="none" stroke="#f6ccaa" stroke-width="5"/>
+</g>
+</svg>
