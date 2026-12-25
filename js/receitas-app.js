@@ -2,7 +2,7 @@
    Lê os dados de window.RECEITAS (arquivos em js/dados/) e monta:
    - a lista com busca e filtros (receitas.html)
    - a página de uma receita (receita.html?r=identificador)
-   - os destaques da página inicial (index.html)
+   - os destaques, as receitas do dia e a curiosidade do dia da página inicial (index.html)
    Todo o conteúdo é inserido com textContent/createElement (nunca innerHTML),
    para não abrir brecha de injeção de HTML. */
 'use strict';
@@ -97,7 +97,6 @@
     const cat = categoria(receita);
     return el('a', { classe: 'cartao', href: 'receita.html?r=' + encodeURIComponent(receita.id) },
       el('img', { classe: 'icone-batata' + (FOTOS[receita.id] ? ' foto-realista' : ''), src: FOTOS[receita.id]?.src || cat.icone, alt: FOTOS[receita.id]?.alt || 'Ilustração da categoria ' + cat.nome, width: 600, height: 450, loading: 'lazy' }),
-      FOTOS[receita.id] ? el('span', { classe: 'credito-imagem', texto: 'Imagem gerada por IA' }) : null,
       el(tituloTag, { texto: receita.titulo }),
       el('p', { texto: receita.resumo }),
       el('div', { classe: 'etiquetas' },
@@ -117,6 +116,66 @@
     }
     for (const alvo of document.querySelectorAll('[data-total-receitas]')) {
       alvo.textContent = String(RECEITAS.length);
+    }
+  };
+
+  /* ---------- página inicial: receitas e curiosidade do dia ----------
+     O sorteio depende só da data (no relógio de quem visita): todo mundo vê a mesma
+     seleção no mesmo dia, e ela muda à meia-noite. As listas são embaralhadas uma vez,
+     com semente fixa, e percorridas em ordem, para não repetir antes de passar por todas. */
+
+  const diaDeHoje = () => {
+    const agora = new Date();
+    return Math.floor(Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate()) / 86400000);
+  };
+
+  const embaralhar = (lista, semente) => {
+    let s = semente >>> 0;
+    const aleatorio = () => {
+      s = (s + 0x6D2B79F5) >>> 0;
+      let t = s;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const copia = lista.slice();
+    for (let i = copia.length - 1; i > 0; i--) {
+      const j = Math.floor(aleatorio() * (i + 1));
+      [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia;
+  };
+
+  const montarDoDia = () => {
+    const dia = diaDeHoje();
+
+    const alvoReceitas = document.querySelector('[data-receitas-do-dia]');
+    if (alvoReceitas && RECEITAS.length) {
+      const quantas = Math.min(Number(alvoReceitas.getAttribute('data-receitas-do-dia')) || 3, RECEITAS.length);
+      const ordem = embaralhar(RECEITAS.map((r) => r.id).sort(), 2026);
+      const escolhidas = [];
+      for (let i = 0; i < quantas; i++) escolhidas.push(porId.get(ordem[(dia * quantas + i) % ordem.length]));
+      alvoReceitas.replaceChildren(...escolhidas.map((r) => cartaoReceita(r)));
+      for (const botao of document.querySelectorAll('[data-botao-receita-do-dia]')) {
+        botao.setAttribute('href', 'receita.html?r=' + encodeURIComponent(escolhidas[0].id));
+        botao.textContent = 'Ver a receita do dia';
+      }
+    }
+
+    const alvoCuriosidade = document.querySelector('[data-curiosidade-do-dia]');
+    const CURIOSIDADES = Array.isArray(window.CURIOSIDADES) ? window.CURIOSIDADES : [];
+    if (alvoCuriosidade && CURIOSIDADES.length) {
+      const ordem = embaralhar(CURIOSIDADES, 1845);
+      const c = ordem[dia % ordem.length];
+      alvoCuriosidade.replaceChildren(
+        el('img', { src: c.imagem, alt: '', width: 240, height: 180, loading: 'lazy' }),
+        el('div', null,
+          el('p', { classe: 'sobretitulo', texto: c.rotulo }),
+          el('h3', { texto: c.titulo }),
+          el('p', { texto: c.texto }),
+          el('a', { href: c.link, texto: c.linkTexto + ' →' })
+        )
+      );
     }
   };
 
@@ -318,7 +377,6 @@
         el('div', null,
           el('h1', { texto: r.titulo }),
           el('p', { classe: 'lead', texto: r.resumo }),
-          FOTOS[r.id] ? el('p', { classe: 'credito-imagem', texto: 'Imagem gerada por IA; apresentação ilustrativa.' }) : null,
           el('div', { classe: 'etiquetas' },
             el('span', { classe: 'etiqueta ' + r.nivel, texto: NIVEIS[r.nivel] }),
             el('span', { classe: 'etiqueta', texto: cat.nome }),
@@ -349,6 +407,7 @@
   };
 
   montarDestaques();
+  montarDoDia();
   montarLista();
   montarReceita();
 })();

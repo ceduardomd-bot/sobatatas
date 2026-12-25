@@ -160,6 +160,20 @@ def main() -> int:
             if perigosos.search(linha):
                 erro(f"{js.relative_to(RAIZ)}:{n}: construção insegura: {linha.strip()}")
 
+    # Curiosidades da página inicial: imagens e links precisam existir
+    arq_cur = RAIZ / "js" / "dados" / "curiosidades.js"
+    if arq_cur.is_file():
+        texto_cur = arq_cur.read_text(encoding="utf-8")
+        for img in re.findall(r"imagem: '([^']+)'", texto_cur):
+            if not (RAIZ / img).is_file():
+                erro(f"curiosidades.js: imagem não encontrada: {img}")
+        for href in re.findall(r"link: '([^']+)'", texto_cur):
+            partes = urlsplit(href)
+            if partes.path not in leitores:
+                erro(f"curiosidades.js: link para página inexistente: {href}")
+            elif partes.fragment and partes.fragment not in leitores[partes.path].ids:
+                erro(f"curiosidades.js: âncora inexistente: {href}")
+
     # CSS: nada de @import ou url() externos
     css = (RAIZ / "css" / "estilo.css").read_text(encoding="utf-8")
     if re.search(r"@import|url\(\s*['\"]?https?:", css):

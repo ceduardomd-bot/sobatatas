@@ -165,3 +165,11 @@ caption { text-align: left; font-weight: 700; padding-block: .7rem; }
 .atalhos { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
 .mais-atlas { margin-top: 3rem; padding: 1.5rem; background: #f3ead7; border-radius: 12px; }
 @media(max-width:750px) { .receita-topo .foto-realista { width: 100%; max-width: 420px; } }
+
+/* Curiosidade do dia (página inicial) */
+.curiosidade-dia { display: grid; grid-template-columns: 240px 1fr; gap: 2rem; align-items: center; background: #f3ead7; border-radius: 12px; padding: 1.5rem 2rem; }
+.curiosidade-dia img { width: 100%; height: auto; }
+.curiosidade-dia h3 { margin: 0 0 .6rem; font-size: 1.5rem; }
+.curiosidade-dia .sobretitulo { margin: 0 0 .4rem; }
+.curiosidade-dia a { font-weight: 700; }
+@media(max-width:750px) { .curiosidade-dia { grid-template-columns: 1fr; gap: 1rem; padding: 1.3rem; } .curiosidade-dia img { max-width: 180px; } }

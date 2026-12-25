@@ -2,7 +2,7 @@
 
 ## Imagens
 
-O site usa SVGs desenhados em código e imagens realistas geradas por IA em WebP. Não há fotos de terceiros. As imagens de IA são identificadas nas páginas e registradas com autor, ferramenta, data e comando nas seções abaixo.
+O site usa SVGs desenhados em código e imagens realistas geradas por IA em WebP. Não há fotos de terceiros. As imagens de IA são declaradas como ilustrativas na página Sobre (sobre.html#licencas), descritas no texto alternativo e registradas com autor, ferramenta, data e comando nas seções abaixo.
 
 | Arquivo | Descrição |
 |---|---|
