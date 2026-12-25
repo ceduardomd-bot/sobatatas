@@ -70,11 +70,15 @@ window.Jogos = (function () {
     return { ler, salvar, apagar };
   };
 
-  /* Sons sintetizados (Web Audio). Começam desligados. */
+  /* Sons e música sintetizados (Web Audio). Começam ligados; se a pessoa desligar,
+     a escolha fica guardada no aparelho (sobatatas:som). O navegador só deixa o som
+     começar depois de um toque ou clique, o que acontece no botão "Começar". */
   const som = (() => {
     let audio = null;
-    let ligado = false;
     let ruido = null;
+    const CHAVE_SOM = 'sobatatas:som';
+    let ligado = true;
+    try { ligado = localStorage.getItem(CHAVE_SOM) !== '0'; } catch (erro) { /* sem armazenamento: fica ligado */ }
     const contexto = () => {
       if (!audio) {
         const Construtor = window.AudioContext || window.webkitAudioContext;
@@ -83,6 +87,186 @@ window.Jogos = (function () {
       }
       if (audio.state === 'suspended') audio.resume();
       return audio;
+    };
+    /* Música de fundo: duas composições originais do Só Batatas, tocadas nota a nota.
+       Cada linha tem um símbolo por colcheia: nota (C4, F#3, Bb2…), "-" prolonga a anterior,
+       "." é pausa e "|" só separa os compassos para facilitar a leitura. */
+    const midi = (nome) => {
+      const m = /^([A-G])([#b]?)(\d)$/.exec(nome);
+      if (!m) throw new Error('nota inválida: ' + nome);
+      const base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]];
+      return 12 * (Number(m[3]) + 1) + base + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0);
+    };
+    const hz = (nome) => 440 * Math.pow(2, (midi(nome) - 69) / 12);
+    const linha = (texto) => {
+      const notas = [];
+      texto.trim().split(/\s+/).filter((s) => s !== '|').forEach((s, i) => {
+        const ultima = notas[notas.length - 1];
+        if (s === '-') { if (ultima && ultima.passo + ultima.dur === i) ultima.dur += 1; }
+        else if (s !== '.') notas.push({ passo: i, dur: 1, f: [hz(s)] });
+      });
+      return notas;
+    };
+    /* Acordes: um acorde por trecho de "tamanho" colcheias, tocado nos passos de "toques". */
+    const comp = (acordes, tamanho, toques, dur) => acordes.flatMap((acorde, i) =>
+      toques.map((t) => ({ passo: i * tamanho + t, dur, f: acorde.split(' ').map(hz) })));
+    const batida = (passos, tamanho, total) => {
+      const lista = [];
+      for (let inicio = 0; inicio < total; inicio += tamanho) passos.forEach((p) => lista.push({ passo: inicio + p, dur: 1 }));
+      return lista;
+    };
+
+    const MUSICAS = {
+      /* "Pista de Batata": um swing tranquilo de boliche antigo, em dó maior. */
+      boliche: {
+        bpm: 112, swing: 0.32, passos: 64,
+        faixas: [
+          { voz: 'melodia', forma: 'triangle', volume: 0.3, brilho: 3200, notas: linha(`
+            E5 - G5 - A5 G5 E5 . | C5 - . E5 - D5 C5 . | D5 - F5 - A5 - G5 F5 | G5 - - . F5 E5 D5 . |
+            E5 - G5 - A5 G5 E5 C5 | C#5 - E5 - G5 - A5 - | A5 G5 F5 D5 G5 F5 D5 B4 | C5 - - - . . . .`) },
+          { voz: 'baixo', forma: 'triangle', volume: 0.42, brilho: 900, notas: linha(`
+            C3 - E3 - G3 - A3 - | A2 - C3 - E3 - Eb3 - | D3 - F3 - A3 - Ab3 - | G2 - B2 - D3 - Db3 - |
+            C3 - E3 - G3 - Bb3 - | A2 - C#3 - E3 - Eb3 - | D3 - F3 - G2 - B2 - | C3 - E3 - G3 - G2 -`) },
+          { voz: 'teclado', forma: 'sine', volume: 0.09, brilho: 2000, notas: comp([
+            'C4 E4 G4 A4', 'C4 E4 G4 A4', 'A3 C4 E4 G4', 'A3 C4 E4 G4', 'C4 D4 F4 A4', 'C4 D4 F4 A4', 'B3 D4 F4 G4', 'B3 D4 F4 G4',
+            'C4 E4 G4 A4', 'C4 E4 G4 A4', 'C#4 E4 G4 A4', 'C#4 E4 G4 A4', 'C4 D4 F4 A4', 'B3 D4 F4 G4', 'C4 E4 G4 A4', 'C4 E4 G4 A4'
+          ], 4, [2], 1.6) },
+          { voz: 'chimbal', notas: batida([0, 2, 3, 4, 6, 7], 8, 64) },
+          { voz: 'caixa', notas: batida([2, 6], 8, 64) },
+          { voz: 'bumbo', notas: batida([0, 4], 8, 64) }
+        ]
+      },
+      /* "Feira do Canhão": uma marchinha de parque de diversões, em fá maior. */
+      canhao: {
+        bpm: 128, swing: 0, passos: 64,
+        faixas: [
+          { voz: 'melodia', forma: 'square', volume: 0.11, brilho: 2600, notas: linha(`
+            C5 . A4 C5 | F5 - E5 F5 | G5 - E5 C5 | Bb4 - - . | G4 . Bb4 E5 | G5 - F5 E5 | F5 . C5 A4 | F4 - - . |
+            A4 . C5 F5 | A5 - G5 F5 | D5 - F5 Bb5 | A5 G5 F5 D5 | C5 . F5 A5 | G5 E5 C5 Bb4 | A4 C5 F5 A5 | F5 - . .`) },
+          { voz: 'baixo', forma: 'triangle', volume: 0.45, brilho: 900, notas: linha(`
+            F2 . C3 . | F2 . C3 . | C3 . G2 . | C3 . G2 . | C3 . G2 . | C3 . G2 . | F2 . C3 . | F2 . C3 . |
+            F2 . C3 . | F2 . C3 . | Bb2 . F2 . | Bb2 . F2 . | F2 . C3 . | C3 . G2 . | F2 . C3 . | F2 . F2 .`) },
+          { voz: 'teclado', forma: 'triangle', volume: 0.08, brilho: 2400, notas: comp([
+            'A3 C4 F4', 'A3 C4 F4', 'Bb3 C4 E4', 'Bb3 C4 E4', 'Bb3 C4 E4', 'Bb3 C4 E4', 'A3 C4 F4', 'A3 C4 F4',
+            'A3 C4 F4', 'A3 C4 F4', 'Bb3 D4 F4', 'Bb3 D4 F4', 'A3 C4 F4', 'Bb3 C4 E4', 'A3 C4 F4', 'A3 C4 F4'
+          ], 4, [1, 3], 0.6) },
+          { voz: 'chimbal', notas: batida([1, 3], 4, 64) },
+          { voz: 'bumbo', notas: batida([0], 4, 64) },
+          { voz: 'caixa', notas: batida([2], 8, 64) }
+        ]
+      }
+    };
+    /* Agrupa as notas por passo, uma vez por música. */
+    Object.values(MUSICAS).forEach((m) => {
+      m.porPasso = Array.from({ length: m.passos }, () => []);
+      m.faixas.forEach((faixa) => faixa.notas.forEach((n) => m.porPasso[n.passo % m.passos].push({ faixa, n })));
+    });
+
+    const bufferRuido = (a) => {
+      if (!ruido) {
+        ruido = a.createBuffer(1, Math.floor(a.sampleRate * 0.5), a.sampleRate);
+        const dados = ruido.getChannelData(0);
+        for (let i = 0; i < dados.length; i++) dados[i] = Math.random() * 2 - 1;
+      }
+      return ruido;
+    };
+    const percussao = (a, destino, tipo, t) => {
+      if (tipo === 'bumbo') {
+        const osc = a.createOscillator();
+        const g = a.createGain();
+        osc.frequency.setValueAtTime(120, t);
+        osc.frequency.exponentialRampToValueAtTime(45, t + 0.14);
+        g.gain.setValueAtTime(0.55, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+        osc.connect(g);
+        g.connect(destino);
+        osc.start(t);
+        osc.stop(t + 0.2);
+        return;
+      }
+      const fonte = a.createBufferSource();
+      fonte.buffer = bufferRuido(a);
+      const filtro = a.createBiquadFilter();
+      filtro.type = tipo === 'chimbal' ? 'highpass' : 'bandpass';
+      filtro.frequency.value = tipo === 'chimbal' ? 7000 : 1800;
+      const g = a.createGain();
+      const duracao = tipo === 'chimbal' ? 0.045 : 0.12;
+      g.gain.setValueAtTime(tipo === 'chimbal' ? 0.13 : 0.22, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + duracao);
+      fonte.connect(filtro);
+      filtro.connect(g);
+      g.connect(destino);
+      fonte.start(t, Math.random() * 0.3);
+      fonte.stop(t + duracao + 0.01);
+    };
+    const nota = (a, destino, faixa, f, t, duracao) => {
+      const osc = a.createOscillator();
+      const filtro = a.createBiquadFilter();
+      const g = a.createGain();
+      osc.type = faixa.forma;
+      osc.frequency.value = f;
+      filtro.type = 'lowpass';
+      filtro.frequency.value = faixa.brilho;
+      const v = faixa.volume;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v, t + 0.012);
+      g.gain.setTargetAtTime(v * 0.55, t + 0.012, Math.max(duracao * 0.5, 0.05));
+      g.gain.setTargetAtTime(0.0001, t + duracao, 0.04);
+      osc.connect(filtro);
+      filtro.connect(g);
+      g.connect(destino);
+      osc.start(t);
+      osc.stop(t + duracao + 0.3);
+    };
+    /* Põe na fila as notas do passo "passo" da música "m", no instante t. */
+    const agendarPasso = (a, destino, m, passo, t, colcheia) => {
+      m.porPasso[passo].forEach(({ faixa, n }) => {
+        if (faixa.forma) n.f.forEach((f) => nota(a, destino, faixa, f, t, n.dur * colcheia * 0.92));
+        else percussao(a, destino, faixa.voz, t);
+      });
+    };
+
+    let pedida = null;     // música que o jogo quer tocar agora
+    let saidaMusica = null;
+    let relogio = null;
+    let passo = 0;
+    let proximo = 0;
+    let tocandoNome = null;
+    const VOLUME_MUSICA = 0.32;
+    const silenciar = () => {
+      if (relogio) clearInterval(relogio);
+      relogio = null;
+      if (saidaMusica && audio) {
+        saidaMusica.gain.setTargetAtTime(0, audio.currentTime, 0.06);
+        const velha = saidaMusica;
+        setTimeout(() => velha.disconnect(), 600);
+      }
+      saidaMusica = null;
+    };
+    const soar = () => {
+      silenciar();
+      const a = contexto();
+      if (!a || !pedida || !MUSICAS[pedida]) return;
+      const m = MUSICAS[pedida];
+      if (tocandoNome !== pedida) passo = 0;
+      tocandoNome = pedida;
+      saidaMusica = a.createGain();
+      saidaMusica.gain.value = VOLUME_MUSICA;
+      saidaMusica.connect(a.destination);
+      proximo = a.currentTime + 0.08;
+      const colcheia = 60 / m.bpm / 2;
+      const destino = saidaMusica;
+      const agendar = () => {
+        if (proximo < a.currentTime) proximo = a.currentTime + 0.03;
+        while (proximo < a.currentTime + 0.35) {
+          const atraso = passo % 2 ? m.swing * colcheia : 0;
+          try { agendarPasso(a, destino, m, passo, proximo + atraso, colcheia); } catch (erro) { /* música é só enfeite */ }
+          passo = (passo + 1) % m.passos;
+          proximo += colcheia;
+        }
+      };
+      agendar();
+      relogio = setInterval(agendar, 60);
     };
     const tom = (inicio, fim, duracao, forma = 'sine', volume = 0.2, atraso = 0) => {
       const a = contexto();
@@ -103,13 +287,8 @@ window.Jogos = (function () {
     const chiado = (duracao, volume = 0.25, frequencia = 2000) => {
       const a = contexto();
       if (!a) return;
-      if (!ruido) {
-        ruido = a.createBuffer(1, Math.floor(a.sampleRate * 0.5), a.sampleRate);
-        const dados = ruido.getChannelData(0);
-        for (let i = 0; i < dados.length; i++) dados[i] = Math.random() * 2 - 1;
-      }
       const fonte = a.createBufferSource();
-      fonte.buffer = ruido;
+      fonte.buffer = bufferRuido(a);
       fonte.loop = true;
       const filtro = a.createBiquadFilter();
       filtro.type = 'bandpass';
@@ -142,14 +321,32 @@ window.Jogos = (function () {
       canaleta: () => { chiado(0.4, 0.15, 300); tom(120, 80, 0.3, 'triangle', 0.1); },
       strike: () => [520, 660, 780, 1040].forEach((f, i) => tom(f, f, i === 3 ? 0.35 : 0.12, 'square', 0.06, i * 0.1))
     };
-    return {
-      ligar(valor) { ligado = Boolean(valor); if (ligado) contexto(); },
+    const api = {
+      ligar(valor) {
+        ligado = Boolean(valor);
+        try { localStorage.setItem(CHAVE_SOM, ligado ? '1' : '0'); } catch (erro) { /* sem armazenamento */ }
+        if (ligado) { contexto(); if (pedida) soar(); } else silenciar();
+      },
       get ligado() { return ligado; },
+      /* Começa (ou retoma de onde parou) a música do jogo, se o som estiver ligado. */
+      musica(nome) { pedida = nome; if (ligado) soar(); },
+      pararMusica() { pedida = null; silenciar(); },
+      get tocandoMusica() { return Boolean(relogio); },
+      /* Liga o botão "Som" da página: mostra o estado e alterna ao clicar. */
+      botao(elemento) {
+        const mostrar = () => {
+          elemento.setAttribute('aria-pressed', String(ligado));
+          elemento.textContent = ligado ? 'Som: ligado' : 'Som: desligado';
+        };
+        mostrar();
+        elemento.addEventListener('click', () => { api.ligar(!ligado); mostrar(); });
+      },
       tocar(nome) {
         if (!ligado || !efeitos[nome]) return;
         try { efeitos[nome](); } catch (erro) { /* som é só enfeite */ }
       }
     };
+    return api;
   })();
 
   /* Retângulo de cantos arredondados (funciona mesmo sem ctx.roundRect). */

@@ -117,7 +117,8 @@ Além disso:
 ## Batatas voando na entrada do site
 
 - **Quando aparecem:**
-  - Em metade das chegadas ao site vindas de fora, isto é, quando a página anterior não era do próprio site.
+  - Sempre que a página principal abre, inclusive vindo de outra página do site.
+  - Nas outras páginas, em metade das chegadas vindas de fora do site.
   - Não aparecem nas páginas dos jogos nem para quem pede "menos movimento" no sistema.
 - **Como funcionam:**
   - De 4 a 7 batatas sobem do pé da tela e caem de novo, girando.
@@ -125,3 +126,13 @@ Além disso:
   - Nada é guardado no aparelho.
   - O código fica em `js/site.js`.
 - **Para ver na hora:** abra qualquer página com `?batatas` no endereço.
+
+## Música dos jogos
+
+- **As músicas:** duas composições originais, tocadas nota a nota pelo navegador (Web Audio), sem arquivo de áudio nem direito autoral de terceiros.
+  - Boliche: "Pista de Batata", um swing tranquilo em dó maior, a 112 batidas por minuto.
+  - Canhão: "Feira do Canhão", uma marchinha de parque em fá maior, a 128 batidas por minuto.
+- **Repetição:** cada música tem uns 17 segundos e se repete sem emenda.
+- **Quando toca:** começa no "Começar", para na pausa e no fim da partida e volta ao continuar.
+- **Botão Som:** desliga a música e os efeitos juntos. O som começa ligado, e a escolha de desligar fica guardada no aparelho (`sobatatas:som`).
+- **Partituras:** ficam escritas em texto em `js/jogos/comum.js`, uma colcheia por símbolo, fáceis de mudar.

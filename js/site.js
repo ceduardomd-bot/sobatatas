@@ -30,8 +30,9 @@ document.documentElement.classList.add('js');
   if (ano) ano.textContent = String(new Date().getFullYear());
 })();
 
-/* Batatas voando: às vezes (metade das vezes), quando a pessoa chega ao site vinda de fora.
-   Não aparece para quem pede "menos movimento" no sistema nem nas páginas dos jogos,
+/* Batatas voando: sempre que a página principal abre; nas outras páginas, em metade das
+   chegadas vindas de fora do site. Não aparece para quem pede "menos movimento" no sistema
+   nem nas páginas dos jogos,
    não guarda nada no aparelho e não atrapalha cliques. Para ver na hora: endereço com ?batatas */
 (function () {
   const pedido = /[?&]batatas\b/.test(location.search);
@@ -40,7 +41,8 @@ document.documentElement.classList.add('js');
     if (document.getElementById('tela')) return;
     let veioDeDentro = false;
     try { veioDeDentro = Boolean(document.referrer) && new URL(document.referrer).host === location.host; } catch (erro) { /* referência estranha: trata como vinda de fora */ }
-    if (veioDeDentro || Math.random() >= 0.5) return;
+    const principal = /\/(index\.html)?$/.test(location.pathname);
+    if (!principal && (veioDeDentro || Math.random() >= 0.5)) return;
   }
 
   /* A batata do logotipo (img/batata.svg), desenhada uma vez numa folha de 128 × 128. */

@@ -992,6 +992,7 @@
     botaoPausa.disabled = false;
     botaoPausa.textContent = 'Pausar';
     canvas.focus({ preventScroll: true });
+    J.som.musica('boliche');
   };
 
   const pausar = () => {
@@ -1001,6 +1002,7 @@
     carregando = false;
     gesto.ativo = false;
     botaoPausa.textContent = 'Continuar';
+    J.som.pararMusica();
     mostrarPainel('Pausado', ['A pista espera por você.'], 'Continuar');
   };
 
@@ -1010,6 +1012,7 @@
     caixa.classList.add('jogando');
     botaoPausa.textContent = 'Pausar';
     canvas.focus({ preventScroll: true });
+    J.som.musica('boliche');
   };
 
   const terminar = () => {
@@ -1021,6 +1024,7 @@
     const strikes = marcas.filter((m) => m === 'X').length;
     const spares = marcas.filter((m) => m === '/').length;
     const resultado = recordes.salvar(total, { strikes, spares });
+    J.som.pararMusica();
     J.som.tocar('fim');
     mostrarRecordes();
     let titulo = 'Fim de jogo';
@@ -1042,11 +1046,7 @@
     else pausar();
   });
 
-  botaoSom.addEventListener('click', () => {
-    J.som.ligar(!J.som.ligado);
-    botaoSom.setAttribute('aria-pressed', String(J.som.ligado));
-    botaoSom.textContent = J.som.ligado ? 'Som: ligado' : 'Som: desligado';
-  });
+  J.som.botao(botaoSom);
 
   J.telaCheia({
     caixa,

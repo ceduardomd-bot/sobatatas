@@ -895,6 +895,7 @@
     botaoPausa.disabled = false;
     botaoPausa.textContent = 'Pausar';
     canvas.focus({ preventScroll: true });
+    J.som.musica('canhao');
   };
 
   const pausar = () => {
@@ -902,6 +903,7 @@
     estado = 'pausado';
     teclas.clear();
     botaoPausa.textContent = 'Continuar';
+    J.som.pararMusica();
     mostrarPainel('Pausado', ['O tempo parou. Respire e mire com calma.'], 'Continuar');
   };
 
@@ -911,6 +913,7 @@
     caixa.classList.add('jogando');
     botaoPausa.textContent = 'Pausar';
     canvas.focus({ preventScroll: true });
+    J.som.musica('canhao');
   };
 
   const terminar = () => {
@@ -919,6 +922,7 @@
     botaoPausa.disabled = true;
     const precisao = tiros ? Math.round((acertos / tiros) * 100) : 0;
     const resultado = recordes.salvar(pontos, { precisao, combo: maiorCombo });
+    J.som.pararMusica();
     J.som.tocar('fim');
     mostrarRecordes();
     let titulo = 'Fim de jogo';
@@ -940,11 +944,7 @@
     else if (estado === 'pausado') continuar();
   });
 
-  botaoSom.addEventListener('click', () => {
-    J.som.ligar(!J.som.ligado);
-    botaoSom.setAttribute('aria-pressed', String(J.som.ligado));
-    botaoSom.textContent = J.som.ligado ? 'Som: ligado' : 'Som: desligado';
-  });
+  J.som.botao(botaoSom);
 
   J.telaCheia({
     caixa,
