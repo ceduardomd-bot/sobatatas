@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-labelledby="t d">
+  <title id="t">Boliche de Batata</title>
+  <desc id="d">Pista de boliche em perspectiva, com dez pinos brancos de faixas vermelhas no fundo e uma batata rolando na direção deles.</desc>
+  <defs>
+    <g id="pino">
+      <path d="M-5 0q-6-14 0-28q3-6 2-12q-2-6 0-10q3-4 6 0q2 4 0 10q-1 6 2 12q6 14 0 28z" fill="#fbf6ea" stroke="#7d6a58" stroke-width="1.2"/>
+      <path d="M-3.3-38h6.6M-3.1-35h6.2" stroke="#c0392b" stroke-width="1.6"/>
+    </g>
+  </defs>
+  <rect width="600" height="450" fill="#2b1e18"/>
+  <rect width="600" height="120" fill="#5a2e22"/>
+  <rect x="236" y="52" width="128" height="34" rx="4" fill="#f2c14e"/>
+  <text x="300" y="75" font-family="Georgia, serif" font-weight="bold" font-size="17" fill="#392c23" text-anchor="middle">SÓ BATATAS</text>
+  <path d="M248 120h104l170 330H78z" fill="#4a3a33"/>
+  <path d="M262 120h76l130 330H132z" fill="#e2b577"/>
+  <path d="M262 120h76l12 26H250z" fill="#f0cc95"/>
+  <g stroke="rgba(122,84,44,.3)" stroke-width="1"><path d="M281 120 211 450M300 120v330M319 120l70 330"/></g>
+  <g fill="#8a5a30"><path d="M232 330l-6 18h12z"/><path d="M266 326l-4 18h10z"/><path d="M300 324l-3 18h6z"/><path d="M334 326l-2 18h10z"/><path d="M368 330l-6 18h12z"/></g>
+  <g transform="translate(277 128) scale(.62)"><use href="#pino"/><use href="#pino" x="24"/><use href="#pino" x="48"/><use href="#pino" x="72"/></g>
+  <g transform="translate(285 137) scale(.66)"><use href="#pino"/><use href="#pino" x="23"/><use href="#pino" x="46"/></g>
+  <g transform="translate(292 146) scale(.7)"><use href="#pino"/><use href="#pino" x="23"/></g>
+  <g transform="translate(300 156) scale(.74)"><use href="#pino"/></g>
+  <path d="M300 400q-8-90 -2-200" fill="none" stroke="#fff8ea" stroke-width="3" stroke-dasharray="8 10" opacity=".6"/>
+  <ellipse cx="302" cy="418" rx="44" ry="10" fill="rgba(29,20,16,.3)"/>
+  <g transform="rotate(-14 300 392)">
+    <path d="M258 392q2-26 40-28q46 0 48 26q0 26-46 28q-44-1-42-26z" fill="#c99a5b" stroke="#8a6236" stroke-width="3"/>
+    <ellipse cx="286" cy="380" rx="14" ry="6" fill="rgba(255,236,200,.35)"/>
+    <g fill="#9c7040"><circle cx="292" cy="396" r="3"/><circle cx="315" cy="388" r="3"/><circle cx="324" cy="402" r="2.5"/></g>
+  </g>
+</svg>

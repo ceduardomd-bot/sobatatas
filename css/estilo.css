@@ -219,3 +219,5 @@ html.jogo-cheio { overflow: hidden; }
 .nota-recordes { font-size: .95rem; }
 @media (orientation: portrait) and (max-width: 700px) { .dica-girar { display: block; } }
 @media (max-width: 750px) { .jogo-colunas { grid-template-columns: 1fr; gap: 1rem; } .painel-jogo p:nth-child(n+2) { display: none; } }
+.batatas-voando { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+@media print { .batatas-voando { display: none; } }

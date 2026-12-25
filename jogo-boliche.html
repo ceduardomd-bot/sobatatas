@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Boliche de Batata — Jogos — Só Batatas</title>
+  <meta name="description" content="Boliche de 10 pinos jogado com uma batata no lugar da bola: arraste, solte, faça strikes e bata os seus recordes.">
+  <meta name="theme-color" content="#ead6b0">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Só Batatas">
+  <meta property="og:title" content="Boliche de Batata — Só Batatas">
+  <meta property="og:description" content="Boliche com uma batata no lugar da bola. Quantos strikes você consegue?">
+  <link rel="icon" href="img/batata.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/jogos/comum.js" defer></script>
+  <script src="js/jogos/boliche.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo"><div class="container"><a class="marca" href="index.html"><img src="img/batata.svg" alt="" width="44" height="44">Só Batatas</a><p class="frase">Comida boa começa com uma boa batata.</p><button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button><nav class="nav" id="menu-principal" aria-label="Principal"><ul><li><a href="receitas.html">Receitas</a></li><li><a href="variedades.html">Atlas da Batata</a></li><li><a href="ciencia.html">A Ciência da Batata</a></li><li><a href="cultivo.html">Da Horta à Mesa</a></li><li><a href="jogos.html" aria-current="page">Jogos</a></li><li><a href="sobre.html">Sobre</a></li></ul></nav></div></header>
+
+<main id="conteudo" class="container">
+  <p class="sobretitulo"><a href="jogos.html">Jogos</a></p>
+  <h1>Boliche de Batata</h1>
+  <p class="lead">Dez pinos, dez rodadas e uma batata no lugar da bola. Ela é torta, então nunca rola igual duas vezes.</p>
+  <p class="dica-girar">Dica: toque em “Tela cheia” e jogue com o celular deitado.</p>
+
+  <div class="jogo">
+    <div class="jogo-barra">
+      <button type="button" class="botao-jogo" id="botao-pausa" disabled>Pausar</button>
+      <button type="button" class="botao-jogo" id="botao-som" aria-pressed="false">Som: desligado</button>
+      <button type="button" class="botao-jogo" id="botao-tela-cheia" hidden>Tela cheia</button>
+    </div>
+    <div class="tela-jogo">
+      <canvas id="tela" width="960" height="540" tabindex="0" role="img" aria-label="Tela do jogo Boliche de Batata. Arraste a batata para cima e solte para arremessar; no teclado, use as setas, A, D, Q, E e a barra de espaço."></canvas>
+      <button type="button" class="sair-tela-cheia" id="sair-tela-cheia">Sair da tela cheia</button>
+      <div class="painel-jogo" id="painel" hidden>
+        <div>
+          <h2 id="painel-titulo">Boliche de Batata</h2>
+          <div id="painel-texto"></div>
+          <button type="button" class="botao" id="botao-painel">Começar</button>
+        </div>
+      </div>
+    </div>
+    <noscript><p>O jogo precisa de JavaScript ligado no navegador.</p></noscript>
+  </div>
+
+  <div class="jogo-colunas">
+    <section aria-labelledby="t-como">
+      <h2 id="t-como">Como jogar</h2>
+      <ul>
+        <li><strong>Arremessar:</strong> com o mouse ou o dedo, arraste a batata para cima e solte com o gesto ainda em movimento. A direção e a velocidade do gesto viram a direção e a força.</li>
+        <li><strong>Mudar de lugar:</strong> antes de arremessar, arraste para os lados, sem subir.</li>
+        <li><strong>Efeito:</strong> faça o gesto em curva. A batata curva no fim da pista, para o lado em que o gesto virou.</li>
+        <li><strong>Teclado:</strong> ← e → mudam a batata de lugar, A e D mudam a mira, Q e E dão efeito para a esquerda ou para a direita. Segure a barra de espaço e solte quando a força estiver boa.</li>
+        <li><strong>A batata é torta:</strong> ela bamboleia um pouco no caminho, então cada jogada sai um pouco diferente.</li>
+        <li><strong>Pausar:</strong> botão Pausar, tecla P ou Esc.</li>
+      </ul>
+      <table>
+        <caption>Como se conta os pontos</caption>
+        <thead><tr><th scope="col">Jogada</th><th scope="col">Pontos</th></tr></thead>
+        <tbody>
+          <tr><td>Strike (X): os 10 pinos na primeira bola</td><td>10 + as duas bolas seguintes</td></tr>
+          <tr><td>Spare (/): os 10 pinos com duas bolas</td><td>10 + a bola seguinte</td></tr>
+          <tr><td>Rodada sem strike nem spare</td><td>os pinos derrubados</td></tr>
+          <tr><td>Strike ou spare na 10ª rodada</td><td>bolas extras para completar a conta</td></tr>
+          <tr><td>Jogo perfeito: 12 strikes seguidos</td><td>300</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="t-recordes">
+      <h2 id="t-recordes">Seus recordes</h2>
+      <ol class="lista-recordes" id="lista-recordes"></ol>
+      <p class="nota-recordes">Os recordes ficam guardados só neste aparelho, no seu navegador. Não são enviados a lugar nenhum.</p>
+      <button type="button" class="botao-jogo" id="apagar-recordes">Apagar meus recordes</button>
+    </section>
+  </div>
+</main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div>
+        <p><strong>Só Batatas</strong> — tudo sobre batatas, para quem ama batatas.</p>
+        <p>Textos e ilustrações originais, sob licença <a href="sobre.html#licencas">CC BY 4.0</a>. Código sob licença MIT.</p>
+        <p>Conteúdo educativo: não substitui orientação de nutricionista, médico ou agrônomo.</p>
+        <p>© <span id="ano">2026</span> Só Batatas · Sem cookies, sem anúncios, sem rastreadores.</p>
+      </div>
+      <ul>
+        <li><a href="receitas.html?nivel=pratica">Receitas práticas</a></li>
+        <li><a href="receitas.html?nivel=complexa">Receitas complexas</a></li>
+        <li><a href="ciencia.html">Ciência da batata</a></li>
+        <li><a href="sobre.html">Sobre, licenças e fontes</a></li><li><a href="historia.html">História da batata</a></li><li><a href="curiosidades.html">Curiosidades</a></li><li><a href="cultivo.html">Da Horta à Mesa</a></li><li><a href="jogos.html">Jogos</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

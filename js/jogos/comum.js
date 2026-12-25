@@ -110,6 +110,7 @@ window.Jogos = (function () {
       }
       const fonte = a.createBufferSource();
       fonte.buffer = ruido;
+      fonte.loop = true;
       const filtro = a.createBiquadFilter();
       filtro.type = 'bandpass';
       filtro.frequency.value = frequencia;
@@ -132,7 +133,14 @@ window.Jogos = (function () {
       ploft: () => chiado(0.15, 0.2, 500),
       erro: () => tom(180, 110, 0.3, 'square', 0.08),
       bonus: () => [660, 880, 1100].forEach((f, i) => tom(f, f, 0.1, 'triangle', 0.12, i * 0.08)),
-      fim: () => [880, 660, 520].forEach((f, i) => tom(f, f * 0.98, 0.18, 'triangle', 0.12, i * 0.15))
+      fim: () => [880, 660, 520].forEach((f, i) => tom(f, f * 0.98, 0.18, 'triangle', 0.12, i * 0.15)),
+      rolar: () => { chiado(1.6, 0.12, 160); tom(70, 55, 1.4, 'sine', 0.12); },
+      pinos: () => {
+        chiado(0.35, 0.3, 2600);
+        for (let i = 0; i < 6; i++) tom(700 + Math.random() * 900, 500, 0.07, 'triangle', 0.09, i * 0.035 + Math.random() * 0.02);
+      },
+      canaleta: () => { chiado(0.4, 0.15, 300); tom(120, 80, 0.3, 'triangle', 0.1); },
+      strike: () => [520, 660, 780, 1040].forEach((f, i) => tom(f, f, i === 3 ? 0.35 : 0.12, 'square', 0.06, i * 0.1))
     };
     return {
       ligar(valor) { ligado = Boolean(valor); if (ligado) contexto(); },
@@ -163,5 +171,73 @@ window.Jogos = (function () {
     return d && m && a ? d + '/' + m + '/' + a : '';
   };
 
-  return { reduzirMovimento, prepararTela, laco, recordes, som, retangulo, limitar, dataBR };
+  /* Botão de tela cheia. Usa a tela cheia do navegador quando ela existe (no Android, também
+     deita a tela); quando ela não existe ou é recusada (iPhone, navegadores de dentro de
+     aplicativos), a área do jogo cobre a página inteira. */
+  const telaCheia = ({ caixa, botao, botaoSair, ajustar, aoSair }) => {
+    const nativa = Boolean(document.fullscreenEnabled && caixa.requestFullscreen);
+    const ligada = () => Boolean(document.fullscreenElement) || caixa.classList.contains('cheia');
+    const reajustar = () => {
+      ajustar();
+      requestAnimationFrame(ajustar);
+      setTimeout(ajustar, 300);
+    };
+    const atualizar = () => {
+      botao.textContent = ligada() ? 'Sair da tela cheia' : 'Tela cheia';
+    };
+    const cobrir = () => {
+      caixa.classList.add('cheia');
+      document.documentElement.classList.add('jogo-cheio');
+      atualizar();
+      reajustar();
+    };
+    const entrar = () => {
+      if (!nativa) {
+        cobrir();
+        return;
+      }
+      caixa.requestFullscreen({ navigationUI: 'hide' }).then(() => {
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+      }).catch(cobrir);
+    };
+    const sair = () => {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+        return;
+      }
+      caixa.classList.remove('cheia');
+      document.documentElement.classList.remove('jogo-cheio');
+      atualizar();
+      reajustar();
+    };
+    botao.hidden = false;
+    botao.addEventListener('click', () => (ligada() ? sair() : entrar()));
+    if (botaoSair) {
+      botaoSair.addEventListener('click', () => {
+        if (aoSair) aoSair();
+        sair();
+      });
+    }
+    document.addEventListener('fullscreenchange', () => {
+      atualizar();
+      reajustar();
+    });
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape' && caixa.classList.contains('cheia')) sair();
+    });
+    window.addEventListener('orientationchange', reajustar);
+  };
+
+  /* Ao abrir a página de um jogo, deixa a tela do jogo inteira à vista (o título fica logo acima). */
+  const mostrarAoAbrir = (caixa) => {
+    const mostrar = () => {
+      if (location.hash || window.scrollY > 0) return;
+      const area = caixa.getBoundingClientRect();
+      if (area.bottom > window.innerHeight) caixa.scrollIntoView({ block: 'end', behavior: 'instant' });
+    };
+    if (document.readyState === 'complete') requestAnimationFrame(mostrar);
+    else window.addEventListener('load', () => setTimeout(mostrar, 0), { once: true });
+  };
+
+  return { reduzirMovimento, prepararTela, laco, recordes, som, retangulo, limitar, dataBR, telaCheia, mostrarAoAbrir };
 })();

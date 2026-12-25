@@ -1,6 +1,6 @@
 # Área de Jogos do Só Batatas: projeto
 
-Situação: projeto, ainda não construído nem publicado (25/12/2026).
+Situação: os dois jogos estão construídos e publicados (25/12/2026). O que segue é o projeto original; a seção "Como ficou o boliche" registra as escolhas feitas na construção.
 
 Dois jogos originais, com arte desenhada em código e sem nada externo:
 
@@ -93,3 +93,35 @@ Além disso:
 2. **Ajustes de dificuldade e pontuação**, depois de jogar e testar.
 3. **Boliche de Batata.** A física dá mais trabalho.
 4. **Área de jogos, item no menu, linha na página Sobre**, teste no celular e publicação.
+
+## Como ficou o boliche
+
+- **Pista:** medidas em centímetros, com 105 cm de largura e o pino 1 a 18 m da linha de falta. A câmera acompanha a batata até perto dos pinos.
+- **Arremesso por gesto:**
+  - Arrastar para cima e soltar. A velocidade do gesto nos últimos 90 ms dá a força (de 4,5 a 10 m/s), e a inclinação do gesto dá a mira.
+  - Arrastar para os lados, sem subir, muda a batata de lugar.
+  - Um gesto em curva dá efeito, e a batata curva na segunda metade da pista.
+- **Teclado:**
+  - ← e → mudam a batata de lugar.
+  - A e D mudam a mira.
+  - Q e E dão efeito.
+  - Segurar e soltar a barra de espaço dá a força.
+- **Bamboleio:** cada arremesso tem um desvio lateral aleatório pequeno, além de uma oscilação leve.
+- **Pinos:**
+  - Um pino cai quando recebe mais de 40 cm/s. Com menos, ele só balança.
+  - Pinos caindo ou deslizando derrubam os que estão no caminho.
+  - Os pinos batem nas paredes laterais e voltam, e os que passam do fim da área dos pinos caem no fosso.
+- **Ajuste (simulação de 400 arremessos):** batendo entre 3 e 13 cm do centro do pino 1 (o "bolso"), cerca de 45% dos arremessos viram strike; de frente, cerca de 20%. Partidas simuladas com gestos razoáveis fazem em média uns 140 pontos.
+- **Recordes:** os 5 melhores, com pontos, strikes e spares, em `sobatatas:boliche:recordes`.
+
+## Batatas voando na entrada do site
+
+- **Quando aparecem:**
+  - Em metade das chegadas ao site vindas de fora, isto é, quando a página anterior não era do próprio site.
+  - Não aparecem nas páginas dos jogos nem para quem pede "menos movimento" no sistema.
+- **Como funcionam:**
+  - De 4 a 7 batatas sobem do pé da tela e caem de novo, girando.
+  - São desenhadas numa camada que não recebe cliques e que some sozinha.
+  - Nada é guardado no aparelho.
+  - O código fica em `js/site.js`.
+- **Para ver na hora:** abra qualquer página com `?batatas` no endereço.
