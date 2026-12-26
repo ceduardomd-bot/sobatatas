@@ -79,15 +79,41 @@ window.Jogos = (function () {
     const CHAVE_SOM = 'sobatatas:som';
     let ligado = true;
     try { ligado = localStorage.getItem(CHAVE_SOM) !== '0'; } catch (erro) { /* sem armazenamento: fica ligado */ }
+    /* iPhone: com a chave lateral no silencioso, o Safari cala todo som de página.
+       Pedir a sessão "playback" (como um vídeo) faz o jogo tocar mesmo assim; com o som
+       desligado volta ao normal e não atrapalha a música de outros apps. */
+    const sessao = (tipo) => {
+      try { if (navigator.audioSession) navigator.audioSession.type = tipo; } catch (erro) { /* navegador sem esse recurso */ }
+    };
+    if (ligado) sessao('playback');
     const contexto = () => {
       if (!audio) {
         const Construtor = window.AudioContext || window.webkitAudioContext;
         if (!Construtor) return null;
         audio = new Construtor();
       }
-      if (audio.state === 'suspended') audio.resume();
+      /* "suspended" no começo; no iPhone também "interrupted" depois de ligação ou tela bloqueada. */
+      if (audio.state !== 'running' && audio.state !== 'closed') {
+        try { const p = audio.resume(); if (p && p.catch) p.catch(() => {}); } catch (erro) { /* tenta no próximo toque */ }
+      }
       return audio;
     };
+    /* O Safari só solta o som dentro de um toque. A cada toque, clique ou tecla, se o som
+       estiver ligado e ainda preso, libera tocando uma amostra muda. */
+    const desbloquear = () => {
+      if (!ligado) return;
+      if (audio && audio.state === 'running') return;
+      const a = contexto();
+      if (!a) return;
+      try {
+        const fonte = a.createBufferSource();
+        fonte.buffer = a.createBuffer(1, 1, 22050);
+        fonte.connect(a.destination);
+        fonte.start(0);
+      } catch (erro) { /* tenta no próximo toque */ }
+    };
+    ['touchend', 'pointerdown', 'click', 'keydown'].forEach((tipo) =>
+      document.addEventListener(tipo, desbloquear, { capture: true, passive: true }));
     /* Música de fundo: duas composições originais do Só Batatas, tocadas nota a nota.
        Cada linha tem um símbolo por colcheia: nota (C4, F#3, Bb2…), "-" prolonga a anterior,
        "." é pausa e "|" só separa os compassos para facilitar a leitura. */
@@ -353,7 +379,8 @@ window.Jogos = (function () {
       ligar(valor) {
         ligado = Boolean(valor);
         try { localStorage.setItem(CHAVE_SOM, ligado ? '1' : '0'); } catch (erro) { /* sem armazenamento */ }
-        if (ligado) { contexto(); if (pedida) soar(); } else silenciar();
+        sessao(ligado ? 'playback' : 'auto');
+        if (ligado) { desbloquear(); if (pedida) soar(); } else silenciar();
       },
       get ligado() { return ligado; },
       /* Começa (ou retoma de onde parou) a música do jogo, se o som estiver ligado. */
