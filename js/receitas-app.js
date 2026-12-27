@@ -307,6 +307,35 @@
   "aloo-paratha"
 ]);
 
+  // Culinária de cada prato tradicional, só para os dados estruturados (recipeCuisine).
+  // Pratos sem culinária definida ficam de fora de propósito.
+  const COZINHAS = {
+    "batata-ao-murro": "Portuguesa",
+    "caldo-verde": "Portuguesa",
+    "rosti": "Suíça",
+    "salada-batata-alema": "Alemã",
+    "knodel-batata": "Alemã",
+    "latkes": "Judaica",
+    "batata-hasselback": "Sueca",
+    "batatas-bravas": "Espanhola",
+    "papas-arrugadas": "Espanhola",
+    "tortilla-espanhola": "Espanhola",
+    "papa-huancaina": "Peruana",
+    "causa-limena": "Peruana",
+    "batata-ao-curry": "Indiana",
+    "aloo-paratha": "Indiana",
+    "nhoque-batata": "Italiana",
+    "pierogi": "Polonesa",
+    "gratinado-batata-creme": "Francesa",
+    "batata-duchesse": "Francesa",
+    "pommes-anna": "Francesa",
+    "pommes-soufflees": "Francesa",
+    "batatas-fondant": "Francesa",
+    "aligot": "Francesa",
+    "salada-batata-maionese": "Brasileira",
+    "escondidinho-carne-moida": "Brasileira"
+  };
+
   const grupoDaCategoria = chave => Object.keys(GRUPOS).find(id => GRUPOS[id].categorias.includes(chave));
 
   const NIVEIS = { pratica: 'Prática', complexa: 'Complexa' };
@@ -524,19 +553,28 @@
     );
   };
 
+  // Endereço público usado nos dados estruturados: o Google pede endereços completos.
+  const SITE = 'https://sobatatas.com.br/';
+  const enderecoReceita = (r) => SITE + 'receita.html?r=' + encodeURIComponent(r.id);
+  // Só a imagem da própria receita; o ícone genérico da categoria não representa o prato.
+  const imagemPropria = (r) => FOTOS[r.id]?.src || ILUSTRACOES_NOVAS[r.id]?.src;
+
   const dadosEstruturados = (r) => ({
     '@context': 'https://schema.org',
     '@type': 'Recipe',
     name: r.titulo,
     description: r.resumo,
+    url: enderecoReceita(r),
+    ...(imagemPropria(r) ? { image: [SITE + imagemPropria(r)] } : {}),
     inLanguage: 'pt-BR',
     author: { '@type': 'Organization', name: 'Só Batatas' },
     ...(r.espera ? {} : { totalTime: 'PT' + r.tempo + 'M' }),
     recipeYield: r.rende,
     recipeCategory: categoria(r).nome,
+    ...(COZINHAS[r.id] ? { recipeCuisine: COZINHAS[r.id] } : {}),
     keywords: (r.tags || []).join(', '),
     recipeIngredient: listaIngredientes(r),
-    recipeInstructions: r.preparo.map((p) => ({ '@type': 'HowToStep', text: p }))
+    recipeInstructions: r.preparo.map((p, i) => ({ '@type': 'HowToStep', text: p, url: enderecoReceita(r) + '#passo-' + i }))
   });
 
   const montarReceita = () => {
