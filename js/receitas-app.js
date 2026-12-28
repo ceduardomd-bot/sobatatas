@@ -1,7 +1,7 @@
 /* Só Batatas — receitas
    Lê os dados de window.RECEITAS (arquivos em js/dados/) e monta:
    - a lista com busca e filtros (receitas.html)
-   - a página de uma receita (receita.html?r=identificador)
+   - a página de uma receita (receita/identificador.html, gerada por ferramentas/gerar-receitas.mjs)
    - os destaques, as receitas do dia e a curiosidade do dia da página inicial (index.html)
    Todo o conteúdo é inserido com textContent/createElement (nunca innerHTML),
    para não abrir brecha de injeção de HTML. */
@@ -382,11 +382,14 @@
 
   const porId = new Map(RECEITAS.map((r) => [r.id, r]));
 
+  // Cada receita tem página própria em receita/<id>.html (gerada por ferramentas/gerar-receitas.mjs).
+  const paginaReceita = (r) => 'receita/' + encodeURIComponent(r.id) + '.html';
+
   /* ---------- cartão de receita (lista e destaques) ---------- */
 
   const cartaoReceita = (receita, indice, tituloTag = 'h3') => {
     const cat = categoria(receita);
-    return el('a', { classe: 'cartao', href: 'receita.html?r=' + encodeURIComponent(receita.id) },
+    return el('a', { classe: 'cartao', href: paginaReceita(receita) },
       el('img', { classe: 'icone-batata' + (FOTOS[receita.id] ? ' foto-realista' : ''), src: FOTOS[receita.id]?.src || ILUSTRACOES_NOVAS[receita.id]?.src || cat.icone, alt: FOTOS[receita.id]?.alt || ILUSTRACOES_NOVAS[receita.id]?.alt || 'Ilustração da categoria ' + cat.nome, width: 600, height: 450, loading: 'lazy' }),
 
       el(tituloTag, { texto: receita.titulo }),
@@ -449,7 +452,7 @@
       for (let i = 0; i < quantas; i++) escolhidas.push(porId.get(ordem[(dia * quantas + i) % ordem.length]));
       alvoReceitas.replaceChildren(...escolhidas.map((r) => cartaoReceita(r)));
       for (const botao of document.querySelectorAll('[data-botao-receita-do-dia]')) {
-        botao.setAttribute('href', 'receita.html?r=' + encodeURIComponent(escolhidas[0].id));
+        botao.setAttribute('href', paginaReceita(escolhidas[0]));
         botao.textContent = 'Ver a receita do dia';
       }
     }
@@ -555,7 +558,7 @@
 
   // Endereço público usado nos dados estruturados: o Google pede endereços completos.
   const SITE = 'https://sobatatas.com.br/';
-  const enderecoReceita = (r) => SITE + 'receita.html?r=' + encodeURIComponent(r.id);
+  const enderecoReceita = (r) => SITE + paginaReceita(r);
   // Só a imagem da própria receita; o ícone genérico da categoria não representa o prato.
   const imagemPropria = (r) => FOTOS[r.id]?.src || ILUSTRACOES_NOVAS[r.id]?.src;
 
@@ -565,6 +568,7 @@
     name: r.titulo,
     description: r.resumo,
     url: enderecoReceita(r),
+    mainEntityOfPage: enderecoReceita(r),
     ...(imagemPropria(r) ? { image: [SITE + imagemPropria(r)] } : {}),
     inLanguage: 'pt-BR',
     author: { '@type': 'Organization', name: 'Só Batatas' },
@@ -581,8 +585,14 @@
     const alvo = document.getElementById('receita');
     if (!alvo) return;
 
-    const id = new URLSearchParams(location.search).get('r');
+    // Página própria: o identificador vem do HTML. Endereço antigo (receita.html?r=...): leva à página própria.
+    const idFixo = alvo.getAttribute('data-receita');
+    const id = idFixo || new URLSearchParams(location.search).get('r');
     const r = id ? porId.get(id) : null;
+    if (r && !idFixo && location.protocol !== 'file:') {
+      location.replace(paginaReceita(r));
+      return;
+    }
 
     if (!r) {
       document.title = 'Receita não encontrada — Só Batatas';
@@ -728,9 +738,29 @@
     );
 
     // Dados estruturados (schema.org/Recipe) para buscadores.
-    const ld = el('script', { type: 'application/ld+json' });
-    ld.textContent = JSON.stringify(dadosEstruturados(r));
-    document.head.append(ld);
+    // Nas páginas próprias eles já vêm prontos no HTML; aqui só entram se faltarem.
+    if (!document.querySelector('script[type="application/ld+json"]')) {
+      const ld = el('script', { type: 'application/ld+json' });
+      ld.textContent = JSON.stringify(dadosEstruturados(r));
+      document.head.append(ld);
+    }
+  };
+
+  // Usado só por ferramentas/gerar-receitas.mjs, para as páginas geradas saírem dos mesmos dados.
+  window.SO_BATATAS = {
+    receitas: RECEITAS,
+    ficha: (r) => ({
+      endereco: enderecoReceita(r),
+      pagina: paginaReceita(r),
+      imagem: FOTOS[r.id]?.src || ILUSTRACOES_NOVAS[r.id]?.src || categoria(r).icone,
+      alt: FOTOS[r.id]?.alt || ILUSTRACOES_NOVAS[r.id]?.alt || 'Ilustração da categoria ' + categoria(r).nome,
+      foto: Boolean(FOTOS[r.id]),
+      categoria: categoria(r).nome,
+      nivel: NIVEIS[r.nivel],
+      dificuldade: DIFICULDADES[r.dificuldade],
+      tempo: formatarTempo(r.tempo),
+      dados: dadosEstruturados(r)
+    })
   };
 
   montarDestaques();

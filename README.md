@@ -6,7 +6,7 @@
 
 Site estático sobre batatas: receitas práticas e complexas, ciência, variedades, cultivo, história e curiosidades. Para quem ama batatas.
 
-- **Sem dependências:** HTML, CSS e JavaScript puros. Sem frameworks, sem build, sem npm.
+- **Sem dependências:** HTML, CSS e JavaScript puros. Sem frameworks, sem npm. Um único passo de geração: depois de mexer nas receitas, em `js/receitas-app.js` ou em `receita.html`, rode `node ferramentas/gerar-receitas.mjs` e depois `python ferramentas/verificar.py`. Cada receita tem arquivo próprio para os buscadores lerem título, descrição, texto e dados estruturados sem depender de JavaScript.
 - **Sem terceiros:** nenhuma fonte, script, imagem ou rastreador externo. Sem cookies.
 - **Conteúdo original:** textos e ilustrações SVG criados para o projeto (ver [CREDITOS.md](CREDITOS.md)).
 - **Auditável:** ver [AUDITORIA.md](AUDITORIA.md) para revisar o código com ChatGPT, Gemini ou qualquer pessoa.
@@ -16,7 +16,8 @@ Site estático sobre batatas: receitas práticas e complexas, ciência, variedad
 ```
 index.html            Página inicial
 receitas.html         Lista de receitas com busca e filtros
-receita.html          Página de uma receita (receita.html?r=<id>)
+receita/<id>.html     Página de cada receita, GERADA por ferramentas/gerar-receitas.mjs (não editar à mão)
+receita.html          Modelo das páginas de receita; o endereço antigo receita.html?r=<id> leva à página nova
 variedades.html       Tipos de batata e qual usar
 ciencia.html          Botânica, nutrição, amido, segurança, ciência na cozinha
 cultivo.html          Produção, safras, pragas, armazenamento, plantio em vaso
@@ -30,6 +31,7 @@ js/receitas-app.js    Lista, filtros e página de receita
 js/dados/*.js         As receitas (dados)
 img/*.svg             Ilustrações originais
 ferramentas/verificar.py  Verificação automática de links, imagens e segurança
+ferramentas/gerar-receitas.mjs  Gera receita/<id>.html, a lista fixa de receitas.html e as receitas do sitemap.xml
 ```
 
 ## Ver no computador
@@ -48,7 +50,7 @@ Edite `js/dados/receitas-praticas.js` ou `js/dados/receitas-complexas.js` e acre
 
 ```js
 {
-  id: 'nome-unico-sem-acento',            // vira o endereço: receita.html?r=nome-unico-sem-acento
+  id: 'nome-unico-sem-acento',            // vira o endereço: receita/nome-unico-sem-acento.html
   titulo: 'Nome da receita',
   resumo: 'Uma frase sobre o prato.',
   nivel: 'pratica',                        // 'pratica' ou 'complexa'

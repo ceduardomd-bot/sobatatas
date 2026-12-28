@@ -116,7 +116,9 @@ def ler_receitas() -> tuple[set[str], set[str]]:
 
 
 def main() -> int:
-    paginas = {p.name: p for p in RAIZ.glob("*.html")}
+    # Páginas da raiz e as páginas geradas das receitas (receita/<id>.html), que usam
+    # <base href="../">: nelas, como nas outras, todo endereço relativo parte da raiz do site.
+    paginas = {p.relative_to(RAIZ).as_posix(): p for p in [*RAIZ.glob("*.html"), *RAIZ.glob("receita/*.html")]}
     leitores: dict[str, Leitor] = {}
     for nome, caminho in paginas.items():
         leitor = Leitor()
@@ -124,6 +126,20 @@ def main() -> int:
         leitores[nome] = leitor
 
     ids_receitas, _ = ler_receitas()
+
+    # Cada receita precisa da sua página gerada, e não pode sobrar página de receita que saiu dos dados.
+    geradas = {n[len("receita/"):-len(".html")] for n in paginas if n.startswith("receita/")}
+    for rid in sorted(ids_receitas - geradas):
+        erro(f"receita sem página gerada: {rid} (rode: node ferramentas/gerar-receitas.mjs)")
+    for rid in sorted(geradas - ids_receitas):
+        erro(f"página de receita que não existe mais nos dados: receita/{rid}.html (rode o gerador)")
+    sitemap = (RAIZ / "sitemap.xml").read_text(encoding="utf-8")
+    for rid in sorted(ids_receitas):
+        if f"<loc>https://sobatatas.com.br/receita/{rid}.html</loc>" not in sitemap:
+            erro(f"sitemap.xml: falta a receita {rid} (rode o gerador)")
+        texto = paginas.get(f"receita/{rid}.html")
+        if texto and f'<link rel="canonical" href="https://sobatatas.com.br/receita/{rid}.html">' not in texto.read_text(encoding="utf-8"):
+            erro(f"receita/{rid}.html: canonical ausente ou errado")
 
     for nome, l in leitores.items():
         if l.lang != "pt-BR":
