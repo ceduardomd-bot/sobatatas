@@ -1,5 +1,6 @@
-/* Só Batatas — comportamento comum a todas as páginas.
-   Apenas: abrir/fechar o menu no celular e preencher o ano do rodapé. */
+/* Só Batatas — comportamento comum a todas as páginas:
+   menu no celular, ano do rodapé, limpeza opcional de dados locais,
+   modo de leitura sem internet (Service Worker) e animação de batatas voando. */
 'use strict';
 document.documentElement.classList.add('js');
 
@@ -28,6 +29,43 @@ document.documentElement.classList.add('js');
 
   const ano = document.getElementById('ano');
   if (ano) ano.textContent = String(new Date().getFullYear());
+
+  const apagarReceitas = document.getElementById('apagar-dados-receitas');
+  if (apagarReceitas) {
+    let confirmar = null;
+    let aviso = null;
+    apagarReceitas.addEventListener('click', () => {
+      clearTimeout(aviso);
+      if (!confirmar) {
+        apagarReceitas.textContent = 'Clique de novo para confirmar';
+        confirmar = setTimeout(() => {
+          apagarReceitas.textContent = 'Apagar favoritas e marcações salvas';
+          confirmar = null;
+        }, 4000);
+        return;
+      }
+      clearTimeout(confirmar);
+      confirmar = null;
+      try {
+        localStorage.removeItem('sobatatas:favoritas');
+        const chaves = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('sobatatas:marcacoes:')) chaves.push(k);
+        }
+        for (const k of chaves) localStorage.removeItem(k);
+      } catch (erro) { /* sem armazenamento */ }
+      apagarReceitas.textContent = 'Favoritas e marcações apagadas';
+      aviso = setTimeout(() => { apagarReceitas.textContent = 'Apagar favoritas e marcações salvas'; }, 2500);
+    });
+  }
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+      const swUrl = new URL('sw.js', document.baseURI);
+      navigator.serviceWorker.register(swUrl.pathname).catch(() => {});
+    }, { once: true });
+  }
 })();
 
 /* Batatas voando: sempre que a página principal abre; nas outras páginas, em metade das

@@ -3,16 +3,10 @@
    Uso:  node ferramentas/gerar-receitas.mjs
    Rode sempre que mudar js/dados/*.js, js/receitas-app.js ou receita.html.
 
-   Por que existe: buscadores e prévias de link leem o HTML que chega do servidor.
-   Com uma página só (receita.html?r=...), todas as receitas chegavam com o mesmo
-   título e sem conteúdo, que só aparecia depois do JavaScript. Aqui cada receita
-   ganha um arquivo em receita/<id>.html com título, descrição, endereço oficial,
-   dados estruturados e o texto da receita já no HTML.
-
    O que escreve:
-   - receita/<id>.html      uma página por receita (modelo: receita.html)
-   - receitas.html          lista fixa de links dentro de #lista-receitas
-   - sitemap.xml            endereços das receitas
+   - receita/<id>.html      uma página por receita (modelo: receita.html), com texto, metadados, JSON-LD e relacionadas
+   - receitas.html          lista fixa de links dentro de #lista-receitas e dados estruturados ItemList
+   - sitemap.xml            endereços do site com data de atualização (<lastmod>)
 
    Só usa o Node, sem pacotes. Os dados saem do próprio js/receitas-app.js
    (window.SO_BATATAS), para o que é gerado nunca divergir do que o site mostra. */
@@ -40,7 +34,7 @@ vm.createContext(janela);
 for (const arquivo of ['js/dados/receitas-praticas.js', 'js/dados/receitas-complexas.js', 'js/receitas-app.js']) {
   vm.runInContext(ler(arquivo), janela, { filename: arquivo });
 }
-const { receitas, ficha } = janela.SO_BATATAS;
+const { receitas, ficha, relacionadas } = janela.SO_BATATAS;
 if (!receitas.length) throw new Error('Nenhuma receita encontrada.');
 
 /* ---------- utilidades ---------- */
@@ -48,16 +42,15 @@ if (!receitas.length) throw new Error('Nenhuma receita encontrada.');
 const esc = (texto) => String(texto)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// JSON dentro de <script>: "<" escapado para nada fechar a tag antes da hora.
 const json = (dados) => JSON.stringify(dados).replace(/</g, '\\u003c');
 
 const trocar = (texto, de, para) => {
   const achados = typeof de === 'string' ? texto.split(de).length - 1 : (texto.match(new RegExp(de.source, de.flags.replace('g', '') + 'g')) || []).length;
-  if (achados !== 1) throw new Error('Modelo receita.html mudou: esperava 1 ocorrência de ' + de + ', achei ' + achados);
+  if (achados !== 1) throw new Error('Modelo mudou: esperava 1 ocorrência de ' + de + ', achei ' + achados);
   return texto.replace(de, () => para);
 };
 
-/* ---------- conteúdo fixo da receita (o JavaScript refaz igual e acrescenta os botões) ---------- */
+/* ---------- conteúdo fixo da receita (o JavaScript refaz igual e acrescenta os controles interativos) ---------- */
 
 const blocoIngredientes = (r) => {
   let html = '';
@@ -74,7 +67,14 @@ const blocoIngredientes = (r) => {
   return html + (aberta ? '</ul>' : '');
 };
 
-const artigo = (r, f) => `<article id="receita" data-receita="${esc(r.id)}">
+const cartaoRelacionada = (rel) => {
+  const f = ficha(rel);
+  return `<a class="cartao" href="${esc(f.pagina)}"><img class="icone-batata${f.foto ? ' foto-realista' : ''}" src="${esc(f.imagem)}" alt="${esc(f.alt)}" width="600" height="450" loading="lazy"><h3>${esc(rel.titulo)}</h3><p>${esc(rel.resumo)}</p><div class="etiquetas"><span class="etiqueta ${esc(rel.nivel)}">${esc(f.nivel)}</span><span class="etiqueta">${esc(f.tempo)}</span><span class="etiqueta">${esc(f.categoria)}</span></div></a>`;
+};
+
+const artigo = (r, f) => {
+  const rels = relacionadas ? relacionadas(r, 3) : [];
+  return `<article id="receita" data-receita="${esc(r.id)}">
     <p class="nao-imprimir"><a href="receitas.html">← Todas as receitas</a></p>
     <div class="receita-topo">
       <img class="icone-batata${f.foto ? ' foto-realista' : ''}" src="${esc(f.imagem)}" alt="${esc(f.alt)}" width="600" height="450">
@@ -97,8 +97,13 @@ const artigo = (r, f) => `<article id="receita" data-receita="${esc(r.id)}">
         <div class="nota verde"><h3>Dicas de quem ama batata</h3><ul>${r.dicas.map((d) => '<li>' + esc(d) + '</li>').join('')}</ul></div>` : ''}${r.ciencia ? `
         <div class="nota"><h3>A ciência por trás</h3><p>${esc(r.ciencia)}</p></div>` : ''}
       </section>
-    </div>
+    </div>${rels.length ? `
+    <section class="nao-imprimir" aria-labelledby="t-rel">
+      <h2 id="t-rel">Mais batatas parecidas</h2>
+      <div class="grade">${rels.map(cartaoRelacionada).join('')}</div>
+    </section>` : ''}
   </article>`;
+};
 
 /* ---------- páginas das receitas ---------- */
 
@@ -127,7 +132,6 @@ for (const r of receitas) {
   ];
 
   let html = modelo;
-  // <base>: a página fica numa subpasta, mas todos os endereços relativos do site partem da raiz.
   html = trocar(html, '<meta charset="utf-8">', '<meta charset="utf-8">\n  <base href="../">\n  <link rel="canonical" href="' + esc(f.endereco) + '">');
   html = trocar(html, '  <meta name="robots" content="noindex">\n', '');
   html = trocar(html, /<title>[^<]*<\/title>/, '<title>' + esc(titulo) + '</title>');
@@ -136,33 +140,60 @@ for (const r of receitas) {
   html = trocar(html, /<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(r.titulo) + '">');
   html = trocar(html, /<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="' + esc(r.resumo) + '">');
   html = trocar(html, '</head>', '  <script type="application/ld+json">' + json(estruturados) + '</script>\n</head>');
-  // Com <base>, "#conteudo" sozinho apontaria para a página inicial.
   html = trocar(html, 'href="#conteudo"', 'href="' + esc(f.pagina) + '#conteudo"');
   html = trocar(html, /<article id="receita">[\s\S]*?<\/article>/, artigo(r, f));
   gravar(f.pagina, html);
 }
 
-/* ---------- lista fixa em receitas.html (links que não dependem de JavaScript) ---------- */
+/* ---------- lista fixa e ItemList JSON-LD em receitas.html ---------- */
 
 const ordenadas = receitas.slice().sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
 const cartoes = ordenadas.map((r) => {
   const f = ficha(r);
   return `<a class="cartao" href="${esc(f.pagina)}"><img class="icone-batata${f.foto ? ' foto-realista' : ''}" src="${esc(f.imagem)}" alt="${esc(f.alt)}" width="600" height="450" loading="lazy"><h2>${esc(r.titulo)}</h2><p>${esc(r.resumo)}</p></a>`;
 }).join('\n    ');
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Receitas de batata — Só Batatas',
+  numberOfItems: ordenadas.length,
+  itemListElement: ordenadas.map((r, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: r.titulo,
+    url: ficha(r).endereco
+  }))
+};
+
 let lista = ler('receitas.html');
 lista = trocar(lista, /<div id="lista-receitas" class="grade">[\s\S]*?<\/div>(?=\s*<noscript>)/,
   '<div id="lista-receitas" class="grade">\n    ' + cartoes + '\n  </div>');
+const tagLdLista = '  <script type="application/ld+json">' + json(itemList) + '</script>';
+if (/<script type="application\/ld\+json">[\s\S]*?<\/script>/.test(lista)) {
+  lista = trocar(lista, /  <script type="application\/ld\+json">[\s\S]*?<\/script>/, tagLdLista);
+} else {
+  lista = trocar(lista, '</head>', tagLdLista + '\n</head>');
+}
 gravar('receitas.html', lista);
 
-/* ---------- sitemap: troca só as linhas das receitas ---------- */
+/* ---------- sitemap.xml: endereços + <lastmod> ---------- */
 
-const linhas = ler('sitemap.xml').split('\n');
-const ehReceita = (linha) => /<loc>https:\/\/sobatatas\.com\.br\/receita(\.html\?r=|\/)/.test(linha);
-const primeira = linhas.findIndex(ehReceita);
-if (primeira < 0) throw new Error('sitemap.xml: não achei as linhas das receitas.');
-const novas = receitas.map((r) => '  <url><loc>' + ficha(r).endereco + '</loc></url>');
-const semReceitas = linhas.filter((linha) => !ehReceita(linha));
-semReceitas.splice(primeira, 0, ...novas);
-gravar('sitemap.xml', semReceitas.join('\n'));
+const hoje = new Date().toISOString().slice(0, 10);
+const textoSitemap = ler('sitemap.xml');
+const enderecosExistentes = Array.from(textoSitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1]);
+const ehReceitaUrl = (u) => /^https:\/\/sobatatas\.com\.br\/receita(\.html\?r=|\/)/.test(u);
+const primeiraPos = enderecosExistentes.findIndex(ehReceitaUrl);
+if (primeiraPos < 0) throw new Error('sitemap.xml: não achei as linhas das receitas.');
+const semReceitas = enderecosExistentes.filter((u) => !ehReceitaUrl(u));
+semReceitas.splice(primeiraPos, 0, ...receitas.map((r) => ficha(r).endereco));
+const xmlSitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...semReceitas.map((u) => `  <url><loc>${u}</loc><lastmod>${hoje}</lastmod></url>`),
+  '</urlset>',
+  ''
+].join('\n');
+gravar('sitemap.xml', xmlSitemap);
 
-console.log('Geradas ' + receitas.length + ' páginas em receita/, lista de receitas.html e sitemap.xml.');
+console.log('Geradas ' + receitas.length + ' páginas em receita/, lista + ItemList em receitas.html e sitemap.xml.');

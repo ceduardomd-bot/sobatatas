@@ -77,8 +77,13 @@ window.Jogos = (function () {
     let audio = null;
     let ruido = null;
     const CHAVE_SOM = 'sobatatas:som';
+    const CHAVE_MUSICA = 'sobatatas:musica';
     let ligado = true;
-    try { ligado = localStorage.getItem(CHAVE_SOM) !== '0'; } catch (erro) { /* sem armazenamento: fica ligado */ }
+    let musicaLigada = true;
+    try {
+      ligado = localStorage.getItem(CHAVE_SOM) !== '0';
+      musicaLigada = localStorage.getItem(CHAVE_MUSICA) !== '0';
+    } catch (erro) { /* sem armazenamento: fica ligado */ }
     /* iPhone: com a chave lateral no silencioso, o Safari cala todo som de página.
        Pedir a sessão "playback" (como um vídeo) faz o jogo tocar mesmo assim; com o som
        desligado volta ao normal e não atrapalha a música de outros apps. */
@@ -380,21 +385,39 @@ window.Jogos = (function () {
         ligado = Boolean(valor);
         try { localStorage.setItem(CHAVE_SOM, ligado ? '1' : '0'); } catch (erro) { /* sem armazenamento */ }
         sessao(ligado ? 'playback' : 'auto');
-        if (ligado) { desbloquear(); if (pedida) soar(); } else silenciar();
+        if (ligado) { desbloquear(); if (pedida && musicaLigada) soar(); } else silenciar();
+      },
+      ligarMusica(valor) {
+        musicaLigada = Boolean(valor);
+        try { localStorage.setItem(CHAVE_MUSICA, musicaLigada ? '1' : '0'); } catch (erro) { /* sem armazenamento */ }
+        if (ligado && musicaLigada && pedida) { desbloquear(); soar(); }
+        else silenciar();
       },
       get ligado() { return ligado; },
-      /* Começa (ou retoma de onde parou) a música do jogo, se o som estiver ligado. */
-      musica(nome) { pedida = nome; if (ligado) soar(); },
+      get musicaLigada() { return musicaLigada; },
+      /* Começa (ou retoma de onde parou) a música do jogo, se o som e a música estiverem ligados. */
+      musica(nome) { pedida = nome; if (ligado && musicaLigada) soar(); },
       pararMusica() { pedida = null; silenciar(); },
       get tocandoMusica() { return Boolean(relogio); },
       /* Liga o botão "Som" da página: mostra o estado e alterna ao clicar. */
       botao(elemento) {
+        if (!elemento) return;
         const mostrar = () => {
           elemento.setAttribute('aria-pressed', String(ligado));
           elemento.textContent = ligado ? 'Som: ligado' : 'Som: desligado';
         };
         mostrar();
         elemento.addEventListener('click', () => { api.ligar(!ligado); mostrar(); });
+      },
+      /* Liga o botão "Música" da página: permite desligar só a trilha mantendo os efeitos. */
+      botaoMusica(elemento) {
+        if (!elemento) return;
+        const mostrar = () => {
+          elemento.setAttribute('aria-pressed', String(musicaLigada));
+          elemento.textContent = musicaLigada ? 'Música: ligada' : 'Música: desligada';
+        };
+        mostrar();
+        elemento.addEventListener('click', () => { api.ligarMusica(!musicaLigada); mostrar(); });
       },
       tocar(nome, intensidade = 1) {
         if (!ligado || !efeitos[nome]) return;

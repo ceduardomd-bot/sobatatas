@@ -38,7 +38,7 @@ window.RECEITAS.push(
       'Mantenha fervura suave para reduzir o desmanche. Para salada, teste um cubo: o centro deve estar cozido e a peça deve manter a forma.',
       'Corte fora brotos e partes verdes com folga antes de cozinhar. Batata muito verde, ou que amarga na boca, vai para o lixo: o cozimento não elimina a solanina.'
     ],
-    ciencia: ''
+    ciencia: 'Partir da água fria faz o calor avançar gradualmente da superfície ao centro: quando a água ferve, o miolo já aqueceu e gelatiniza o amido quase no mesmo ritmo que a borda, evitando exterior desfeito e centro cru.'
   },
   {
     id: 'pure-classico',
@@ -77,7 +77,7 @@ window.RECEITAS.push(
       'Para um purê mais liso, passe pelo espremedor e depois por uma peneira.',
       'Para versão vegana, use azeite e bebida vegetal sem açúcar.'
     ],
-    ciencia: ''
+    ciencia: 'O espremedor separa as células cozidas sem rasgá-las, mantendo o amido gelatinizado preso lá dentro. Entrar primeiro com a manteiga envolve essas células em gordura antes da água do leite, resultando em textura cremosa e não elástica.'
   },
   {
     id: 'batata-assada-alecrim',
@@ -112,7 +112,8 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Distribua em uma camada; use duas assadeiras se necessário. Junte o alecrim na metade e retire antes de queimar.'
-    ]
+    ],
+    ciencia: 'Chacoalhar os pedaços pré-cozidos cria uma pasta fina de amido gelatinizado por fora. Na assadeira já quente, a água dessa camada evapora rápido e abre espaço para a reação de Maillard dourar e formar crosta.'
   },
   {
     id: 'batata-smash',
@@ -145,7 +146,12 @@ window.RECEITAS.push(
       'Com luva térmica, apoie a batata e amasse com espátula ou amassador até cerca de 1,5 cm; não use copo frágil contra alimento quente.',
       'Regue com o restante do azeite, tempere e asse por 25 a 30 minutos, até o centro macio e as bordas dourado-claras, sem queimar.',
       'Misture o alho e a salsinha com um fio de azeite e espalhe por cima ao tirar do forno. Se usar parmesão, polvilhe nos últimos 5 minutos de forno.'
-    ]
+    ],
+    dicas: [
+      'Quanto mais irregulares ficarem as bordas ao amassar, mais pontas crocantes se formam no forno.',
+      'Deixe as batatas perderem o vapor antes de regar com azeite: superfície úmida demora mais para dourar.'
+    ],
+    ciencia: 'O amassamento rompe a casca e multiplica a área exposta ao ar quente do forno. Nas bordas finas a água evapora rápido e a reação de Maillard cria crocância, enquanto o centro mais espesso retém umidade.'
   },
   {
     id: 'batata-frita-caseira',
@@ -183,7 +189,8 @@ window.RECEITAS.push(
       'Use termômetro culinário: intensidade de bolhas não mede temperatura. Não mova uma panela com óleo em chamas. Nunca use água; se não puder desligar a fonte de calor sem se expor, afaste-se e peça ajuda.'
     ],
     ciencia: 'A primeira fritura, mais fria, cozinha o interior e gelatiniza o amido da superfície. No descanso, essa camada firma. A segunda, mais quente, desidrata rápido a camada e a transforma em crosta crocante, enquanto o miolo segue macio. Boa parte do óleo entra quando a batata esfria fora da panela, por isso escorrer bem logo ao tirar faz diferença.',
-    espera: '15 min entre as duas frituras (mais 30 min se deixar de molho)'
+    espera: '15 min entre as duas frituras (mais 30 min se deixar de molho)',
+    tempoEspera: 15
   },
   {
     id: 'batata-air-fryer',
@@ -218,7 +225,8 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Faça em levas. Cesto cheio demais produz batata cozida no vapor, não frita.'
-    ]
+    ],
+    ciencia: 'O ar quente forçado desidrata a superfície envolvida por uma película fina de óleo. No pré-cozimento opcional, o vinagre mantém o meio levemente ácido, preservando a pectina das paredes celulares para os palitos não quebrarem ao chacoalhar.'
   },
   {
     id: 'batata-saute',
@@ -252,7 +260,8 @@ window.RECEITAS.push(
     ],
     dicas: [
       'O azeite não impede a manteiga de queimar: quem queima são os sólidos do leite, na mesma temperatura. Use fogo médio-alto, não alto. Para fogo mais forte, troque a manteiga por manteiga clarificada (ghee).'
-    ]
+    ],
+    ciencia: 'O pré-cozimento gelatiniza o amido interno de uma batata cerosa sem romper sua estrutura. Secar bem a superfície permite que a temperatura na frigideira passe logo de 120 °C, dourando por reação de Maillard em vez de apenas cozinhar no vapor.'
   },
   {
     id: 'salada-batata-maionese',
@@ -293,7 +302,8 @@ window.RECEITAS.push(
     dicas: [
       'Use ovos cozidos com clara e gema firmes. Mantenha a salada refrigerada, inclusive durante o transporte; sirva pequenas porções e reponha da geladeira. Veja os cuidados gerais de segurança ao final.'
     ],
-    ciencia: ''
+    ciencia: 'O vinagre na água reduz a quebra da pectina (o cimento entre as células), mantendo os cubos inteiros. Temperar a batata ainda morna aproveita o amido recém-gelatinizado antes que a retrogradação no frio feche a estrutura.',
+    tempoEspera: 90
   },
   {
     id: 'batata-palha-caseira',
@@ -327,7 +337,8 @@ window.RECEITAS.push(
     dicas: [
       'Use luvas de corte ou o protetor da mandolina: a lâmina é muito afiada.',
       'Porções pequenas mantêm a temperatura do óleo e evitam que os fios grudem.'
-    ]
+    ],
+    ciencia: 'Tiras muito finas liberam bastante amido solto ao serem cortadas; enxaguar remove esse excesso que faria os fios grudarem em bloco e escurecerem rápido demais no óleo.'
   },
   {
     id: 'batata-assada-recheada',
@@ -376,7 +387,8 @@ window.RECEITAS.push(
       'Use prato e luvas próprios para calor. Se usar alumínio, retire-o ao terminar o forno e antes de refrigerar; nunca coloque alumínio no micro-ondas. O atalho depende do tamanho e da potência: teste o centro com uma faca antes de rechear.',
       'Atalho: micro-ondas em potência alta, cerca de 5 minutos por batata grande (4 batatas: 18 a 20 minutos, virando na metade), e depois 15 minutos no forno quente para firmar a casca.',
       'Sobras vão para a geladeira em até 2 horas, sem papel-alumínio. Batata assada esquecida morna e embrulhada já causou surto de botulismo.'
-    ]
+    ],
+    ciencia: 'A casca inteira funciona como barreira parcial ao vapor, cozinhando a polpa na própria umidade enquanto a superfície resseca no ar seco do forno. Furar a casca evita acúmulo excessivo de pressão interna.'
   },
   {
     id: 'batata-ao-murro',
@@ -388,7 +400,6 @@ window.RECEITAS.push(
     tempo: 90,
     rende: '4 porções',
     batata: 'Pequenas ou médias, com casca',
-    origem: '',
     tags: [
       'forno',
       'bacalhau',
@@ -412,7 +423,8 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Retire o excesso de sal antes de servir. Use luvas para manusear assadeira e batatas quentes.'
-    ]
+    ],
+    ciencia: 'O leito de sal grosso absorve umidade ao redor da casca e distribui calor seco na base. Abrir levemente a batata já macia cria fendas porosas que retêm o azeite aromatizado.'
   },
   {
     id: 'sopa-creme-batata-alho-poro',
@@ -453,7 +465,8 @@ window.RECEITAS.push(
       'Bater demais deixa a sopa elástica. Pare assim que ficar lisa.',
       'Se precisar evitar glúten, confira os rótulos de caldos, embutidos e laticínios usados e os utensílios compartilhados.',
       'Para bater, desligue o fogo. Com mixer, mantenha a lâmina submersa e siga o manual; no liquidificador, deixe amornar e trabalhe em pequenas levas. Nunca vede líquido fervente. Para servir fria, resfrie em recipientes rasos na geladeira.'
-    ]
+    ],
+    ciencia: 'A batata farinhenta libera grânulos de amido inchados que espessam o caldo sem precisar de farinha. Bater apenas o suficiente evita romper células em excesso, o que liberaria amilose livre demais e deixaria o creme viscoso.'
   },
   {
     id: 'bolinho-batata-queijo',
@@ -505,7 +518,9 @@ window.RECEITAS.push(
       'Se rachar ao moldar, falta umidade (um pouco de ovo resolve); se grudar, falta farinha.',
       'Os 500 g são de batata já cozida e espremida: providencie mais batata crua e pese depois de cozinhar. Se estiver quente, resfrie prontamente em recipiente raso na geladeira.'
     ],
-    espera: 'Cozinhar e esfriar as batatas antes (de preferência na véspera, guardadas na geladeira)'
+    espera: 'Cozinhar e esfriar as batatas antes (de preferência na véspera, guardadas na geladeira)',
+    tempoEspera: 60,
+    ciencia: 'Quando o purê esfria, parte do amido passa por retrogradação e firma a massa naturalmente. Com isso, o bolinho pede muito menos farinha de trigo para ser moldado e fica mais macio depois de dourar.'
   },
   {
     id: 'batata-micro-ondas',
@@ -525,7 +540,7 @@ window.RECEITAS.push(
     ],
     ingredientes: [
       '1 batata média',
-      'Sal, manteiga ou azeite a gosto'
+      'Sal e azeite a gosto (ou manteiga, em versão não vegana)'
     ],
     preparo: [
       'Lave e seque a batata. Fure 6 a 8 vezes com um garfo: isso deixa o vapor escapar e evita que ela estoure.',
@@ -535,7 +550,8 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Se quiser finalizar no forno ou na air fryer, pincele azeite e use cerca de 200 °C por 5 a 10 minutos, observando o dourado-claro. Some esse tempo ao preparo.'
-    ]
+    ],
+    ciencia: 'As micro-ondas agitam sobretudo as moléculas de água da própria batata (~80% do peso cru), gerando vapor interno que gelatiniza o amido em poucos minutos — por isso os furos com garfo são essenciais para aliviar a pressão.'
   },
   {
     id: 'rosti',
@@ -548,7 +564,6 @@ window.RECEITAS.push(
     espera: '2 h ou uma noite na geladeira',
     rende: '2 a 3 porções',
     batata: 'Cerosa ou intermediária (ex.: Ágata, Monalisa)',
-    origem: '',
     tags: [
       'frigideira',
       'café da manhã',
@@ -568,7 +583,12 @@ window.RECEITAS.push(
       'Deslize o rösti para um prato, cubra com a frigideira virada e vire tudo de uma vez.',
       'Junte o restante da gordura pela borda e doure o outro lado por 8 a 10 minutos.'
     ],
-    ciencia: ''
+    ciencia: 'No descanso refrigerado após o pré-cozimento, a retrogradação reorganiza o amido em uma rede mais firme: a batata deixa de esfarelar no ralador, forma fios definidos e libera na medida certa o amido superficial que une o disco na frigideira.',
+    tempoEspera: 120,
+    dicas: [
+      'Não aperte demais o disco com a espátula: os fios precisam se tocar para grudar, mas sem virar uma massa compacta.',
+      'Use prato raso e seco, maior que a frigideira, e luva térmica na hora de virar.'
+    ]
   },
   {
     id: 'caldo-verde',
@@ -580,7 +600,6 @@ window.RECEITAS.push(
     tempo: 60,
     rende: '6 porções',
     batata: 'Farinhenta',
-    origem: '',
     tags: [
       'sopa',
       'inverno',
@@ -607,7 +626,8 @@ window.RECEITAS.push(
     dicas: [
       'Para cortar a couve bem fina, enrole as folhas como um charuto e fatie com faca bem afiada.',
       'Se precisar evitar glúten, confira os rótulos de caldos, embutidos e laticínios usados e os utensílios compartilhados.'
-    ]
+    ],
+    ciencia: 'Cozinhar a batata farinhenta até desmanchar dispersa o amido gelatinizado na água, criando corpo capaz de manter finas gotículas de azeite suspensas quando batido. A couve entra só no fim para preservar a cor verde da clorofila.'
   },
   {
     id: 'batata-acebolada',
@@ -638,7 +658,11 @@ window.RECEITAS.push(
       'Acrescente a cebola nos últimos 8 minutos e mexa até murchar e dourar.',
       'Tempere e sirva.'
     ],
-    ciencia: ''
+    ciencia: 'Tampar no início retém o vapor da própria batata para gelatinizar o amido das rodelas a cerca de 100 °C. Destampar em seguida deixa a água evaporar para que a superfície alcance a faixa da reação de Maillard e doure junto com os açúcares da cebola.',
+    dicas: [
+      'Corte rodelas da mesma espessura para cozinharem por igual enquanto a frigideira está tampada.',
+      'Entrar com a cebola só na segunda metade evita que ela queime antes de a batata dourar.'
+    ]
   },
   {
     id: 'salada-batata-alema',
@@ -651,7 +675,6 @@ window.RECEITAS.push(
     espera: '20 min para absorver o tempero',
     rende: '4 a 6 porções',
     batata: 'Cerosa',
-    origem: '',
     tags: [
       'salada',
       'churrasco',
@@ -675,10 +698,11 @@ window.RECEITAS.push(
       'Despeje o molho quente sobre as batatas mornas e misture com delicadeza.',
       'Descanse 20 minutos para o tempero se distribuir, ajuste o sal e finalize com bacon e cebolinha. Sirva em seguida ou refrigere; o descanso não autoriza deixar a salada horas na bancada.'
     ],
-    ciencia: '',
+    ciencia: 'Batatas cerosas têm mais água e células que permanecem unidas após o cozimento. Ao receber o vinagrete ainda mornas, absorvem acidez e sal antes que o resfriamento reorganize o amido, enquanto a mostarda ajuda a emulsionar caldo e gordura.',
     dicas: [
       'Se precisar evitar glúten, confira os rótulos de caldos, embutidos e laticínios usados e os utensílios compartilhados.'
-    ]
+    ],
+    tempoEspera: 20
   },
   {
     id: 'chips-forno',
@@ -711,7 +735,8 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Use o protetor da mandolina. Retire cada fatia assim que atingir dourado-claro. Faça levas se não couberem sem sobrepor. O atalho de micro-ondas foi retirado por depender muito da potência e do suporte.'
-    ]
+    ],
+    ciencia: 'Em lâminas de 1 a 2 mm, quase toda a espessura perde água no forno. Lavar retira o amido livre e os açúcares superficiais, ajudando a secar até estalar em dourado-claro antes de amargar.'
   },
   {
     id: 'escondidinho-carne-moida',
@@ -766,7 +791,8 @@ window.RECEITAS.push(
     dicas: [
       'Se precisar evitar glúten, confira os rótulos de caldos, embutidos e laticínios usados e os utensílios compartilhados.',
       'O escondidinho clássico nordestino leva carne-seca dessalgada e desfiada sob purê de macaxeira (mandioca). A carne-seca também funciona com este purê de batata.'
-    ]
+    ],
+    ciencia: 'A camada densa de purê funciona como isolante térmico sobre o molho da carne, retendo umidade e aromas lá embaixo enquanto o calor superior derrete e gratina as proteínas e gorduras do queijo.'
   },
   {
     id: 'latkes',
@@ -778,7 +804,6 @@ window.RECEITAS.push(
     tempo: 60,
     rende: 'cerca de 12 unidades',
     batata: 'Farinhenta',
-    origem: '',
     tags: [
       'frigideira',
       'petisco',
@@ -801,7 +826,11 @@ window.RECEITAS.push(
       'Aqueça 1 cm de óleo a 170–175 °C. Divida em cerca de 12 discos finos, com no máximo 1 cm de espessura, e frite em levas por cerca de 4 a 5 minutos de cada lado. Teste uma unidade: centro cozido, sem massa crua; alvo conservador de 75 °C no centro.',
       'Escorra sobre uma grade e sirva com creme azedo ou compota de maçã.'
     ],
-    ciencia: ''
+    ciencia: 'Torcer a batata ralada retira a água livre que baixaria a temperatura do óleo, mas o pó branco decantado no fundo da tigela é amido puro da própria batata: devolvê-lo à mistura funciona como cola natural que firma o centro e dá bordas crocantes.',
+    dicas: [
+      'Rale e frite na sequência: batata crua ralada escurece em contato com o ar, embora o sabor não mude.',
+      'Mantenha os discos rasos e o óleo entre 170 e 175 °C para cozinhar o centro antes de escurecer as bordas.'
+    ]
   },
   {
     id: 'gratinado-batata-creme',
@@ -814,7 +843,6 @@ window.RECEITAS.push(
     espera: '10 a 15 min de descanso antes de servir',
     rende: '6 porções',
     batata: 'Cerosa ou intermediária',
-    origem: '',
     tags: [
       'forno',
       'festa',
@@ -837,7 +865,13 @@ window.RECEITAS.push(
       'Junte as batatas e cozinhe por 10 minutos em fogo baixo, mexendo com cuidado para não grudar.',
       'Transfira para o refratário, nivele e, se quiser, cubra com queijo.',
       'Asse por 50 a 60 minutos, até dourar e uma faca atravessar sem resistência. Descanse antes de servir.'
-    ]
+    ],
+    tempoEspera: 15,
+    dicas: [
+      'O descanso fora do forno não é detalhe: ao amornar um pouco, o creme engrossado pelo amido firma e permite cortar fatias mais limpas.',
+      'Forno brando evita que o laticínio talhe ou que o topo escureça antes de as lâminas amaciarem.'
+    ],
+    ciencia: 'Ao contrário das fritas, aqui não se lava a batata: o amido superficial das lâminas se dissolve no leite e no creme e gelatiniza durante o cozimento lento, espessando o líquido em um molho aveludado sem farinha.'
   },
   {
     id: 'batata-hasselback',
@@ -849,7 +883,6 @@ window.RECEITAS.push(
     tempo: 100,
     rende: '4 porções',
     batata: 'Média e alongada, farinhenta ou intermediária',
-    origem: '',
     tags: [
       'forno',
       'festa',
@@ -872,7 +905,12 @@ window.RECEITAS.push(
       'Misture a manteiga e o azeite. Pincele as batatas com metade da mistura e tempere com sal e pimenta.',
       'Asse por 30 minutos. Junte o alho ao restante da gordura e pincele de novo, deixando escorrer entre as lâminas. (Alho desde o início queima e amarga.)',
       'Asse mais 25 a 35 minutos, até uma faca alcançar o centro sem resistência e as lâminas ficarem dourado-claras. Polvilhe parmesão e ervas nos últimos 5 minutos.'
-    ]
+    ],
+    dicas: [
+      'Batatas de formato oval e base estável ficam paradas entre os cabos de colher e abrem as lâminas com mais regularidade.',
+      'Regar com a gordura da própria assadeira na metade do forno ajuda a separar as fatias internas.'
+    ],
+    ciencia: 'Os cortes em sanfona deixam o calor e a gordura penetrarem entre dezenas de lâminas finas, somando bordas crocantes no topo com uma base inteira que mantém umidade e maciez.'
   },
   {
     id: 'batatas-bravas',
@@ -884,7 +922,6 @@ window.RECEITAS.push(
     tempo: 70,
     rende: '4 porções',
     batata: 'Farinhenta',
-    origem: '',
     tags: [
       'petisco',
       'picante',
@@ -922,7 +959,8 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Se servir maionese de alho à parte, use maionese industrializada ou feita com ovo pasteurizado e mantenha refrigerada.'
-    ]
+    ],
+    ciencia: 'A fervura rápida gelatiniza a camada externa dos cubos para selar e dourar melhor na fritura ou no forno. No molho, dourar brevemente a farinha no azeite (roux) envolve seus grânulos em gordura para engrossar o caldo sem empelotar.'
   },
   {
     id: 'papas-arrugadas',
@@ -934,7 +972,6 @@ window.RECEITAS.push(
     tempo: 60,
     rende: '4 porções',
     batata: 'Pequenas, com casca',
-    origem: '',
     tags: [
       'acompanhamento',
       'sem glúten',
@@ -972,7 +1009,8 @@ window.RECEITAS.push(
     dicas: [
       'A quantidade de sal é característica desta preparação e não uma recomendação nutricional. Sirva o molho à parte e ajuste a quantidade de crosta salgada ao gosto.',
       'Sobra de mojo (alho cru no azeite): pote fechado na geladeira e consumo em até 4 dias. Não deixe em temperatura ambiente.'
-    ]
+    ],
+    ciencia: 'A salmoura concentrada cria pressão osmótica alta fora da batata: a água sai da superfície sem que o sal penetre em excesso na polpa protegida pela casca. Ao secar na panela, a água restante evapora e o sal cristaliza numa película fina.'
   },
   {
     id: 'papa-huancaina',
@@ -984,7 +1022,6 @@ window.RECEITAS.push(
     tempo: 45,
     rende: '4 porções',
     batata: 'Amarela e farinhenta',
-    origem: '',
     tags: [
       'entrada',
       'vegetariana',
@@ -1010,7 +1047,8 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Mantenha o molho com queijo e leite refrigerado. Use ovos de decoração com clara e gema firmes.'
-    ]
+    ],
+    ciencia: 'As proteínas do queijo fresco e do leite, combinadas ao amido gelatinizado das bolachas sob a agitação do liquidificador, estabilizam o óleo do refogado em uma emulsão cremosa e espessa a frio.'
   },
   {
     id: 'assadeira-batata-linguica',
@@ -1046,7 +1084,8 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Se precisar evitar glúten, confira os rótulos de caldos, embutidos e laticínios usados e os utensílios compartilhados.'
-    ]
+    ],
+    ciencia: 'A batata leva mais tempo para gelatinizar o centro no calor seco do que a linguiça leva para cozinhar; dar 20 minutos de vantagem aos vegetais sincroniza o ponto e aproveita a gordura liberada depois pela carne para conduzir calor.'
   },
   {
     id: 'batata-ao-curry',
@@ -1058,7 +1097,6 @@ window.RECEITAS.push(
     tempo: 50,
     rende: '4 porções',
     batata: 'Cerosa ou intermediária',
-    origem: '',
     tags: [
       'vegana',
       'sem glúten',
@@ -1088,7 +1126,12 @@ window.RECEITAS.push(
       'Junte o tomate e cozinhe até desmanchar (cerca de 5 minutos).',
       'Acrescente as batatas, sal e 1/2 xícara de água. Tampe e cozinhe em fogo baixo por 10 minutos.',
       'Finalize com garam masala, coentro fresco e gotas de limão.'
-    ]
+    ],
+    dicas: [
+      'Separe todas as especiarias medidas antes de aquecer o óleo: em pó, elas queimam em poucos segundos se o fogo estiver alto.',
+      'Esmagar levemente dois ou três cubos de batata contra a lateral da panela engrossa o molho sem precisar de farinha.'
+    ],
+    ciencia: 'Muitos compostos aromáticos do cominho, da cúrcuma e do coentro são lipossolúveis: aquecê-los primeiro no óleo (tadka) dissolve e espalha seus aromas pelo molho muito melhor do que se entrassem direto na água.'
   },
   {
     id: 'salada-batata-salmao-rucula',
@@ -1143,7 +1186,8 @@ window.RECEITAS.push(
       'Para servir fria, resfrie prontamente peixe e batata em recipientes rasos separados na geladeira; acrescente folhas e molho na hora. Esse resfriamento é adicional e depende do equipamento.',
       'Contém peixe e mostarda. Confira os rótulos se houver alergias. O limão é tempero e não substitui a cocção do peixe.',
       'Sirva logo. Refrigere sobras prontamente em recipientes rasos, em geladeira a 4 °C ou menos; não deixe comida pronta por mais de 2 horas fora do frio. Reaqueça só a porção que vai consumir, até 75 °C no centro. Não foi validado prazo de validade doméstico para esta ficha.'
-    ]
+    ],
+    ciencia: 'Em fervura suave, a batata firme cozinha o amido interno sem que a agitação mecânica quebre as bordas dos cubos. A mostarda fornece mucilagens e fosfolipídios que ajudam a emulsionar o azeite e o suco de limão do molho.'
   },
   {
     id: 'salada-batata-cara-iogurte',
@@ -1198,7 +1242,8 @@ window.RECEITAS.push(
       'Contém leite e mostarda. Não atribuímos propriedades nutricionais específicas a esta receita sem análise da preparação.',
       'Os tempos variam bastante entre lotes; cozinhar por tempo fixo não substitui testar cada ingrediente. Use cará comprado como alimento, sem identificar plantas por semelhança.',
       'Sirva logo. Refrigere sobras prontamente em recipientes rasos, em geladeira a 4 °C ou menos; não deixe comida pronta por mais de 2 horas fora do frio. Reaqueça só a porção que vai consumir, até 75 °C no centro. Não foi validado prazo de validade doméstico para esta ficha.'
-    ]
+    ],
+    ciencia: 'Batata inglesa, cará, batata-doce e mandioquinha pertencem a famílias botânicas diferentes, com teores distintos de água, fibras e tipos de amido: cozinhar separado respeita a velocidade de amaciamento de cada um.'
   },
   {
     id: 'batata-ralada-cremosa-forno',
@@ -1239,7 +1284,8 @@ window.RECEITAS.push(
       'Contém leite. Esta versão usa muçarela e proporções próprias, sem reproduzir a ficha da fonte.',
       'O leite deve ser suficiente para manter a mistura úmida durante a etapa de panela; a necessidade varia com a batata. Esta formulação ainda precisa de teste culinário.',
       'Sirva logo. Refrigere sobras prontamente em recipientes rasos, em geladeira a 4 °C ou menos; não deixe comida pronta por mais de 2 horas fora do frio. Reaqueça só a porção que vai consumir, até 75 °C no centro. Não foi validado prazo de validade doméstico para esta ficha.'
-    ]
+    ],
+    ciencia: 'Os fios de batata ralada liberam amido direto no leite durante os minutos de panela. Quando esse amido gelatiniza, transforma o leite em um creme espesso que envolve os fios e evita que ressequem no forno.'
   },
   {
     id: 'guisado-batata-agriao',
@@ -1279,7 +1325,8 @@ window.RECEITAS.push(
       'É uma adaptação autoral vegetal: a referência da FAO usa gordura de cordeiro. Não apresentamos esta ficha como reprodução da receita tradicional.',
       'É um acompanhamento; a sugestão de arroz e feijão não equivale a uma avaliação nutricional completa.',
       'Sirva logo. Refrigere sobras prontamente em recipientes rasos, em geladeira a 4 °C ou menos; não deixe comida pronta por mais de 2 horas fora do frio. Reaqueça só a porção que vai consumir, até 75 °C no centro. Não foi validado prazo de validade doméstico para esta ficha.'
-    ]
+    ],
+    ciencia: 'A leve acidez do tomate ajuda a preservar a pectina das paredes celulares da batata, mantendo os cubos definidos no caldo, enquanto um pouco de amido superficial encorpa o molho. As folhas de agrião entram no fim para manter cor e textura.'
   },
   {
     id: 'panqueca-batata-peixe',
@@ -1322,6 +1369,7 @@ window.RECEITAS.push(
       'Contém peixe, ovo e trigo. A referência andina utiliza outros ingredientes locais; esta versão é própria, com ovo de galinha, peixe branco e quantidades diferentes.',
       'Os 100 minutos começam com peixe e batata crus. Se o peixe estava congelado, o descongelamento na geladeira é adicional.',
       'Sirva logo. Refrigere sobras prontamente em recipientes rasos, em geladeira a 4 °C ou menos; não deixe comida pronta por mais de 2 horas fora do frio. Reaqueça só a porção que vai consumir, até 75 °C no centro. Não foi validado prazo de validade doméstico para esta ficha.'
-    ]
+    ],
+    ciencia: 'Deixar a batata espremida perder o vapor evita massa aguada. Na cocção, o amido da batata se soma à coagulação das proteínas do ovo e à pequena dose de farinha para dar estrutura aos discos dourados na frigideira e finalizados no forno.'
   }
 );
