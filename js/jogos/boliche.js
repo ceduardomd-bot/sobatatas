@@ -787,7 +787,7 @@
       ctx.strokeStyle = '#392c23';
       ctx.lineWidth = 1;
       ctx.strokeRect(x + 1.5, y0 + 0.5, w - 3, alt - 1);
-      ctx.fillStyle = '#8a7660';
+      ctx.fillStyle = '#5c4b39';
       ctx.font = 'bold 10px system-ui, sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
@@ -1057,7 +1057,9 @@
   });
 
   let confirmarApagar = null;
+  let avisoApagar = null;
   botaoApagar.addEventListener('click', () => {
+    clearTimeout(avisoApagar);
     if (!confirmarApagar) {
       botaoApagar.textContent = 'Clique de novo para confirmar';
       confirmarApagar = setTimeout(() => {
@@ -1070,7 +1072,7 @@
     confirmarApagar = null;
     recordes.apagar();
     botaoApagar.textContent = 'Recordes apagados';
-    setTimeout(() => { botaoApagar.textContent = 'Apagar meus recordes'; }, 2500);
+    avisoApagar = setTimeout(() => { botaoApagar.textContent = 'Apagar meus recordes'; }, 2500);
     mostrarRecordes();
   });
 
@@ -1152,7 +1154,12 @@
   const TECLAS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'a', 'A', 'd', 'D', 'q', 'Q', 'e', 'E'];
   document.addEventListener('keydown', (evento) => {
     if (estado === 'inicio' || estado === 'fim') return;
-    if (evento.key === 'p' || evento.key === 'P' || evento.key === 'Escape') {
+    if (evento.key === 'p' || evento.key === 'P') {
+      if (pausado) continuar();
+      else pausar();
+      return;
+    }
+    if (evento.key === 'Escape') {
       pausar();
       return;
     }

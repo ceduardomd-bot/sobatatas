@@ -955,7 +955,9 @@
   });
 
   let confirmarApagar = null;
+  let avisoApagar = null;
   botaoApagar.addEventListener('click', () => {
+    clearTimeout(avisoApagar);
     if (!confirmarApagar) {
       botaoApagar.textContent = 'Clique de novo para confirmar';
       confirmarApagar = setTimeout(() => {
@@ -968,7 +970,7 @@
     confirmarApagar = null;
     recordes.apagar();
     botaoApagar.textContent = 'Recordes apagados';
-    setTimeout(() => { botaoApagar.textContent = 'Apagar meus recordes'; }, 2500);
+    avisoApagar = setTimeout(() => { botaoApagar.textContent = 'Apagar meus recordes'; }, 2500);
     mostrarRecordes();
   });
 
@@ -989,6 +991,10 @@
   canvas.addEventListener('pointerleave', () => { if (!toque) mira.visivel = false; });
 
   document.addEventListener('keydown', (evento) => {
+    if (estado === 'pausado' && (evento.key === 'p' || evento.key === 'P')) {
+      continuar();
+      return;
+    }
     if (estado !== 'jogando') return;
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(evento.key)) {
       evento.preventDefault();

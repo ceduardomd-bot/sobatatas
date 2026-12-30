@@ -811,7 +811,7 @@
     pilula(10, 6, 140, 'PONTOS', String(pontos));
     pilula(156, 6, 140, 'TACADAS', String(tacadas));
     pilula(302, 6, 140, 'SEQUÊNCIA', sequencia > 0 ? '×' + Math.min(sequencia + 1, 3) : '×1');
-    pilula(448, 6, 140, 'RECORDE', String(Math.max(melhor, 0)));
+    pilula(448, 6, 140, 'RECORDE', String(Math.max(melhor, pontos)));
     // força
     const mostrada = gesto.modo === 'puxar' ? gesto.puxada : forca;
     ctx.fillStyle = 'rgba(40,26,18,.88)';
@@ -1035,10 +1035,15 @@
     if (resultado.posicao === 0 && pontos > 0) titulo = (limpou ? 'Mesa limpa e ' : '') + 'novo recorde!';
     else if (resultado.posicao > 0) titulo += ': ' + (resultado.posicao + 1) + 'º lugar nos seus recordes';
     const sobra = restantes();
+    const detalheLimpa = tacadas === 0
+      ? 'Mesa limpa em ' + usadas + ' tacadas'
+      : tacadas === 1
+        ? 'Mesa limpa em ' + usadas + ' tacadas · bônus de 5 pela tacada que sobrou'
+        : 'Mesa limpa em ' + usadas + ' tacadas · bônus de ' + bonus + ' pelas ' + tacadas + ' tacadas que sobraram';
     mostrarPainel(titulo.charAt(0).toUpperCase() + titulo.slice(1), [
       pontos + ' pontos',
       limpou
-        ? 'Mesa limpa em ' + usadas + ' tacadas · bônus de ' + bonus + ' pelas ' + (bonus / 5) + ' tacadas que sobraram'
+        ? detalheLimpa
         : 'As tacadas acabaram com ' + sobra + (sobra === 1 ? ' batata' : ' batatas') + ' na mesa'
     ], 'Jogar de novo');
   };
@@ -1064,7 +1069,9 @@
   });
 
   let confirmarApagar = null;
+  let avisoApagar = null;
   botaoApagar.addEventListener('click', () => {
+    clearTimeout(avisoApagar);
     if (!confirmarApagar) {
       botaoApagar.textContent = 'Clique de novo para confirmar';
       confirmarApagar = setTimeout(() => {
@@ -1077,7 +1084,7 @@
     confirmarApagar = null;
     recordes.apagar();
     botaoApagar.textContent = 'Recordes apagados';
-    setTimeout(() => { botaoApagar.textContent = 'Apagar meus recordes'; }, 2500);
+    avisoApagar = setTimeout(() => { botaoApagar.textContent = 'Apagar meus recordes'; }, 2500);
     mostrarRecordes();
   });
 
@@ -1164,7 +1171,12 @@
   const TECLAS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'Shift', 'w', 'W', 's', 'S', 'i', 'I', 'j', 'J', 'k', 'K', 'l', 'L'];
   document.addEventListener('keydown', (evento) => {
     if (estado === 'inicio' || estado === 'fim') return;
-    if (evento.key === 'p' || evento.key === 'P' || evento.key === 'Escape') {
+    if (evento.key === 'p' || evento.key === 'P') {
+      if (pausado) continuar();
+      else pausar();
+      return;
+    }
+    if (evento.key === 'Escape') {
       pausar();
       return;
     }

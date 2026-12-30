@@ -23,9 +23,11 @@ def erro(msg: str) -> None:
 class Leitor(HTMLParser):
     """Coleta ids, links, imagens, scripts e metadados de uma página."""
 
-    def __init__(self) -> None:
+    def __init__(self, nome: str = "") -> None:
         super().__init__(convert_charrefs=True)
+        self.nome = nome
         self.ids: set[str] = set()
+        self.ids_duplicados: list[str] = []
         self.links: list[str] = []
         self.recursos: list[tuple[str, str]] = []  # (tag, url)
         self.imgs_sem_alt: list[str] = []
@@ -39,6 +41,8 @@ class Leitor(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if "id" in a:
+            if a["id"] in self.ids:
+                self.ids_duplicados.append(a["id"])
             self.ids.add(a["id"])
         if tag == "html":
             self.lang = a.get("lang")
@@ -64,9 +68,9 @@ class Leitor(HTMLParser):
             self.imgs_sem_alt.append(a.get("src", "?"))
         for nome in a:
             if nome == "style":
-                erro(f"atributo style inline em <{tag}> (bloqueado pela CSP)")
+                erro(f"{self.nome}: atributo style inline em <{tag}> (bloqueado pela CSP)")
             if nome.startswith("on"):
-                erro(f"handler inline {nome}= em <{tag}> (bloqueado pela CSP)")
+                erro(f"{self.nome}: handler inline {nome}= em <{tag}> (bloqueado pela CSP)")
 
     def handle_endtag(self, tag):
         if tag == "title":
@@ -121,7 +125,7 @@ def main() -> int:
     paginas = {p.relative_to(RAIZ).as_posix(): p for p in [*RAIZ.glob("*.html"), *RAIZ.glob("receita/*.html")]}
     leitores: dict[str, Leitor] = {}
     for nome, caminho in paginas.items():
-        leitor = Leitor()
+        leitor = Leitor(nome)
         leitor.feed(caminho.read_text(encoding="utf-8"))
         leitores[nome] = leitor
 
@@ -150,6 +154,8 @@ def main() -> int:
             erro(f"{nome}: sem meta description")
         if not l.tem_csp:
             erro(f"{nome}: sem Content-Security-Policy")
+        for dup in l.ids_duplicados:
+            erro(f"{nome}: id duplicado: {dup}")
         for src in l.imgs_sem_alt:
             erro(f"{nome}: imagem sem alt ({src})")
 

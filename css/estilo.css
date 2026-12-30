@@ -15,16 +15,16 @@ header { padding: 1.25rem max(1.25rem,calc((100vw - 1160px)/2)); border-bottom: 
 .marca { display: flex; align-items: center; gap: .6rem; font: bold 2rem Georgia,serif; text-decoration: none; min-height: 44px; }
 .marca img { width: 44px; }
 nav { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; margin-top: .8rem; }
-nav a, footer a, main a:not(.cartao) { display: inline-flex; align-items: center; min-height: 44px; padding-block: .45rem; }
+nav a, footer a, main a:not(.cartao):not(.botao) { display: inline-flex; align-items: center; min-height: 44px; padding-block: .45rem; }
 nav a { font-size: 1rem; font-weight: 600; text-decoration: none; }
-nav a:hover, .cartao:hover h3, .cartao-jogo:hover h2 { text-decoration: underline; }
+nav a:hover, a.cartao:hover h3, a.cartao:hover h2, a.cartao-jogo:hover h2 { text-decoration: underline; }
 main { width: min(1160px,100% - 2.5rem); margin: auto; padding-block: 3rem; }
 main > section, main > aside { margin-bottom: 4rem; }
 main > *, .grade > *, .receita-corpo > * { min-width: 0; }
 .capa, .paisagem { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
 .chamada { font-size: 1.2rem; }
 .sobretitulo { font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
-.botao, button { background: var(--acento); color: var(--botao-texto); border: 2px solid var(--acento); border-radius: 6px; padding: .8rem 1.3rem; text-decoration: none; font: inherit; font-weight: 700; min-height: 48px; cursor: pointer; }
+.botao, button { display: inline-flex; align-items: center; justify-content: center; background: var(--acento); color: var(--botao-texto); border: 2px solid var(--acento); border-radius: 6px; padding: .8rem 1.3rem; text-decoration: none; font: inherit; font-weight: 700; min-height: 48px; cursor: pointer; }
 figure { margin: 0; }
 figcaption { margin-top: .8rem; font-size: 1rem; }
 .grade { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; }
@@ -79,8 +79,9 @@ h1,h2,.marca { font-family: Georgia,serif; }
 .nav { display: block; grid-column: 1 / -1; margin-top: .4rem; }
 .nav ul { display: flex; flex-wrap: wrap; gap: .15rem 1.5rem; padding: 0; margin: 0; list-style: none; }
 .nav a { padding-block: .5rem; min-height: 44px; }
-.nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .5rem; }
+.nav a[aria-current="page"], .nav a.secao-ativa { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .5rem; }
 .menu-botao { display: none; }
+.botoes { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
 main.container { padding-block: 2.5rem 4rem; }
 main.artigo > h1 { font-size: clamp(2.2rem,4vw,3.4rem); }
 main.artigo > h2 { margin-top: 2rem; }
@@ -191,7 +192,7 @@ caption { text-align: left; font-weight: 700; padding-block: .7rem; }
 /* Jogos */
 .jogo { margin: 1.2rem 0 2.5rem; }
 .jogo-barra { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .8rem; }
-.botao-jogo { background: var(--painel); color: var(--texto); border: 1px solid var(--linha); border-radius: 999px; padding: .4rem 1.1rem; min-height: 44px; font-size: 1rem; font-weight: 600; }
+.botao-jogo { background: var(--painel); color: var(--texto); border: 1px solid #917d63; border-radius: 999px; padding: .4rem 1.1rem; min-height: 44px; font-size: 1rem; font-weight: 600; }
 .botao-jogo:hover { border-color: var(--acento); }
 .botao-jogo:disabled { opacity: .5; cursor: default; }
 .botao-jogo[hidden] { display: none; }
