@@ -129,6 +129,7 @@ for (const r of receitas) {
   let html = modelo;
   // <base>: a página fica numa subpasta, mas todos os endereços relativos do site partem da raiz.
   html = trocar(html, '<meta charset="utf-8">', '<meta charset="utf-8">\n  <base href="../">\n  <link rel="canonical" href="' + esc(f.endereco) + '">');
+  html = trocar(html, '  <meta name="robots" content="noindex">\n', '');
   html = trocar(html, /<title>[^<]*<\/title>/, '<title>' + esc(titulo) + '</title>');
   html = trocar(html, /<meta name="description" content="[^"]*">/, '<meta name="description" content="' + esc(r.resumo) + '">');
   html = trocar(html, '<meta property="og:type" content="website">', '<meta property="og:type" content="article">\n  <meta property="og:url" content="' + esc(f.endereco) + '">\n  <meta property="og:image" content="' + esc(imagem) + '">\n  <meta property="og:image:alt" content="' + esc(f.alt) + '">\n  <meta name="twitter:card" content="summary_large_image">');

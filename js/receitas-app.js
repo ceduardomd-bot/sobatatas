@@ -491,17 +491,24 @@
     }
 
     // estado inicial a partir da URL (permite links como receitas.html?nivel=pratica)
+    const selecionar = (campo, valor) => {
+      if (valor && Array.from(campo.options).some((o) => o.value === valor)) campo.value = valor;
+    };
     const params = new URLSearchParams(location.search);
     busca.value = params.get('q') || '';
-    if (params.has('nivel')) fNivel.value = params.get('nivel');
+    selecionar(fNivel, params.get('nivel'));
     let categoriaLegada = CATEGORIAS[params.get('categoria')] ? params.get('categoria') : '';
-    if (params.has('categoria')) fCategoria.value = categoriaLegada ? grupoDaCategoria(categoriaLegada) : params.get('categoria');
-    if (params.has('tempo')) fTempo.value = params.get('tempo');
+    selecionar(fCategoria, categoriaLegada ? grupoDaCategoria(categoriaLegada) : params.get('categoria'));
+    selecionar(fTempo, params.get('tempo'));
 
-    const indice = RECEITAS.map((r) => ({
-      receita: r,
-      texto: normalizar([r.titulo, r.resumo, r.batata, ...(r.tags || []), ...listaIngredientes(r)].join(' '))
-    }));
+    const indice = RECEITAS.map((r) => {
+      const tags = r.tags || [];
+      const extras = tags.includes('vegana') && !tags.includes('vegetariana') ? ['vegetariana'] : [];
+      return {
+        receita: r,
+        texto: normalizar([r.titulo, r.resumo, r.batata, ...tags, ...extras, ...listaIngredientes(r)].join(' '))
+      };
+    });
 
     const atualizar = () => {
       const termos = normalizar(busca.value).split(/\s+/).filter(Boolean);
@@ -590,7 +597,7 @@
     const id = idFixo || new URLSearchParams(location.search).get('r');
     const r = id ? porId.get(id) : null;
     if (r && !idFixo && location.protocol !== 'file:') {
-      location.replace(paginaReceita(r));
+      location.replace(paginaReceita(r) + location.hash);
       return;
     }
 

@@ -18,12 +18,12 @@
   <link rel="stylesheet" href="css/estilo.css">
   <script src="js/site.js?v=2" defer></script>
   <script src="js/jogos/comum.js?v=2" defer></script>
-  <script src="js/jogos/sinuca.js" defer></script>
+  <script src="js/jogos/sinuca.js?v=2" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="topo"><div class="container"><a class="marca" href="index.html"><img src="img/batata.svg" alt="" width="44" height="44">Só Batatas</a><p class="frase">Comida boa começa com uma boa batata.</p><button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button><nav class="nav" id="menu-principal" aria-label="Principal"><ul><li><a href="receitas.html">Receitas</a></li><li><a href="variedades.html">Atlas da Batata</a></li><li><a href="ciencia.html">A Ciência da Batata</a></li><li><a href="cultivo.html">Da Horta à Mesa</a></li><li><a href="jogos.html" aria-current="page">Jogos</a></li><li><a href="sobre.html">Sobre</a></li></ul></nav></div></header>
+  <header class="topo"><div class="container"><a class="marca" href="index.html"><img src="img/batata.svg" alt="" width="44" height="44">Só Batatas</a><p class="frase">Comida boa começa com uma boa batata.</p><button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button><nav class="nav" id="menu-principal" aria-label="Principal"><ul><li><a href="receitas.html">Receitas</a></li><li><a href="variedades.html">Atlas da Batata</a></li><li><a href="ciencia.html">A Ciência da Batata</a></li><li><a href="cultivo.html">Da Horta à Mesa</a></li><li><a href="jogos.html" class="secao-ativa">Jogos</a></li><li><a href="sobre.html">Sobre</a></li></ul></nav></div></header>
 
 <main id="conteudo" class="container">
   <p class="sobretitulo"><a href="jogos.html">Jogos</a></p>
@@ -63,27 +63,31 @@
         <li><strong>Falta:</strong> se a batata branca cair na caçapa, ou se a tacada não encostar em nenhuma batata, você perde 2 tacadas. Quando ela cai, volta para a cabeceira e você pode arrastá-la para onde quiser antes de mirar.</li>
         <li><strong>Pausar:</strong> botão Pausar, tecla P ou Esc.</li>
       </ul>
-      <table>
-        <caption>Quanto vale cada batata</caption>
-        <thead><tr><th scope="col">Batata</th><th scope="col">Na mesa</th><th scope="col">Pontos</th></tr></thead>
-        <tbody>
-          <tr><td>Inglesa (amarela)</td><td>5</td><td>1</td></tr>
-          <tr><td>Rosada</td><td>4</td><td>2</td></tr>
-          <tr><td>Roxa</td><td>3</td><td>3</td></tr>
-          <tr><td>Batata-doce (alaranjada)</td><td>2</td><td>5</td></tr>
-          <tr><td>Dourada (a do meio do triângulo)</td><td>1</td><td>10</td></tr>
-        </tbody>
-      </table>
-      <table>
-        <caption>Sequência e bônus</caption>
-        <thead><tr><th scope="col">Jogada</th><th scope="col">Pontos</th></tr></thead>
-        <tbody>
-          <tr><td>Encaçapar na tacada seguinte a outra que encaçapou</td><td>pontos ×2</td></tr>
-          <tr><td>Terceira tacada seguida (ou mais) encaçapando</td><td>pontos ×3</td></tr>
-          <tr><td>Tacada sem encaçapar, ou falta</td><td>a sequência volta a ×1</td></tr>
-          <tr><td>Mesa limpa</td><td>+5 por tacada que sobrou</td></tr>
-        </tbody>
-      </table>
+      <div class="tabela-rolagem">
+        <table>
+          <caption>Quanto vale cada batata</caption>
+          <thead><tr><th scope="col">Batata</th><th scope="col">Na mesa</th><th scope="col">Pontos</th></tr></thead>
+          <tbody>
+            <tr><td>Inglesa (amarela)</td><td>5</td><td>1</td></tr>
+            <tr><td>Rosada</td><td>4</td><td>2</td></tr>
+            <tr><td>Roxa</td><td>3</td><td>3</td></tr>
+            <tr><td>Batata-doce (alaranjada)</td><td>2</td><td>5</td></tr>
+            <tr><td>Dourada (a do meio do triângulo)</td><td>1</td><td>10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tabela-rolagem">
+        <table>
+          <caption>Sequência e bônus</caption>
+          <thead><tr><th scope="col">Jogada</th><th scope="col">Pontos</th></tr></thead>
+          <tbody>
+            <tr><td>Encaçapar na tacada seguinte a outra que encaçapou</td><td>pontos ×2</td></tr>
+            <tr><td>Terceira tacada seguida (ou mais) encaçapando</td><td>pontos ×3</td></tr>
+            <tr><td>Tacada sem encaçapar, ou falta</td><td>a sequência volta a ×1</td></tr>
+            <tr><td>Mesa limpa</td><td>+5 por tacada que sobrou</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section aria-labelledby="t-recordes">

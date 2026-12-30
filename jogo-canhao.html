@@ -18,12 +18,12 @@
   <link rel="stylesheet" href="css/estilo.css">
   <script src="js/site.js?v=2" defer></script>
   <script src="js/jogos/comum.js?v=2" defer></script>
-  <script src="js/jogos/canhao.js" defer></script>
+  <script src="js/jogos/canhao.js?v=2" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="topo"><div class="container"><a class="marca" href="index.html"><img src="img/batata.svg" alt="" width="44" height="44">Só Batatas</a><p class="frase">Comida boa começa com uma boa batata.</p><button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button><nav class="nav" id="menu-principal" aria-label="Principal"><ul><li><a href="receitas.html">Receitas</a></li><li><a href="variedades.html">Atlas da Batata</a></li><li><a href="ciencia.html">A Ciência da Batata</a></li><li><a href="cultivo.html">Da Horta à Mesa</a></li><li><a href="jogos.html" aria-current="page">Jogos</a></li><li><a href="sobre.html">Sobre</a></li></ul></nav></div></header>
+  <header class="topo"><div class="container"><a class="marca" href="index.html"><img src="img/batata.svg" alt="" width="44" height="44">Só Batatas</a><p class="frase">Comida boa começa com uma boa batata.</p><button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button><nav class="nav" id="menu-principal" aria-label="Principal"><ul><li><a href="receitas.html">Receitas</a></li><li><a href="variedades.html">Atlas da Batata</a></li><li><a href="ciencia.html">A Ciência da Batata</a></li><li><a href="cultivo.html">Da Horta à Mesa</a></li><li><a href="jogos.html" class="secao-ativa">Jogos</a></li><li><a href="sobre.html">Sobre</a></li></ul></nav></div></header>
 
 <main id="conteudo" class="container">
   <p class="sobretitulo"><a href="jogos.html">Jogos</a></p>
@@ -60,19 +60,21 @@
         <li><strong>Sequência:</strong> 3 acertos seguidos dobram os pontos; 6 seguidos, triplicam. Errar zera a sequência.</li>
         <li><strong>Pausar:</strong> botão Pausar, tecla P ou Esc.</li>
       </ul>
-      <table>
-        <caption>Quanto vale cada alvo</caption>
-        <thead><tr><th scope="col">Alvo</th><th scope="col">Pontos</th></tr></thead>
-        <tbody>
-          <tr><td>Alvo de feira</td><td>10 (25 no centro)</td></tr>
-          <tr><td>Xícara</td><td>15</td></tr>
-          <tr><td>Pássaro</td><td>30</td></tr>
-          <tr><td>Palhaço</td><td>50</td></tr>
-          <tr><td>Palhaço de chapéu dourado (raro)</td><td>100</td></tr>
-          <tr><td>Batata dourada</td><td>+5 segundos</td></tr>
-          <tr><td>Placa “NÃO ACERTE”</td><td>−20 e zera a sequência</td></tr>
-        </tbody>
-      </table>
+      <div class="tabela-rolagem">
+        <table>
+          <caption>Quanto vale cada alvo</caption>
+          <thead><tr><th scope="col">Alvo</th><th scope="col">Pontos</th></tr></thead>
+          <tbody>
+            <tr><td>Alvo de feira</td><td>10 (25 no centro)</td></tr>
+            <tr><td>Xícara</td><td>15</td></tr>
+            <tr><td>Pássaro</td><td>30</td></tr>
+            <tr><td>Palhaço</td><td>50</td></tr>
+            <tr><td>Palhaço de chapéu dourado (raro)</td><td>100</td></tr>
+            <tr><td>Batata dourada</td><td>+5 segundos</td></tr>
+            <tr><td>Placa “NÃO ACERTE”</td><td>−20 e zera a sequência</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section aria-labelledby="t-recordes">
