@@ -938,11 +938,13 @@
   const botaoPainel = document.getElementById('botao-painel');
   const botaoPausa = document.getElementById('botao-pausa');
   const botaoSom = document.getElementById('botao-som');
+  const botaoMusica = document.getElementById('botao-musica');
   const botaoTelaCheia = document.getElementById('botao-tela-cheia');
   const listaRecordes = document.getElementById('lista-recordes');
   const botaoApagar = document.getElementById('apagar-recordes');
 
   const mostrarPainel = (titulo, linhas, rotulo) => {
+    painel.setAttribute('data-estado', pausado ? 'pausado' : estado);
     painelTitulo.textContent = titulo;
     painelTexto.replaceChildren(...linhas.map((texto) => {
       const p = document.createElement('p');
@@ -1059,6 +1061,7 @@
   });
 
   J.som.botao(botaoSom);
+  J.som.botaoMusica(botaoMusica);
 
   J.telaCheia({
     caixa,

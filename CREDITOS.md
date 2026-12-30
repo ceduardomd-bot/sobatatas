@@ -7,10 +7,10 @@ O site usa SVGs desenhados em código e imagens realistas geradas por IA em WebP
 | Arquivo | Descrição |
 |---|---|
 | img/batata.svg | Logotipo e ícone (favicon) |
-| img/heroi.svg | Batatas sobre a terra com rama em flor |
-| img/frita.svg, pure.svg, assada.svg, sopa.svg, salada.svg, petisco.svg, massa.svg, principal.svg | Ícones das categorias de receita |
+| img/frita.svg | Ilustração vetorial de batata frita (curiosidades) |
 | img/planta.svg | Esquema da planta de batata |
 | img/corte.svg | Corte transversal do tubérculo |
+| img/jogo-canhao.svg, jogo-boliche.svg, jogo-sinuca.svg | Ilustrações vetoriais originais dos três jogos |
 
 ### Política de imagens
 
@@ -100,7 +100,7 @@ Revisão anterior incorporada por campo e identificador; nomes atuais e seis fic
 
 Foram criadas 38 novas imagens culinárias para as fichas que usavam apenas desenhos de categoria. As nove imagens culinárias e as três ilustrações específicas SVG anteriores foram mantidas: agora todas as 50 fichas têm imagem própria. Autoria: ChatGPT / OpenAI. Ferramenta: `image_gen.imagegen` integrada; conversão e redução proporcional com Pillow. Não houve foto baixada, banco de imagens, referência de terceiros ou imitação de artista. Todas as novas imagens são apresentações ilustrativas geradas por IA, não fotografias de pratos preparados ou ensaiados em cozinha. Identificação de IA visível nos cartões e nas fichas.
 
-Prompts/comandos completos e alt em [PROMPTS-38-RECEITAS.md](PROMPTS-38-RECEITAS.md); inventário com as 50 associações em [imagens-receitas-completas.json](imagens-receitas-completas.json).
+Prompts/comandos completos e textos alternativos em [PROMPTS-38-RECEITAS.md](PROMPTS-38-RECEITAS.md); associações completas em `js/receitas-app.js` (`FOTOS`).
 
 | Arquivo | Autor | Ferramenta | Data | Comando/prompt | Peso |
 |---|---|---|---|---|---:|
@@ -142,3 +142,18 @@ Prompts/comandos completos e alt em [PROMPTS-38-RECEITAS.md](PROMPTS-38-RECEITAS
 | img/receita-ia-batata-frita-tres-cozimentos-2026-12.webp | ChatGPT / OpenAI | image_gen.imagegen; WebP com Pillow | 25/12/2026 | PROMPTS-38-RECEITAS.md, seção batata-frita-tres-cozimentos | 158104 bytes |
 | img/receita-ia-knodel-batata-2026-12.webp | ChatGPT / OpenAI | image_gen.imagegen; WebP com Pillow | 25/12/2026 | PROMPTS-38-RECEITAS.md, seção knodel-batata | 101332 bytes |
 | img/receita-ia-aloo-paratha-2026-12.webp | ChatGPT / OpenAI | image_gen.imagegen; WebP com Pillow | 25/12/2026 | PROMPTS-38-RECEITAS.md, seção aloo-paratha | 158104 bytes |
+
+## Três imagens WebP restantes, miniaturas Open Graph e ícones PWA — 30/12/2026
+
+As três receitas que ainda usavam apenas SVG receberam imagens culinárias em WebP 1200 × 900 px no mesmo padrão editorial da série (cerâmica clara sem marca sobre madeira clara, luz natural lateral, sem referências visuais de terceiros), completando **50 de 50 receitas com imagem WebP** para compatibilidade com resultados ricos de busca e prévias de compartilhamento. Também foram geradas versões rasterizadas a partir dos próprios SVGs do projeto para prévias sociais dos jogos (`og:image`) e ícones do manifesto PWA.
+
+| Arquivo | Autor | Ferramenta | Data | Origem / descrição | Peso |
+|---|---|---|---|---|---:|
+| img/receita-ia-salada-batata-cara-iogurte-2026-12.webp | Antigravity / Google | generate_image; WebP com Pillow (q=86) | 30/12/2026 | Prompt autoral para Salada de batata e cará com iogurte e ervas (4:3) | 100728 bytes |
+| img/receita-ia-batata-ralada-cremosa-forno-2026-12.webp | Antigravity / Google | generate_image; WebP com Pillow (q=86) | 30/12/2026 | Prompt autoral para Batata ralada cremosa ao forno (4:3) | 126116 bytes |
+| img/receita-ia-guisado-batata-agriao-2026-12.webp | Antigravity / Google | generate_image; WebP com Pillow (q=86) | 30/12/2026 | Prompt autoral para Guisado de batata com agrião (4:3) | 139714 bytes |
+| img/og-jogo-canhao.webp | Só Batatas | Rasterização de `img/jogo-canhao.svg` via Chromium + Pillow | 30/12/2026 | Prévia Open Graph 1200 × 900 do jogo Canhão de Batata | 17284 bytes |
+| img/og-jogo-boliche.webp | Só Batatas | Rasterização de `img/jogo-boliche.svg` via Chromium + Pillow | 30/12/2026 | Prévia Open Graph 1200 × 900 do jogo Boliche de Batata | 18904 bytes |
+| img/og-jogo-sinuca.webp | Só Batatas | Rasterização de `img/jogo-sinuca.svg` via Chromium + Pillow | 30/12/2026 | Prévia Open Graph 1200 × 900 do jogo Sinuca de Batata | 17722 bytes |
+| img/icone-192.png | Só Batatas | Rasterização de `img/batata.svg` via Chromium + Pillow | 30/12/2026 | Ícone 192 × 192 para instalação PWA (`manifest.webmanifest`) | 15785 bytes |
+| img/icone-512.png | Só Batatas | Rasterização de `img/batata.svg` via Chromium + Pillow | 30/12/2026 | Ícone 512 × 512 para instalação PWA (`manifest.webmanifest`) | 68871 bytes |

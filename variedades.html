@@ -10,13 +10,21 @@
   <meta name="description" content="Batatas farinhentas, cerosas e intermediárias: qual usar em cada preparo, principais variedades no Brasil e o que não é batata.">
   <meta name="theme-color" content="#ead6b0">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sobatatas.com.br/variedades.html">
+  <meta property="og:image" content="https://sobatatas.com.br/img/ia-atlas-2026-12.webp">
+  <meta property="og:image:alt" content="Batatas de casca amarela e avermelhada, inteiras e cortadas, sobre pano cru.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Só Batatas">
   <meta property="og:title" content="Atlas da Batata — Só Batatas">
   <meta property="og:description" content="Batatas farinhentas, cerosas e intermediárias: qual usar em cada preparo, principais variedades no Brasil e o que não é batata.">
   <link rel="icon" href="img/batata.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/estilo.css">
-  <script src="js/site.js?v=2" defer></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/estilo.css?v=2">
+  <script src="js/site.js?v=3" defer></script>
+  <script src="js/dados/receitas-praticas.js?v=2" defer></script>
+  <script src="js/dados/receitas-complexas.js?v=2" defer></script>
+  <script src="js/receitas-app.js?v=5" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -34,6 +42,7 @@
     <ul>
       <li><a href="#tipos">Farinhenta, cerosa, intermediária</a></li>
       <li><a href="#guia">Guia rápido por preparo</a></li>
+      <li><a href="#assistente">O que fazer com a batata que tenho?</a></li>
       <li><a href="#brasil">Variedades comuns no Brasil</a></li>
       <li><a href="#teste">Teste caseiro da salmoura</a></li>
       <li><a href="#mundo">Batatas do mundo</a></li>
@@ -75,6 +84,48 @@
       </tbody>
     </table>
   </div>
+
+  <section id="assistente" class="assistente-atlas" aria-labelledby="t-assistente">
+    <h2 id="t-assistente">O que fazer com a batata que tenho?</h2>
+    <p>Escolha o tipo de batata que está na sua cozinha e como prefere preparar:</p>
+    <div id="assistente-receitas" class="filtros filtros-assistente">
+      <div>
+        <label for="ass-batata">Que batata você tem?</label>
+        <select id="ass-batata">
+          <option value="">Qualquer uma</option>
+          <option value="farinhenta">Casca rosada / farinhenta (ex.: Asterix)</option>
+          <option value="cerosa">Casca lisa e clara / cerosa (ex.: Ágata)</option>
+          <option value="pequena">Batatinhas pequenas (bolinha)</option>
+        </select>
+      </div>
+      <div>
+        <label for="ass-metodo">Onde quer cozinhar?</label>
+        <select id="ass-metodo">
+          <option value="">Qualquer jeito</option>
+          <option value="forno">No forno</option>
+          <option value="frigideira">Na frigideira</option>
+          <option value="panela">Na panela / cozida</option>
+          <option value="air-fryer">Na air fryer</option>
+          <option value="fritura">Fritura crocante</option>
+        </select>
+      </div>
+      <div>
+        <label for="ass-tempo">Tempo disponível</label>
+        <select id="ass-tempo">
+          <option value="">Qualquer</option>
+          <option value="45">Até 45 min</option>
+          <option value="60">Até 1 hora</option>
+        </select>
+      </div>
+    </div>
+    <p id="ass-resumo" class="contagem" aria-live="polite"></p>
+    <div id="ass-resultado" class="grade">
+      <a class="cartao" href="receitas.html?categoria=douradas"><h3>Douradas e Crocantes</h3><p>Assadas, fritas e petiscos para batatas farinhentas ou intermediárias.</p></a>
+      <a class="cartao" href="receitas.html?categoria=frescas"><h3>Frescas e Leves</h3><p>Saladas e entradas que aproveitam batatas cerosas e firmes.</p></a>
+      <a class="cartao" href="receitas.html?categoria=cremosas"><h3>Cremosas e Quentinhas</h3><p>Purês e sopas aveludadas para aquecer a mesa.</p></a>
+    </div>
+    <p class="assistente-rodape"><a id="ass-ver-todas" href="receitas.html">Abrir busca completa de receitas →</a></p>
+  </section>
 
   <h2 id="brasil">Variedades comuns no Brasil</h2>
   <p>A oferta muda com a região e a safra. Estas são algumas das mais encontradas:</p>

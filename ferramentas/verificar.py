@@ -1,11 +1,12 @@
 """Verificação automática do Só Batatas.
 
-Uso:  python ferramentas/verificar.py
+Uso:  python3 ferramentas/verificar.py
 Sai com código 0 se tudo estiver certo, 1 se encontrar problemas.
 Só usa a biblioteca padrão do Python 3.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -21,7 +22,7 @@ def erro(msg: str) -> None:
 
 
 class Leitor(HTMLParser):
-    """Coleta ids, links, imagens, scripts e metadados de uma página."""
+    """Coleta ids, links, imagens, scripts, JSON-LD e metadados de uma página."""
 
     def __init__(self, nome: str = "") -> None:
         super().__init__(convert_charrefs=True)
@@ -35,7 +36,12 @@ class Leitor(HTMLParser):
         self.tem_titulo = False
         self.tem_descricao = False
         self.tem_csp = False
+        self.noindex = False
+        self.og: dict[str, str] = {}
+        self.jsonlds: list[str] = []
         self._no_titulo = False
+        self._no_jsonld = False
+        self._buf_jsonld: list[str] = []
         self.canonicos_estranhos: list[str] = []
 
     def handle_starttag(self, tag, attrs):
@@ -48,18 +54,25 @@ class Leitor(HTMLParser):
             self.lang = a.get("lang")
         if tag == "title":
             self._no_titulo = True
+        if tag == "script" and a.get("type") == "application/ld+json":
+            self._no_jsonld = True
+            self._buf_jsonld = []
         if tag == "meta":
             if a.get("name") == "description" and a.get("content"):
                 self.tem_descricao = True
+            if a.get("name") == "robots" and "noindex" in a.get("content", ""):
+                self.noindex = True
             if a.get("http-equiv", "").lower() == "content-security-policy":
                 self.tem_csp = True
+            prop = a.get("property", "")
+            if prop.startswith("og:") and a.get("content"):
+                self.og[prop] = a["content"]
         if tag == "a" and "href" in a:
             self.links.append(a["href"])
         if tag in ("script", "img") and "src" in a:
             self.recursos.append((tag, a["src"]))
         if tag == "link" and "href" in a:
             if a.get("rel") == "canonical":
-                # endereço oficial da página: só pode apontar para o próprio site, nada é carregado
                 if not a["href"].startswith("https://sobatatas.com.br/"):
                     self.canonicos_estranhos.append(a["href"])
             else:
@@ -75,10 +88,15 @@ class Leitor(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self._no_titulo = False
+        if tag == "script" and self._no_jsonld:
+            self._no_jsonld = False
+            self.jsonlds.append("".join(self._buf_jsonld))
 
     def handle_data(self, data):
         if self._no_titulo and data.strip():
             self.tem_titulo = True
+        if self._no_jsonld:
+            self._buf_jsonld.append(data)
 
 
 def ler_receitas() -> tuple[set[str], set[str]]:
@@ -90,9 +108,9 @@ def ler_receitas() -> tuple[set[str], set[str]]:
         erro("não foi possível ler CATEGORIAS em js/receitas-app.js")
 
     obrigatorios = ["titulo", "resumo", "nivel", "dificuldade", "categoria", "tempo",
-                    "rende", "batata", "ingredientes", "preparo"]
+                    "rende", "batata", "ingredientes", "preparo", "dicas", "ciencia"]
     ids: set[str] = set()
-    for arquivo in sorted((RAIZ / "js" / "dados").glob("*.js")):
+    for arquivo in sorted((RAIZ / "js" / "dados").glob("receitas-*.js")):
         texto = arquivo.read_text(encoding="utf-8")
         posicoes = [m.start() for m in re.finditer(r"^\s{4}id: '", texto, re.M)]
         for i, inicio in enumerate(posicoes):
@@ -119,9 +137,49 @@ def ler_receitas() -> tuple[set[str], set[str]]:
     return ids, categorias
 
 
+def verificar_consistencia_layout() -> None:
+    """Garante que cabeçalho e rodapé não divergiram entre as páginas da raiz."""
+    cabecalhos: set[str] = set()
+    rodapes: set[str] = set()
+    for p in sorted(RAIZ.glob("*.html")):
+        txt = p.read_text(encoding="utf-8")
+        mh = re.search(r"<header[\s\S]*?</header>", txt)
+        mf = re.search(r"<footer[\s\S]*?</footer>", txt)
+        if not mh:
+            erro(f"{p.name}: sem <header>")
+        else:
+            norm_h = re.sub(r' (?:aria-current="page"|class="secao-ativa")', "", mh.group(0))
+            cabecalhos.add(norm_h)
+        if not mf:
+            erro(f"{p.name}: sem <footer>")
+        else:
+            rodapes.add(mf.group(0))
+    if len(cabecalhos) > 1:
+        erro(f"cabeçalhos divergentes entre as páginas da raiz ({len(cabecalhos)} variantes)")
+    if len(rodapes) > 1:
+        erro(f"rodapés divergentes entre as páginas da raiz ({len(rodapes)} variantes)")
+
+
+def verificar_service_worker() -> None:
+    """Confere se os arquivos pré-carregados em sw.js existem no projeto."""
+    arq_sw = RAIZ / "sw.js"
+    if not arq_sw.is_file():
+        erro("sw.js não encontrado na raiz")
+        return
+    texto = arq_sw.read_text(encoding="utf-8")
+    bloco = re.search(r"const NUCLEO = \[(.*?)\];", texto, re.S)
+    if not bloco:
+        erro("sw.js: lista NUCLEO não encontrada")
+        return
+    for entrada in re.findall(r"'([^']+)'", bloco.group(1)):
+        if entrada == "./":
+            continue
+        caminho = urlsplit(entrada).path
+        if not (RAIZ / caminho).is_file():
+            erro(f"sw.js: arquivo do cache inicial não encontrado: {entrada}")
+
+
 def main() -> int:
-    # Páginas da raiz e as páginas geradas das receitas (receita/<id>.html), que usam
-    # <base href="../">: nelas, como nas outras, todo endereço relativo parte da raiz do site.
     paginas = {p.relative_to(RAIZ).as_posix(): p for p in [*RAIZ.glob("*.html"), *RAIZ.glob("receita/*.html")]}
     leitores: dict[str, Leitor] = {}
     for nome, caminho in paginas.items():
@@ -131,7 +189,6 @@ def main() -> int:
 
     ids_receitas, _ = ler_receitas()
 
-    # Cada receita precisa da sua página gerada, e não pode sobrar página de receita que saiu dos dados.
     geradas = {n[len("receita/"):-len(".html")] for n in paginas if n.startswith("receita/")}
     for rid in sorted(ids_receitas - geradas):
         erro(f"receita sem página gerada: {rid} (rode: node ferramentas/gerar-receitas.mjs)")
@@ -159,6 +216,39 @@ def main() -> int:
         for src in l.imgs_sem_alt:
             erro(f"{nome}: imagem sem alt ({src})")
 
+        if not l.noindex:
+            for prop in ("og:title", "og:description", "og:url", "og:image"):
+                if prop not in l.og:
+                    erro(f"{nome}: falta metadado {prop}")
+            og_img = l.og.get("og:image", "")
+            if og_img:
+                if not og_img.startswith("https://sobatatas.com.br/"):
+                    erro(f"{nome}: og:image fora do domínio oficial: {og_img}")
+                else:
+                    rel_og = og_img[len("https://sobatatas.com.br/"):]
+                    if not (RAIZ / rel_og).is_file():
+                        erro(f"{nome}: arquivo de og:image não encontrado: {rel_og}")
+                    if rel_og.endswith(".svg"):
+                        erro(f"{nome}: og:image não deve ser SVG (redes sociais não exibem): {rel_og}")
+
+        for bruto_ld in l.jsonlds:
+            try:
+                dados_ld = json.loads(bruto_ld)
+            except Exception as exc:
+                erro(f"{nome}: JSON-LD inválido: {exc}")
+                continue
+            itens = dados_ld if isinstance(dados_ld, list) else [dados_ld]
+            for item in itens:
+                if isinstance(item, dict) and item.get("@type") == "Recipe":
+                    imgs = item.get("image") or []
+                    if not imgs:
+                        erro(f"{nome}: Recipe JSON-LD sem imagem")
+                    for u in imgs:
+                        if str(u).endswith(".svg"):
+                            erro(f"{nome}: Recipe JSON-LD usa SVG em vez de imagem raster: {u}")
+                    if not item.get("totalTime"):
+                        erro(f"{nome}: Recipe JSON-LD sem totalTime")
+
         for url in l.canonicos_estranhos:
             erro(f"{nome}: canonical fora do site: {url}")
         for tag, url in l.recursos:
@@ -183,14 +273,17 @@ def main() -> int:
                 if rid not in ids_receitas:
                     erro(f"{nome}: receita inexistente: {href}")
 
-    # JavaScript: nada de injeção de HTML ou execução dinâmica
+    verificar_consistencia_layout()
+    verificar_service_worker()
+
     perigosos = re.compile(r"\.innerHTML\s*=|\.outerHTML\s*=|insertAdjacentHTML|document\.write|\beval\s*\(|new Function\s*\(")
-    for js in RAIZ.glob("js/**/*.js"):
+    for js in [*RAIZ.glob("js/**/*.js"), RAIZ / "sw.js"]:
+        if not js.is_file():
+            continue
         for n, linha in enumerate(js.read_text(encoding="utf-8").splitlines(), 1):
             if perigosos.search(linha):
                 erro(f"{js.relative_to(RAIZ)}:{n}: construção insegura: {linha.strip()}")
 
-    # Curiosidades da página inicial: imagens e links precisam existir
     arq_cur = RAIZ / "js" / "dados" / "curiosidades.js"
     if arq_cur.is_file():
         texto_cur = arq_cur.read_text(encoding="utf-8")
@@ -204,7 +297,6 @@ def main() -> int:
             elif partes.fragment and partes.fragment not in leitores[partes.path].ids:
                 erro(f"curiosidades.js: âncora inexistente: {href}")
 
-    # CSS: nada de @import ou url() externos
     css = (RAIZ / "css" / "estilo.css").read_text(encoding="utf-8")
     if re.search(r"@import|url\(\s*['\"]?https?:", css):
         erro("css/estilo.css: recurso externo no CSS")

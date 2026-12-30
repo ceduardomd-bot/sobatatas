@@ -15,7 +15,6 @@ window.RECEITAS.push(
     tempo: 130,
     rende: '4 porções',
     batata: 'Farinhenta (ex.: Asterix)',
-    origem: '',
     tags: [
       'massa',
       'domingo',
@@ -56,7 +55,7 @@ window.RECEITAS.push(
       'Para congelar: espalhe os nhoques crus em uma bandeja enfarinhada, congele e depois guarde em saco. Cozinhe direto do congelador.',
       'Misture só até dar liga, sem sovar longamente; faça a unidade de teste antes de modelar toda a massa.'
     ],
-    ciencia: ''
+    ciencia: 'Assar com casca evapora água sem encharcar a polpa, e misturar sem sovar evita desenvolver demais a rede de glúten da farinha: com menos farinha e pouco glúten, o nhoque fica macio em vez de borrachudo.'
   },
   {
     id: 'tortilla-espanhola',
@@ -68,7 +67,6 @@ window.RECEITAS.push(
     tempo: 80,
     rende: '4 a 6 porções',
     batata: 'Cerosa ou intermediária',
-    origem: '',
     tags: [
       'ovos',
       'frigideira',
@@ -94,7 +92,8 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Para esta versão doméstica, não sirva o centro cru. Tempos variam com espessura, frigideira e fogão; o centro é o critério.'
-    ]
+    ],
+    ciencia: 'Confitar em azeite a temperatura moderada amacia as lâminas sem criar crosta dura. Misturar a batata ainda quente aos ovos batidos inicia uma leve pré-coagulação e faz o amido absorver parte do ovo antes de ir à frigideira.'
   },
   {
     id: 'batata-duchesse',
@@ -106,7 +105,6 @@ window.RECEITAS.push(
     tempo: 70,
     rende: 'cerca de 24 rosetas',
     batata: 'Farinhenta',
-    origem: '',
     tags: [
       'forno',
       'festa',
@@ -132,7 +130,9 @@ window.RECEITAS.push(
       'Dá para modelar com antecedência e congelar cru; asse direto do congelador, com alguns minutos a mais.',
       'As gemas e o ovo precisam cozinhar no centro das rosetas; não retire só pela cor das pontas. Faça uma unidade de teste.'
     ],
-    espera: '15 min na geladeira'
+    espera: '15 min na geladeira',
+    tempoEspera: 15,
+    ciencia: 'Secar o purê no fogo remove a água livre para que as ranhuras do bico de confeitar não desmoronem. As gemas trazem gordura e proteínas que coagulam no forno, fixando o desenho das rosetas enquanto o topo doura.'
   },
   {
     id: 'pommes-anna',
@@ -144,7 +144,6 @@ window.RECEITAS.push(
     tempo: 100,
     rende: '6 porções',
     batata: 'Farinhenta ou intermediária',
-    origem: '',
     tags: [
       'forno',
       'técnica',
@@ -167,7 +166,7 @@ window.RECEITAS.push(
       'Cubra com papel-manteiga e um peso (outra panela) e asse por 40 minutos. Retire o peso e asse mais 15 a 20 minutos.',
       'Descanse 5 minutos, escorra o excesso de gordura com cuidado e desenforme em um prato. Corte em fatias, como bolo.'
     ],
-    ciencia: '',
+    ciencia: 'A manteiga clarificada (sem água nem sólidos do leite) suporta forno longo sem queimar tão cedo, enquanto o amido natural das fatias não lavadas, comprimido pelo peso, gelatiniza e une as lâminas como um bolo fatiável.',
     dicas: [
       'Só use frigideira, tampa e peso explicitamente próprios para forno. Não use latas fechadas como peso aquecido.'
     ]
@@ -182,7 +181,6 @@ window.RECEITAS.push(
     tempo: 90,
     rende: '4 porções',
     batata: 'Farinhenta, grande e firme (ex.: Bintje, Asterix)',
-    origem: '',
     tags: [
       'fritura',
       'técnica',
@@ -207,7 +205,7 @@ window.RECEITAS.push(
       'Duas panelas de óleo quente exigem cozinha livre, cabos virados para dentro e crianças longe.',
       'A textura inflada não está garantida nesta adaptação. Para um petisco previsível, prefira a receita de chips no forno.'
     ],
-    ciencia: ''
+    ciencia: 'Na técnica clássica, a primeira fritura sela uma película flexível nas duas faces da fatia; ao passar para o óleo mais quente, a água restante no miolo vira vapor de repente e empurra as duas peles, inflando a lâmina.'
   },
   {
     id: 'batatas-fondant',
@@ -219,7 +217,6 @@ window.RECEITAS.push(
     tempo: 70,
     rende: '4 porções',
     batata: 'Farinhenta ou intermediária, grande',
-    origem: '',
     tags: [
       'forno',
       'jantar especial',
@@ -243,7 +240,8 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Se precisar evitar glúten, confira os rótulos de caldos, embutidos e laticínios usados e os utensílios compartilhados.'
-    ]
+    ],
+    ciencia: 'O preparo soma dois mecanismos: primeiro o calor seco na gordura cria crosta saborosa por reação de Maillard nas faces; depois o caldo no forno hidrata e gelatiniza lentamente o centro espesso enquanto reduz a um glacê.'
   },
   {
     id: 'pure-de-restaurante',
@@ -275,7 +273,7 @@ window.RECEITAS.push(
       'Acrescente o leite quente em fio até a textura desejada.',
       'Para o acabamento de restaurante, passe por uma peneira fina, pressionando com uma espátula. Acerte o sal e sirva.'
     ],
-    ciencia: '',
+    ciencia: 'Cozinhar inteira com casca impede a entrada de água extra na polpa. Ao bater vigorosamente a manteiga fria em cubos no purê quente e seco, o amido e as proteínas ajudam a emulsionar grande quantidade de gordura sem separar.',
     dicas: [
       'Incorpore manteiga e leite aos poucos; a quantidade necessária depende da batata. Esta proporção é uma adaptação editorial, sem associação a chef ou restaurante específico.'
     ]
@@ -290,7 +288,6 @@ window.RECEITAS.push(
     tempo: 60,
     rende: '4 a 6 porções',
     batata: 'Farinhenta',
-    origem: '',
     tags: [
       'purê',
       'queijo',
@@ -316,7 +313,8 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Fogo alto demais separa a gordura do queijo. Paciência e fogo baixo.'
-    ]
+    ],
+    ciencia: 'Conforme o queijo derrete em fogo brando, suas proteínas (caseínas) se desenrolam e se alinham quando batidas e esticadas com a colher, entrelaçando-se com o purê emulsionado para formar os fios longos e elásticos.'
   },
   {
     id: 'croquete-batata',
@@ -366,7 +364,9 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Faça uma unidade de teste. Se abrir durante a fritura, pare e reveja a liga, as fendas e a temperatura; não há garantia de que empanar duas vezes impeça estouro.'
-    ]
+    ],
+    tempoEspera: 80,
+    ciencia: 'Resfriar a massa promove retrogradação do amido e solidifica a gordura da manteiga, permitindo modelar um purê cremoso. O empanamento duplo coagula rápido as proteínas do ovo no óleo quente, formando uma casca contínua que segura o recheio.'
   },
   {
     id: 'pao-de-batata',
@@ -415,11 +415,12 @@ window.RECEITAS.push(
       'Arrume em assadeira untada e deixe crescer mais 30 minutos.',
       'Pincele a gema e asse em forno preaquecido a 180 °C por 20 a 25 minutos, até a massa cozinhar no centro. Se o recheio veio da geladeira, confira o centro a 75 °C; prolongue sem queimar por fora.'
     ],
-    ciencia: '',
+    ciencia: 'O amido já gelatinizado da batata retém água dentro da massa de trigo, retardando o ressecamento e interferindo suavemente na rede de glúten — é por isso que o pão de batata tem miolo tão macio e úmido.',
     dicas: [
       'Pães com recheio perecível devem ser resfriados e refrigerados; não use a maciez da massa como sinal de segurança do recheio.',
       'Os 300 g são de batata já cozida. Se começar pela batata crua, some cerca de 30 a 45 minutos para cozinhar e resfriar antes da massa.'
-    ]
+    ],
+    tempoEspera: 90
   },
   {
     id: 'pierogi',
@@ -431,7 +432,6 @@ window.RECEITAS.push(
     tempo: 150,
     rende: 'cerca de 50 unidades',
     batata: 'Farinhenta',
-    origem: '',
     tags: [
       'massa',
       'congela bem',
@@ -477,7 +477,8 @@ window.RECEITAS.push(
     dicas: [
       'Congele crus, separados em bandeja enfarinhada; depois guarde em saco e cozinhe direto do congelador.',
       'Os 500 g são de batata já cozida. Se partir da crua, reserve tempo adicional para cozinhar e resfriar antes de montar.'
-    ]
+    ],
+    ciencia: 'O descanso de 30 minutos relaxa a rede de glúten formada na sova, permitindo abrir discos finos de 2 mm sem que a massa encolha de volta e mantendo elasticidade suficiente para selar o vapor do recheio na fervura.'
   },
   {
     id: 'causa-limena',
@@ -490,7 +491,6 @@ window.RECEITAS.push(
     espera: '1 h na geladeira',
     rende: '6 porções',
     batata: 'Amarela e farinhenta (no Peru, a papa amarilla; aqui, Asterix ou outra de polpa amarelada e seca)',
-    origem: '',
     tags: [
       'entrada',
       'fria',
@@ -528,7 +528,9 @@ window.RECEITAS.push(
     dicas: [
       'Use maionese industrializada ou feita com ovo pasteurizado e ovos de decoração completamente cozidos. Monte com utensílios limpos e mantenha refrigerada até servir.',
       'Prato frio com frango e maionese: não deixe mais de 2 horas fora da geladeira.'
-    ]
+    ],
+    tempoEspera: 60,
+    ciencia: 'Batatas amarelas farinhentas espremidas e resfriadas formam uma matriz rica em amido que absorve a emulsão fria de óleo, suco de limão e pasta de pimenta, sustentando camadas firmes de corte limpo sem precisar de forno.'
   },
   {
     id: 'batata-mil-folhas',
@@ -567,7 +569,9 @@ window.RECEITAS.push(
     ],
     dicas: [
       'Preparação de técnica avançada, dependente de resfriamento controlado; não foi validado prazo de três dias para o bloco nesta revisão.'
-    ]
+    ],
+    tempoEspera: 390,
+    ciencia: 'No forno coberto, o amido entre as lâminas gelatiniza na gordura. Ao resfriar sob peso, a retrogradação do amido e a solidificação da manteiga clarificada colam dezenas de camadas; na fritura final, as bordas se separam levemente e estalam.'
   },
   {
     id: 'batata-frita-tres-cozimentos',
@@ -603,7 +607,8 @@ window.RECEITAS.push(
     dicas: [
       'Batata que sai do congelador pode ter gelo na superfície. Tire com papel-toalha e ponha no óleo aos poucos, em panela funda, com o óleo até no máximo a metade.',
       'Pare no dourado-claro: batata frita muito escura tem mais acrilamida.'
-    ]
+    ],
+    tempoEspera: 120
   },
   {
     id: 'knodel-batata',
@@ -638,7 +643,7 @@ window.RECEITAS.push(
       'Com as mãos molhadas, forme 8 bolas com 3 ou 4 croutons no centro de cada uma.',
       'Cozinhe em água com sal em fervura bem suave, sem borbulhas fortes, por 20 minutos. Sirva com molho de carne assada.'
     ],
-    ciencia: '',
+    ciencia: 'Misturar batata cozida, batata crua bem espremida e o amido decantado equilibra leveza e estrutura: na água em fervura suave, o amido cru gelatiniza e firma o bolinho por dentro sem que borbulhas fortes desmanchem a superfície.',
     dicas: [
       'Meio a meio de batata crua e cozida é o jeito da Francônia. Na Turíngia usam cerca de 2/3 de batata crua, e o bolinho fica mais firme.',
       'Cozinhe primeiro um bolinho de teste; a liga varia com a batata. Abra para verificar que a parte ralada não está crua. Se desmanchar, esta proporção não funcionou para o lote: não sirva massa semicrua.'
@@ -654,7 +659,6 @@ window.RECEITAS.push(
     tempo: 100,
     rende: '6 unidades',
     batata: 'Farinhenta',
-    origem: '',
     tags: [
       'pão',
       'café da manhã',
@@ -704,7 +708,8 @@ window.RECEITAS.push(
     dicas: [
       'Use a batata já cozida e resfriada como indicada. Ao dobrar o pão, verifique massa sem faixa crua e recheio quente; ajuste a chama para não queimar por fora.',
       'Os 400 g são de batata já cozida e fria. Se partir da batata crua, reserve cerca de 30 a 45 minutos adicionais para cozinhar e resfriar.'
-    ]
+    ],
+    ciencia: 'O recheio precisa estar frio, seco e sem grumos para ter plasticidade parecida com a da massa hidratada descansada: assim os dois esticam juntos sob o rolo sem rasgar o envelope de trigo integral.'
   },
   {
     id: 'rocambole-batata-frango',
@@ -763,6 +768,7 @@ window.RECEITAS.push(
       'A camada fina facilita enrolar, mas a massa pode rachar: não há teste culinário que garanta o resultado desta proporção. Use papel próprio para forno como apoio e não force massa fria ou quebradiça.',
       'Contém trigo, ovos e leite. Use frango já completamente cozido e derivados pasteurizados.',
       'Sirva logo. Refrigere sobras prontamente em recipientes rasos, em geladeira a 4 °C ou menos; não deixe comida pronta por mais de 2 horas fora do frio. Reaqueça só a porção que vai consumir, até 75 °C no centro. Não foi validado prazo de validade doméstico para esta ficha.'
-    ]
+    ],
+    ciencia: 'O amido da batata retém umidade enquanto as proteínas dos ovos e a pequena proporção de farinha formam uma folha flexível ao assar; enrolar ainda morno aproveita a elasticidade antes que o resfriamento deixe a camada quebradiça.'
   }
 );
